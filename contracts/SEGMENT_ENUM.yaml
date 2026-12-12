@@ -1,0 +1,14 @@
+# 人群细分枚举
+# WO-05（四维用户细分框架）负责定义并锁定 6 类人群 ID；锁定后 locked 改为 true。
+# check_ledger.py 规则：WO-05 及之后的报告只能使用这里已锁定的 ID。
+version: 0
+locked: false
+lock_wo: WO-05
+expected_count: 6
+dimensions: []        # WO-05 填写四个细分维度，例如：动机 / 消费深度 / 社交位置 / 平台习惯
+segments: []          # WO-05 填写 6 项，每项结构如下：
+#  - id: SEG-XXX        # 大写字母、数字、下划线
+#    name: 人群名称
+#    definition: 可操作化的判定口径（可观测指标 + 阈值）
+#    dimensions: {维度名: 取值}
+#    evidence: [引用键]
