@@ -1,0 +1,13 @@
+# 测试夹具：已锁定的 6 类人群（虚构，仅供门禁自检）
+version: 1
+locked: true
+lock_wo: WO-05
+expected_count: 6
+dimensions: [动机, 消费深度, 社交位置, 平台习惯]
+segments:
+  - {id: SEG-A, name: 夹具人群A, definition: 测试口径A}
+  - {id: SEG-B, name: 夹具人群B, definition: 测试口径B}
+  - {id: SEG-C, name: 夹具人群C, definition: 测试口径C}
+  - {id: SEG-D, name: 夹具人群D, definition: 测试口径D}
+  - {id: SEG-E, name: 夹具人群E, definition: 测试口径E}
+  - {id: SEG-F, name: 夹具人群F, definition: 测试口径F}

@@ -1,0 +1,45 @@
+# STATE
+
+<!-- 机器可读字段：协调会话据此判断能否开新任务。只改冒号后的值。 -->
+STATUS: ACTIVE
+LAST_DONE: WO-00
+NEXT_WO: WO-01
+CITATION_MODE: offline
+UPDATED: 2026-12-13
+
+`STATUS` 取值：`ACTIVE`（可继续）· `BLOCKED`（某单审计两次 FAIL，等待人工处理）· `COMPLETE`（WO-15 已合并）。
+
+## 沙盒外网实测（WO-00，2026-12-12 23:45 UTC / 2026-12-13 12:45 NZDT）
+
+在任务沙盒终端亲自执行，原样记录：
+
+```
+$ curl -sS -I --max-time 20 https://arxiv.org
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+$ curl -sS -I --max-time 20 https://doi.org
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)
+```
+
+结论：沙盒不能直接访问 arxiv.org 与 doi.org（出站代理拒绝，HTTP 403）。
+
+因此 `scripts/verify_citations.py` 默认采用 **offline（离线强校验）** 模式：每条 `[@引用]` 必须在
+`sources/WO-xx.yaml` 登记 URL、抓取日期与原文关键句摘录，无摘录直接报红。
+online 模式（HTTP 200 + 标题匹配）已实现并有测试，只在确认可出站的环境用 `--mode online`
+或 `CITATION_MODE=online` 手动开启（GitHub Actions 的 workflow_dispatch 可选）。
+后续工单如需检索文献，以能访问的检索途径为准，并在 plans 中写明来源获取方式。
+
+## 门禁现状
+
+- (a) lint_report.py · (b) verify_citations.py · (c) check_ledger.py · (d) pytest
+- 一键运行：`bash scripts/run_gates.sh`；GitHub Actions `gates` 工作流在 PR 与 main 上运行同样四项。
+
+## 审计教训（每单 Step 1 必读，按时间倒序追加）
+
+- WO-00：工程基建单，无研究论断。门禁自检夹具在 tests/fixtures/minirepo（内容虚构，不得当作研究来源）。
+
+## 工单日志
+
+- WO-00 DONE 2026-12-13：仓库结构、四项门禁、5 步 SOP、16 张工单路线图。

@@ -1,0 +1,19 @@
+sources:
+  - key: fix_paper_a
+    type: PAPER
+    url: https://example.org/paper-a
+    title: Fixture Paper A
+    accessed: 2026-12-01
+    excerpt: "Completion rate contributes diminishing marginal gain as duration grows."
+  - key: fix_doc_b
+    type: PLATFORM_DOC
+    url: https://example.org/doc-b
+    title: Fixture Doc B
+    accessed: 2026-12-01
+    excerpt: "Tapping Not Interested reduces similar recommendations going forward."
+  - key: fix_case_c
+    type: CASE
+    url: https://example.org/case-c
+    title: Fixture Case C
+    accessed: 2026-12-01
+    excerpt: "Pinned question comment lifted reply rate in the observed account."

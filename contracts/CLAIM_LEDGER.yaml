@@ -1,0 +1,18 @@
+# 论断账本：每张工单在 Step 3 增量登记本单全部核心论断。
+# claims 字段：
+#   id: C-WOxx-nn          # 与报告中的编号一致
+#   wo: WO-xx
+#   statement: 论断一句话
+#   evidence: PAPER | PLATFORM_DOC | CASE | SPECULATION   # 与报告一致
+#   status: active | contested | superseded | retracted
+#   sources: [引用键]
+#   conflicts_with: [C-WOyy-mm]   # 可选；凡声明冲突必须在 conflicts 中有裁决
+# conflicts 字段：
+#   id: X-nnn
+#   claims: [C-WOxx-nn, C-WOyy-mm]
+#   ruling: 裁决理由（证据跨度、时效、样本等）
+#   decided_in: WO-xx
+#   outcome: 哪条保留 / 两者限定适用条件
+version: 1
+claims: []
+conflicts: []

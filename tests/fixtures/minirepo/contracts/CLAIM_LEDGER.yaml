@@ -1,0 +1,19 @@
+# 测试夹具账本（虚构）
+version: 1
+claims:
+  - {id: C-WO02-01, wo: WO-02, statement: 夹具旧论断, evidence: PAPER, status: contested, sources: [fix_paper_a], conflicts_with: [C-WO06-04]}
+  - {id: C-WO02-02, wo: WO-02, statement: 夹具论断2, evidence: PLATFORM_DOC, status: active, sources: [fix_doc_b]}
+  - {id: C-WO02-03, wo: WO-02, statement: 夹具论断3, evidence: CASE, status: active, sources: [fix_case_c]}
+  - {id: C-WO02-04, wo: WO-02, statement: 夹具论断4, evidence: PAPER, status: active, sources: [fix_paper_a]}
+  - {id: C-WO02-05, wo: WO-02, statement: 夹具论断5, evidence: SPECULATION, status: active}
+  - {id: C-WO06-01, wo: WO-06, statement: 夹具论断, evidence: PAPER, status: active, sources: [fix_paper_a]}
+  - {id: C-WO06-02, wo: WO-06, statement: 夹具论断, evidence: PLATFORM_DOC, status: active, sources: [fix_doc_b]}
+  - {id: C-WO06-03, wo: WO-06, statement: 夹具论断, evidence: CASE, status: active, sources: [fix_case_c]}
+  - {id: C-WO06-04, wo: WO-06, statement: 夹具新论断, evidence: PAPER, status: active, sources: [fix_paper_a], conflicts_with: [C-WO02-01]}
+  - {id: C-WO06-05, wo: WO-06, statement: 夹具推测, evidence: SPECULATION, status: active}
+conflicts:
+  - id: X-001
+    claims: [C-WO02-01, C-WO06-04]
+    ruling: 夹具裁决：新样本覆盖 2026 年版本，旧论断限定为 2022 年前适用
+    decided_in: WO-06
+    outcome: C-WO06-04 保留；C-WO02-01 限定适用条件
