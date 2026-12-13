@@ -1,0 +1,181 @@
+# WO-02 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-13 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实）。
+# ig2024trialreels 的摘录照抄 WO-01 当日（2026-12-13）抓取结果。
+sources:
+  # ---------- 自激点过程与流行度预测（旧平台，方法来源） ----------
+  - key: crane2008dynamic
+    type: PAPER
+    url: https://arxiv.org/abs/0803.2189
+    title: "Robust dynamic classes revealed by measuring the response function of a social system"
+    published: 2008-03-14
+    venue: PNAS (DOI 10.1073/pnas.0803685105)
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "We study the relaxation response of a social system after endogenous and exogenous bursts of activity"
+    excerpt_2: "using the time-series of daily views for nearly 5 million videos on YouTube."
+    excerpt_3: "We find that most activity can be described accurately as a Poisson process."
+    excerpt_4: "an ubiquitous power-law relaxation governing the timing of views."
+    excerpt_5: "A power law distribution of waiting times between cause and action and an epidemic cascade of actions"
+
+  - key: zhao2015seismic
+    type: PAPER
+    url: https://arxiv.org/abs/1506.02594v1
+    title: "SEISMIC: A Self-Exciting Point Process Model for Predicting Tweet Popularity"
+    published: 2015-06-08
+    venue: KDD 2015
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-10-12
+    excerpt: "We build on the theory of self-exciting point processes to develop a statistical model"
+    excerpt_2: "Our model requires no training or expensive feature engineering."
+    excerpt_3: "Our model gives only 15% relative error in predicting final size of an average information cascade"
+
+  - key: rizoiu2017hip
+    type: PAPER
+    url: https://www.arxiv.org/pdf/1602.06033
+    title: "Expecting to be HIP: Hawkes Intensity Processes for Social Media Popularity"
+    published: 2017-04
+    venue: WWW 2017
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-12-05
+    excerpt: "This map explains popularity as the result of an extrinsic factor"
+    excerpt_2: "the amount of promotions from the outside world that the video receives, acting upon two intrinsic factors"
+    excerpt_3: "Finally, we can identify videos that have a high potential to become viral"
+
+  - key: rizoiu2018sirhawkes
+    type: PAPER
+    url: https://arxiv.org/abs/1711.01679v1
+    title: "SIR-Hawkes: Linking Epidemic Models and Hawkes Processes to Model Diffusions in Finite Populations"
+    published: 2017-11-06
+    venue: WWW 2018 (DOI 10.1145/3178876.3186108)
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "the rate of events in an extended Hawkes model is identical to the rate of new infections"
+    excerpt_2: "It also leads to HawkesN, a generalization of the Hawkes model which accounts for a finite population size."
+
+  # ---------- 级联预测与结构 ----------
+  - key: cheng2014predicted
+    type: PAPER
+    url: https://arxiv.org/pdf/1403.4608
+    title: "Can Cascades be Predicted?"
+    published: 2014-03-18
+    venue: WWW 2014
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-09-27
+    excerpt: "temporal and structural features are key predictors of cascade size"
+    excerpt_2: "classification accuracy of 0.795 and AUC of 0.877"
+    excerpt_3: "will the cascade double its size and reach at least 2k nodes?"
+
+  - key: goel2016structural
+    type: PAPER
+    url: https://www.5harad.com/papers/twiral.pdf
+    title: "The Structural Virality of Online Diffusion"
+    published: 2016-01
+    venue: Management Science 62(1):180-196
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-12-12
+    excerpt: "a unique data set of a billion diffusion events on Twitter"
+    excerpt_2: "popularity is largely driven by the size of the largest broadcast"
+
+  # ---------- 复杂传染 ----------
+  - key: centola2007complex
+    type: PAPER
+    url: https://pdodds.w3.uvm.edu/research/papers/others/2007/centola2007ua.pdf
+    title: "Complex Contagions and the Weakness of Long Ties"
+    published: 2007-11
+    venue: American Journal of Sociology
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-12-12
+    excerpt: "reinforcement from multiple sources"
+    excerpt_2: "fewer random ties are needed to preclude diffusion entirely"
+
+  - key: centola2010spread
+    type: PAPER
+    url: https://faculty.cs.byu.edu/%7Emike/mikeg/papers/SpreadofBehaviorinSocialNetworkExperimentScience.pdf
+    title: "The Spread of Behavior in an Online Social Network Experiment"
+    published: 2010-09-03
+    venue: Science 329(5996):1194-1197
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-12-10
+    excerpt: "The behavior spread farther and faster across clustered-lattice networks than across corresponding random networks."
+    excerpt_2: "social reinforcement from multiple neighbors in the social network"
+
+  # ---------- 回捞与回潮 ----------
+  - key: cheng2016recur
+    type: PAPER
+    url: https://arxiv.org/abs/1602.01107v1
+    title: "Do Cascades Recur?"
+    published: 2016-02-02
+    venue: WWW 2016
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "many large cascades recur, exhibiting multiple bursts of popularity with periods of quiescence in between"
+    excerpt_2: "a main driver of recurrence"
+
+  - key: kaplan2026agency
+    type: PAPER
+    url: https://arxiv.org/html/2605.10690
+    title: "When 'For You' Isn't For You: Measuring User Agency in TikTok's Algorithmic Feed"
+    published: 2026-05-11
+    venue: arXiv 2605.10690
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-11-01
+    excerpt: "the FYP algorithm is sensitive to both types of signals"
+    excerpt_2: "many find their feeds dominated by such content again."
+
+  # ---------- TikTok 实证（2020–2024 数据） ----------
+  - key: zannettou2024donation
+    type: PAPER
+    url: https://arxiv.org/pdf/2301.04945
+    title: "Analyzing User Engagement with TikTok's Short Format Video Recommendations using Data Donations"
+    published: 2024-05
+    venue: CHI 2024
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-12-06
+    excerpt: "We recruited 347 TikTok users and collected 9.2M TikTok video recommendations they received."
+    excerpt_2: "only 10.3% of the video views in the dataset"
+    excerpt_3: "which includes 9.2M video views made between July 26, 2020, and February 21, 2022."
+
+  - key: baumann2025amplification
+    type: PAPER
+    url: https://arxiv.org/html/2503.20231v1
+    title: "Dynamics of Algorithmic Content Amplification on TikTok"
+    published: 2025-03-26
+    venue: arXiv 2503.20231
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-11-21
+    excerpt: "we conduct a sock-puppet audit, deploying bots with different interests to engage with TikTok's 'For You' feed."
+    excerpt_2: "rapid reinforcement typically occurring within the first 200 videos watched."
+    excerpt_3: "a strong negative correlation between amplification and exploration."
+
+  - key: ling2021tiktokvirality
+    type: PAPER
+    url: https://arxiv.org/abs/2111.02452v1
+    title: "Slapping Cats, Bopping Heads, and Oreo Shakes: Understanding Indicators of Virality in TikTok Short Videos"
+    published: 2021-11-03
+    venue: arXiv 2111.02452
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "collect and label a dataset of 400 TikTok videos"
+    excerpt_2: "While the number of followers is the most powerful predictor, close-up and medium-shot scales also play an essential role."
+
+  # ---------- Instagram 官方 ----------
+  - key: ig2025breakthrough
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through
+    title: "Helping creators of all sizes break through"
+    published: 2025-02-26
+    accessed: 2026-12-13
+    tool_copy_retrieved_at: unknown
+    excerpt: "Among non-followers, your reel is initially recommended and shown to a small audience of people we think will enjoy it."
+    excerpt_2: "the best-performing reels are then shown to a slightly wider audience"
+
+  - key: ig2024trialreels
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-trial-reels
+    title: "Trial reels: Try content with non-followers first to see what performs best"
+    published: 2024-12-10
+    accessed: 2026-12-13
+    excerpt: "Trial reels will be shown to non-followers first."
+    excerpt_2: "Approximately 24 hours after you share a trial reel, you can view key engagement metrics in the reels viewer"
