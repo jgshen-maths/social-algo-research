@@ -14,5 +14,151 @@
 #   decided_in: WO-xx
 #   outcome: 哪条保留 / 两者限定适用条件
 version: 1
-claims: []
+claims:
+- id: C-WO01-01
+  wo: WO-01
+  statement: TikTok 官方把 For You 推荐描述为三段：检索（从已通过初步内容审核的视频中取出大量候选）→ 排序（对多种互动行为分别打预测分，再合成为每条视频的总分）→ 相似度检查与推荐规则过滤。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_transparency_recsys
+- id: C-WO01-02
+  wo: WO-01
+  statement: TikTok 官方称"完整看完一条较长视频"这类强兴趣指标的权重高于设备与账号设置；创作者粉丝数与账号过往爆款"不是直接因素"。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020foryou
+- id: C-WO01-03
+  wo: WO-01
+  statement: TikTok 的排序之后有多样性规则：同一声音或同一创作者的视频一般不连续出现；不选兴趣类别的新用户先看到泛化的热门视频流。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020foryou
+  - tiktok_transparency_recsys
+- id: C-WO01-04
+  wo: WO-01
+  statement: 外部审计（数据采集于 2021–2023 年）显示，观看者一侧的关注、点赞与观看时长都会改变 TikTok 推荐内容；Boeker 与 Urman 的自动化账号实验中关注行为影响最强，其次是点赞与观看率；Vombatkere 等基于 347 名用户的数据捐赠发现，在用户最初约 1000 个视频里，利用已知兴趣的推荐约占 30%–50%，其余为探索。
+  evidence: PAPER
+  status: active
+  sources:
+  - boeker2022personalization
+  - vombatkere2024exploration
+- id: C-WO01-05
+  wo: WO-01
+  statement: ByteDance 公开的 Monolith 系统采用无冲突嵌入表（带过期与频次过滤）和在线训练，论文声明落地于 BytePlus Recommend，摘要未提及 TikTok。
+  evidence: PAPER
+  status: active
+  sources:
+  - liu2022monolith
+- id: C-WO01-06
+  wo: WO-01
+  statement: TikTok 生产系统很可能具备与 Monolith 同类的分钟级在线更新能力，使新视频发布后数小时内的反馈就能改变其后续分发。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO01-07
+  wo: WO-01
+  statement: 2026-01-23 起，美国 TikTok 由 USDS 合资公司在美国用户数据上重训、测试和更新推荐算法，算法部署在 Oracle 美国云，合资公司拥有信任与安全及内容审核的决策权。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2026usds
+- id: C-WO01-08
+  wo: WO-01
+  statement: 由于 C-WO01-07，2026 年起美国区与其他地区的 TikTok 推荐行为会出现可观测差异（同类视频在美国与非美国观看者中的分发曲线不同）。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO01-09
+  wo: WO-01
+  statement: 欧盟用户可以关闭 TikTok 个性化：关闭后 For You 与 LIVE 改为显示所在地区的热门视频，Following 与 Friends 按时间倒序。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2023dsa
+- id: C-WO01-10
+  wo: WO-01
+  statement: TikTok 有账号级推荐资格：反复发布违反 For You 标准的内容，可使整个账号暂时不进入 For You，并在搜索中更难被找到；平台会通知创作者并允许申诉。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024fyfrestrict
+  - tiktok_transparency_recsys
+- id: C-WO01-11
+  wo: WO-01
+  statement: Instagram 没有单一算法：Feed、Stories、Explore、Reels 各自有排序系统，预测的行为也不同。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - mosseri2023ranking
+- id: C-WO01-12
+  wo: WO-01
+  statement: Meta 公布了 Instagram 的 8 张系统卡（Feed、Feed Recommendations、Stories、Explore、Reels Chaining、Search、Suggested Accounts、Notifications），每张只列出最重要的约 10 个预测模型，并说明全站使用的信号以千计。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta2023systemcards
+- id: C-WO01-13
+  wo: WO-01
+  statement: Explore 是多阶段漏斗：双塔模型检索数千候选 → 一阶排序 → 二阶多任务多标签模型对约 100 个候选预测多种互动概率 → 价值模型把各概率加权求和，其中"少看此类"的概率以负权重扣分 → 按业务规则重排（例如同一作者不连续出现）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - vorotilov2023explore
+- id: C-WO01-14
+  wo: WO-01
+  statement: Reels Chaining 系统卡（2025-11-11 更新）给出四步：收集库存 → 轻量模型选出约 100 条 → 多个预测模型打分（包括观看不足 3 秒、评论、站内转发、分享到站外、关注作者的概率）→ 按预测价值排序；另有完整性流程剔除不可推荐内容。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metareelschaining
+- id: C-WO01-15
+  wo: WO-01
+  statement: Meta 的生成式推荐架构 HSTU 已部署在"拥有数十亿用户的大型互联网平台"的多个界面，线上 A/B 指标提升 12.4%。
+  evidence: PAPER
+  status: active
+  sources:
+  - zhai2024hstu
+- id: C-WO01-16
+  wo: WO-01
+  statement: Instagram 在推荐资格层有原创性规则：原作直接替换副本出现在推荐面，反复转载他人内容的账号不进入推荐面；2024 年还新增一项排序输入，让 Reels 先给一小批可能喜欢的观看者，表现好再逐级扩大，用于给小创作者更多分发。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2024originality
+- id: C-WO01-17
+  wo: WO-01
+  statement: 据 TechCrunch 2026-04-30 报道，Instagram 把聚合号推荐排除从 Reels 扩大到图片与轮播，加水印、改变速度这类低成本改动不算原创。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2026aggregators
+- id: C-WO01-18
+  wo: WO-01
+  statement: 据 Social Media Today 2025-01-22 转引 Adam Mosseri 的话：排序最重要的三个信号是观看时长、点赞和发送；点赞对关注关系内的分发略更重要，发送对非关注分发略更重要。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2025mosseri
+- id: C-WO01-19
+  wo: WO-01
+  statement: Instagram 的 Trial Reels 先只给非粉丝看，粉丝在 Feed 与 Reels 标签页看不到；约 24 小时后创作者可查看互动指标，并可选择表现好时自动推给粉丝。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2024trialreels
+- id: C-WO01-20
+  wo: WO-01
+  statement: 结构差异推演：TikTok 以一条 For You 主漏斗承担大部分发现，且创作者粉丝数不是直接因素，新内容的分发主要取决于内容本身的早期反馈；Instagram 把关注关系内分发（Feed、Stories）与推荐分发（Explore、Reels）放在不同系统，账号粉丝基础对前者的作用大于后者。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO01-21
+  wo: WO-01
+  statement: 漏斗截断推演（sims/wo01_funnel.py）：重排序器只能在轻量阶段留下的约 100 条里挑选。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts: []
