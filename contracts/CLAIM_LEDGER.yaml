@@ -29,6 +29,8 @@ claims:
   status: active
   sources:
   - tiktok2020foryou
+  conflicts_with:
+  - C-WO02-13
 - id: C-WO01-03
   wo: WO-01
   statement: TikTok 的排序之后有多样性规则：同一声音或同一创作者的视频一般不连续出现；不选兴趣类别的新用户先看到泛化的热门视频流。
@@ -161,4 +163,136 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
-conflicts: []
+- id: C-WO02-01
+  wo: WO-02
+  statement: Crane 与 Sornette 用近 500 万条 YouTube 视频日播放序列发现：多数活动近似泊松过程，数十万条视频在内生或外生爆发后呈幂律松弛，指数聚成三类，可用等待时间幂律 + 行为级联的传染模型解释。
+  evidence: PAPER
+  status: active
+  sources:
+  - crane2008dynamic
+- id: C-WO02-02
+  wo: WO-02
+  statement: SEISMIC 自激点过程模型无需训练与特征工程，观察 1 小时后预测 Twitter 平均级联最终规模的相对误差约 15%。
+  evidence: PAPER
+  status: active
+  sources:
+  - zhao2015seismic
+- id: C-WO02-03
+  wo: WO-02
+  statement: HIP 模型把 YouTube 视频流行度解释为外部推广作用在内在因素上的结果，并据内生—外生图识别高病毒潜力视频。
+  evidence: PAPER
+  status: active
+  sources:
+  - rizoiu2017hip
+- id: C-WO02-04
+  wo: WO-02
+  statement: SIR-Hawkes 证明扩展 Hawkes 模型的事件率等于 SIR 新增感染率，并给出考虑有限人群的 HawkesN。
+  evidence: PAPER
+  status: active
+  sources:
+  - rizoiu2018sirhawkes
+- id: C-WO02-05
+  wo: WO-02
+  statement: Facebook 照片转发级联中，时间与结构特征是预测级联能否翻倍的关键；观察前 5 次转发后分类准确率 0.795、AUC 0.877。
+  evidence: PAPER
+  status: active
+  sources:
+  - cheng2014predicted
+- id: C-WO02-06
+  wo: WO-02
+  statement: Twitter 约 10 亿次扩散事件中，流行度主要由最大一次广播的规模决定，结构病毒性通常较低。
+  evidence: PAPER
+  status: active
+  sources:
+  - goel2016structural
+- id: C-WO02-07
+  wo: WO-02
+  statement: 复杂传染需要多个来源的独立确认与强化；阈值较高时少量随机长连接即可阻断扩散。
+  evidence: PAPER
+  status: active
+  sources:
+  - centola2007complex
+- id: C-WO02-08
+  wo: WO-02
+  statement: Centola 2010 在线实验中行为在高聚类格子网络中比随机网络传得更远、更快，采纳更依赖多个邻居的强化。
+  evidence: PAPER
+  status: active
+  sources:
+  - centola2010spread
+- id: C-WO02-09
+  wo: WO-02
+  statement: Facebook 上许多大型级联会多次爆发（复发）；首轮流行度是主要驱动，多副本有助于再爆发，流行度过高则耗尽感兴趣人群使复发减少；首轮特征可预测复发。
+  evidence: PAPER
+  status: active
+  sources:
+  - cheng2016recur
+- id: C-WO02-10
+  wo: WO-02
+  statement: 2026 年 TikTok 移动端审计：For You 同时响应"不感兴趣"与跳过信号，但许多账号停止发出不感兴趣信号后相应内容重新占据推荐流。
+  evidence: PAPER
+  status: active
+  sources:
+  - kaplan2026agency
+- id: C-WO02-11
+  wo: WO-02
+  statement: 347 名 TikTok 用户捐赠的 920 万次观看（2020-07 至 2022-02）中仅 10.3% 来自事先关注的账号，比例随时间稳定。
+  evidence: PAPER
+  status: active
+  sources:
+  - zannettou2024donation
+- id: C-WO02-12
+  wo: WO-02
+  statement: 2024 年 6–8 月 42 个机器人账号审计中，For You 兴趣强化通常在前 200 个观看视频内发生，最强情形仍约三分之一内容无关，强化与探索强负相关。
+  evidence: PAPER
+  status: active
+  sources:
+  - baumann2025amplification
+- id: C-WO02-13
+  wo: WO-02
+  statement: Ling 等 400 条 TikTok 视频的病毒性分类中，创作者粉丝数是最强预测因子，近景与中景镜头也重要。
+  evidence: PAPER
+  status: active
+  sources:
+  - ling2021tiktokvirality
+  conflicts_with:
+  - C-WO01-02
+- id: C-WO02-14
+  wo: WO-02
+  statement: Instagram 官方：Reels 在非粉丝中先推荐给小批可能喜欢的观看者，表现最好的再推给更大人群；Trial Reels 先只给非粉丝，约 24 小时后可看互动指标。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2025breakthrough
+  - ig2024trialreels
+- id: C-WO02-15
+  wo: WO-02
+  statement: 推荐中介的自激过程：For You 与 Reels 的主导自激项是推荐系统按上一批互动追加曝光，分支比 n = n_social + n_algo，其中 n_algo 在分批试投下是阈值处的阶跃函数（数值按定义等于扩大倍数，有信息量的是阶跃形状），引爆后上限由关数与有限人群决定，旧平台转发驱动的分支比不能迁移为参数。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO02-16
+  wo: WO-02
+  statement: 分批试投仿真：引爆概率在阈值附近陡升；略高于阈值的内容首批被误判截停的概率随首批规模增大而下降（50 人约 0.42、200 人约 0.23、800 人约 0.10）。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO02-17
+  wo: WO-02
+  statement: 复杂传染仿真：阈值 1 时随机网络扩散快得多；阈值 2 时格子网络全覆盖而随机网络仅约 1%，参与型行为更依赖圈层内多人强化。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO02-18
+  wo: WO-02
+  statement: 有限人群回捞仿真：二次爆发期望规模随首轮规模先升后降（倒 U 形），该模式部分由模型设定带出，只说明机制充分性。
+  evidence: SPECULATION
+  status: active
+  sources: []
+conflicts:
+- id: X-001
+  claims:
+  - C-WO01-02
+  - C-WO02-13
+  ruling: C-WO01-02 是 TikTok 官方 2020 年对排序输入的说法（粉丝数不是直接因素）；C-WO02-13 是 2021 年前 400 条视频的相关性分类结果（粉丝数预测力最强）。二者测的不是同一件事：前者是排序模型的直接输入，后者是包含 Following 流量与早期互动等间接路径在内的总相关；且两者都早于 2026 年美国区重训。没有证据表明其中一条已被推翻。
+  decided_in: WO-02
+  outcome: 两条都保留，限定适用条件：C-WO01-02 只指直接输入，C-WO02-13 只指相关预测力；用 WO-01 的 S-02（控制与不控制早期互动两组回归）区分直接与间接作用。
