@@ -1,0 +1,174 @@
+# WO-01 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面经任务会话的网页抓取工具读取，
+# excerpt 为抓取结果中的原文句子（部分为原文句子片段），未做转述。
+sources:
+  # ---------- TikTok：官方文档 ----------
+  - key: tiktok2020foryou
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you/?lang=en
+    title: "How TikTok recommends videos #ForYou"
+    published: 2020-06-18
+    accessed: 2026-12-13
+    excerpt: "neither follower count nor whether the account has had previous high-performing videos are direct factors"
+    excerpt_2: "Device and account settings ... receive lower weight in the recommendation system relative to other data points we measure."
+    excerpt_3: "Your For You feed generally won't show two videos in a row made with the same sound or by the same creator."
+    excerpt_4: "For users who don't select categories, we start by offering you a generalized feed of popular videos."
+
+  - key: tiktok_transparency_recsys
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/transparency/recommendation-system/?lang=hi
+    title: "Introduction to the TikTok recommendation system"
+    published: null   # 页面未标日期
+    accessed: 2026-12-13
+    excerpt: "At this stage, the system retrieves a large number of videos that have passed our initial content moderation processes"
+    excerpt_2: "By combining prediction scores for each of these interactions, we can arrive at an overall score for each video."
+    excerpt_3: "content created by accounts aged under 16 is ineligible for recommendation"
+    excerpt_4: "You can long-press on the video in your For You feed and select ‘Not interested’ from the pop-up menu."
+
+  - key: tiktok2023dsa
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/fulfilling-commitments-dsa-update
+    title: "An update on fulfilling our commitments under the Digital Services Act"
+    published: 2023-08-04
+    accessed: 2026-12-13
+    excerpt: "their For You and LIVE feeds will instead show popular videos from both the places where they live"
+    excerpt_2: "Their Following and Friends feeds will continue to show creators they follow, but in chronological order"
+
+  - key: tiktok2024fyfrestrict
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/en-us/cgupdate
+    title: "More updates to help the TikTok community create and share safely"
+    published: 2024-04-22
+    accessed: 2026-12-13
+    excerpt: "make an entire account temporarily ineligible for recommendation in the For You feed"
+    excerpt_2: "We will notify creators when their accounts have been restricted in this way, and they will be able to appeal."
+
+  - key: tiktok2026usds
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc?lang=en
+    title: "Announcement from the new TikTok USDS Joint Venture LLC"
+    published: 2026-01-23
+    accessed: 2026-12-13
+    excerpt: "The Joint Venture will retrain, test, and update the content recommendation algorithm on U.S. user data."
+    excerpt_2: "The content recommendation algorithm will be secured in Oracle's U.S. cloud environment."
+
+  # ---------- TikTok / ByteDance：论文与外部审计 ----------
+  - key: liu2022monolith
+    type: PAPER
+    url: https://arxiv.org/abs/2209.07663
+    title: "Monolith: Real Time Recommendation System With Collisionless Embedding Table"
+    published: 2022-09
+    accessed: 2026-12-13
+    excerpt: "we crafted a collisionless embedding table with optimizations such as expirable embeddings and frequency filtering"
+    excerpt_2: "Monolith has successfully landed in the BytePlus Recommend product."
+    note: 论文摘要未提及 TikTok。
+
+  - key: boeker2022personalization
+    type: PAPER
+    url: https://arxiv.org/abs/2201.12271
+    title: "An Empirical Investigation of Personalization Factors on TikTok"
+    published: 2022-01   # The Web Conference 2022, DOI 10.1145/3485447.3512102
+    accessed: 2026-12-13
+    excerpt: "the follow-feature has the strongest influence, followed by the like-feature and video view rate"
+    excerpt_2: "We provide evidence that all the tested factors influence the content recommended to TikTok users."
+
+  - key: vombatkere2024exploration
+    type: PAPER
+    url: https://arxiv.org/abs/2403.12410
+    title: "TikTok and the Art of Personalization: Investigating Exploration and Exploitation on Social Media Feeds"
+    published: 2024-05   # WWW '24
+    accessed: 2026-12-13
+    excerpt: "Recommendation algorithms for social media feeds often function as black boxes from the perspective of users."
+    excerpt_2: "exploits users' interests in between 30% and 50% of all recommended videos"
+    note: 数据为 347 名用户的 GDPR 数据捐赠与 2022-12 至 2023-01 运行的 5 个自动化账号基线。
+
+  # ---------- Instagram / Meta：官方文档 ----------
+  - key: mosseri2023ranking
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/instagram-ranking-explained
+    title: "Instagram Ranking Explained"
+    published: 2023-05-31
+    accessed: 2026-12-13
+    excerpt: "Instagram doesn't have a singular algorithm that oversees what people do and don't see on the app."
+    excerpt_2: "how likely you are to spend a few seconds on a post, comment on it, like it, share it, and tap on the profile photo"
+    excerpt_3: "The most important actions we predict in Explore include likes, saves, and shares."
+    excerpt_4: "Much like Explore, the majority of what you see is from accounts you don't follow."
+
+  - key: meta2023systemcards
+    type: PLATFORM_DOC
+    url: https://ai.meta.com/blog/how-ai-powers-experiences-facebook-instagram-system-cards/
+    title: "Introducing 22 system cards that explain how AI powers experiences on Facebook and Instagram"
+    published: 2023-06-29
+    accessed: 2026-12-13
+    excerpt: "There are thousands of these signals used across Facebook and Instagram."
+    excerpt_2: "we present the top ten most important prediction models, rather than everything in the system"
+
+  - key: metareelschaining
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/features/explaining-ranking/ig-reels-chaining/
+    title: "Instagram Reels Chaining AI system"
+    published: 2025-11-11   # 页面标注 UPDATED NOV 11, 2025
+    accessed: 2026-12-13
+    excerpt: "A lightweight model is run to select approximately 100 of the most relevant reels."
+    excerpt_2: "How likely you are to watch less than three seconds of a reel"
+    excerpt_3: "How likely you are to share a reel off of Instagram"
+    excerpt_4: "The system also applies certain integrity processes to remove content that is non-recommendable."
+
+  - key: vorotilov2023explore
+    type: PLATFORM_DOC
+    url: https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/
+    title: "Scaling the Instagram Explore recommendations system"
+    published: 2023-08-09
+    accessed: 2026-12-13
+    excerpt: "Expected Value = W_click * P(click) + W_like * P(like) – W_see_less * P(see less) + etc."
+    excerpt_2: "The Two Tower model consists of two separate neural networks – one for the user and one for the item."
+    excerpt_3: "Do not show items from the same authors in a sequence."
+
+  - key: ig2024originality
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/recommendations-and-originality
+    title: "Helping Creators Find New Audiences"
+    published: 2024-04-30
+    accessed: 2026-12-13
+    excerpt: "This means that the original content will directly replace the copied version in recommendations."
+    excerpt_2: "A new input to ranking that will give smaller creators more distribution."
+
+  - key: ig2024trialreels
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-trial-reels
+    title: "Trial reels: Try content with non-followers first to see what performs best"
+    published: 2024-12-10
+    accessed: 2026-12-13
+    excerpt: "Trial reels will be shown to non-followers first."
+    excerpt_2: "Approximately 24 hours after you share a trial reel, you can view key engagement metrics in the reels viewer"
+
+  # ---------- Meta：论文 ----------
+  - key: zhai2024hstu
+    type: PAPER
+    url: https://arxiv.org/abs/2402.17152
+    title: "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations"
+    published: 2024-07   # ICML 2024, PMLR v235
+    accessed: 2026-12-13
+    excerpt: "have been deployed on multiple surfaces of a large internet platform with billions of users"
+    excerpt_2: "improve metrics in online A/B tests by 12.4%"
+    note: 摘要未点名 Instagram。
+
+  # ---------- 二手转述（CASE） ----------
+  - key: smt2025mosseri
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/
+    title: "Instagram Shares Algorithm Insights To Inform Strategy"
+    published: 2025-01-22
+    accessed: 2026-12-13
+    excerpt: "The top three signals that matter most for ranking are watch time, likes and sends."
+    excerpt_2: "Likes are slightly more important for connected content, and sends are slightly more important for unconnected content."
+    note: 行业媒体转引 Adam Mosseri 原话；未找到 Instagram 官方书面原文。
+
+  - key: tc2026aggregators
+    type: CASE
+    url: https://techcrunch.com/2026/04/30/instagram-restricts-reach-of-content-aggregators-in-new-crackdown/
+    title: "Instagram cracks down on content aggregators"
+    published: 2026-04-30
+    accessed: 2026-12-13
+    excerpt: "low-effort edits, such as adding watermarks or changing the speed of a video, don't count"
+    excerpt_2: "will no longer be eligible for recommendations across the app"
