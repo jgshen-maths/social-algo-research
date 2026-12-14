@@ -288,6 +288,121 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO03-01
+  wo: WO-03
+  statement: 据 NYT 2021 报道（Gizmodo 转述），TikTok Algo 101 把打分写成各行为预测概率（或预期播放时长）乘价值权重再求和，优化目标为留存与使用时长；仅迁移结构，不迁移权重。
+  evidence: CASE
+  status: active
+  sources:
+  - gizmodo2021algo101
+- id: C-WO03-02
+  wo: WO-03
+  statement: Instagram 2022：推荐会看其他人点赞、评论、分享、收藏的数量与速度；不符合推荐资格的内容仍分发给粉丝，但不推荐给非粉丝。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2022recs
+- id: C-WO03-03
+  wo: WO-03
+  statement: Twitter 2023 开源排序把各互动预测概率乘权重后相加，权重从 75（作者回复了的回复）到 −369（举报），负反馈权重很高；仅说明负反馈单位权重绝对值可超过最大正向权重（约 5 倍），数值不迁移。
+  evidence: CASE
+  status: active
+  sources:
+  - narayanan2023twitter
+- id: C-WO03-04
+  wo: WO-03
+  statement: Covington 等（YouTube 2016）：按点击率排序会推高不被看完的欺骗性视频，改以每次曝光预期观看时长为目标，排序目标随线上 A/B 测试调整。
+  evidence: PAPER
+  status: active
+  sources:
+  - covington2016youtube
+- id: C-WO03-05
+  wo: WO-03
+  statement: Zhao 等（YouTube 2019）：多任务排序需处理相互竞争的多个目标与用户反馈中的隐性选择偏差。
+  evidence: PAPER
+  status: active
+  sources:
+  - zhao2019multitask
+- id: C-WO03-06
+  wo: WO-03
+  statement: Zhan 等（快手 2022）：视频时长是同时影响曝光与观看时长预测的混杂因素，去混杂方法已在快手全量上线。
+  evidence: PAPER
+  status: active
+  sources:
+  - zhan2022duration
+- id: C-WO03-07
+  wo: WO-03
+  statement: Chen 等（快手 2024）：短视频时长成倍缩短、每次观看互动更少、头部更集中、普通创作者爆款概率更高；互动率依赖平台与时长，无通用基准。
+  evidence: PAPER
+  status: active
+  sources:
+  - chen2024shorter
+- id: C-WO03-08
+  wo: WO-03
+  statement: KuaiRand（快手 CIKM 2022）在推荐流插入随机曝光并记录 12 种反馈信号，使去偏研究成为可能；分离信号作用需要随机化。与 C-WO03-06、07 同为快手数据，证据不独立。
+  evidence: PAPER
+  status: active
+  sources:
+  - gao2022kuairand
+- id: C-WO03-09
+  wo: WO-03
+  statement: Cunningham 等 2024：平台多按预测互动排序且能提高留存，但预测互动常与质量负相关，问卷等非互动信号可补充信息。
+  evidence: PAPER
+  status: active
+  sources:
+  - cunningham2024nonengagement
+- id: C-WO03-10
+  wo: WO-03
+  statement: TikTok 社区准则：欺骗或操纵他人以增加粉丝、点赞、播放的内容（含点赞换点赞承诺与虚假激励）不进入 For You。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_integrity
+- id: C-WO03-11
+  wo: WO-03
+  statement: 据 Social Media Today 2024-06 转引 Instagram：明确索取分享、评论、标记以做大互动数量的内容不推荐（如要求评论指定词、数字或表情），真诚交流不算诱饵。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2024ctas
+- id: C-WO03-12
+  wo: WO-03
+  statement: TikTok 创作者后台提供平均观看时长、完整看完比例与流量来源（For You、主页等）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_analytics_intro
+- id: C-WO03-13
+  wo: WO-03
+  statement: 据 Social Media Today 2025-08 引用 Instagram 公告：Reels 洞察新增留存曲线，并以跳过率（前 3 秒内跳过的观看占比）替代观看率。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2025retention
+- id: C-WO03-14
+  wo: WO-03
+  statement: 混杂仿真：零权重信号在横截面上与有权重信号的相关几乎无法区分；多元回归缩小但不消除其系数，且系数顺序不等于权重顺序；约 60 条视频的账号无法据横截面区分，需随机分组估计杠杆。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO03-15
+  wo: WO-03
+  statement: 分批试投下信号杠杆是局部的：边际作用在阈值附近最大，远离阈值处小一个数量级以上；全账号线性回归的平均斜率两头都错。形状由阶跃设定带出，只说明机制充分性。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO03-16
+  wo: WO-03
+  statement: 时长偏差仿真：跨时长比较完播率偏向短视频、比较平均观看时长偏向长视频；同一时长桶内分位基本恢复按吸引力的排序（前提是各桶吸引力分布相近）。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO03-17
+  wo: WO-03
+  statement: 诱导信号净杠杆：净变化 = w目标·Δ目标 − w负反馈·Δ负反馈，盈亏平衡比为 w目标/w负反馈（负反馈权重为目标的 5 倍时为 0.2）；负反馈权重大时少量跳过即可抵消，且诱导收益随阈值远近相差悬殊。权重为假设值。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:

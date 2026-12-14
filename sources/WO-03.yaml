@@ -1,0 +1,205 @@
+# WO-03 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-14 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 复用 WO-01 已登记的条目（vorotilov2023explore、metareelschaining、smt2025mosseri、ig2024trialreels），
+# 摘录照抄 WO-01 当日（2026-12-13）抓取结果。
+# Twitter 开源仓库 the-algorithm-ml 的 README 被抓取工具以 robots 规则拒绝，权重数值改用 Narayanan 的解读文章（CASE）。
+sources:
+  # ---------- 排序目标的公开或泄露形式 ----------
+  - key: gizmodo2021algo101
+    type: CASE
+    url: https://gizmodo.com/leaked-tiktok-doc-reveals-its-obvious-secret-to-an-addi-1848166901
+    title: "Leaked TikTok Doc Reveals Its Obvious Secret to an Addictive Feed"
+    published: 2021-12-06
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "Plike X Vlike + Pcomment X Vcomment + Eplaytime X Vplaytime + Pplay X Vplay"
+    excerpt_2: "has chosen to optimize for two closely related metrics in the stream of videos it serves"
+    note: Gizmodo 转述 NYT（Ben Smith）对 TikTok 内部文档 "TikTok Algo 101" 的报道；Gizmodo 未见原件，文中称 TikTok 发言人确认文档真实。
+
+  - key: narayanan2023twitter
+    type: CASE
+    url: https://knightcolumbia.org/research/twitter-showed-us-its-algorithm-what-does-it-tell-us
+    title: "Twitter showed us its algorithm. What does it tell us?"
+    published: 2023-04-10
+    accessed: 2026-12-14
+    excerpt: "multiplies the probabilities by the corresponding weights, and adds them up"
+    excerpt_2: "Table of Twitter's engagement weights, from 75 for a reply engaged by the author to -369 for a report"
+    excerpt_3: "the predicted probability of negative feedback (e.g., \"not interested in this tweet\") has a high weight"
+    note: excerpt_2 是文中权重表图片的替代文字（alt text）；作者 Arvind Narayanan，Knight First Amendment Institute。
+
+  - key: tiktok_transparency_recsys
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/transparency/recommendation-system/?lang=hi
+    title: "Introduction to the TikTok recommendation system"
+    published: null   # 页面未标日期
+    accessed: 2026-12-13
+    excerpt: "By combining prediction scores for each of these interactions, we can arrive at an overall score for each video."
+    note: 摘录照抄 WO-01 当日抓取结果。
+
+  - key: vorotilov2023explore
+    type: PLATFORM_DOC
+    url: https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/
+    title: "Scaling the Instagram Explore recommendations system"
+    published: 2023-08-09
+    accessed: 2026-12-13
+    excerpt: "Expected Value = W_click * P(click) + W_like * P(like) – W_see_less * P(see less) + etc."
+
+  - key: metareelschaining
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/features/explaining-ranking/ig-reels-chaining/
+    title: "Instagram Reels Chaining AI system"
+    published: 2025-11-11
+    accessed: 2026-12-13
+    excerpt: "How likely you are to watch less than three seconds of a reel"
+    excerpt_2: "How likely you are to share a reel off of Instagram"
+
+  - key: smt2025mosseri
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/
+    title: "Instagram Shares Algorithm Insights To Inform Strategy"
+    published: 2025-01-22
+    accessed: 2026-12-13
+    excerpt: "The top three signals that matter most for ranking are watch time, likes and sends."
+    excerpt_2: "Likes are slightly more important for connected content, and sends are slightly more important for unconnected content."
+
+  - key: ig2022recs
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators
+    title: "What Creators Need To Know About Instagram Recommendations"
+    published: 2022-08-30
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "how many and how quickly other people are liking, commenting, sharing and saving a post"
+    excerpt_2: "can still be distributed normally to your followers, but we try not to recommend it to non-followers."
+
+  # ---------- 多目标排序、混杂与去偏（其他平台，方法来源） ----------
+  - key: covington2016youtube
+    type: PAPER
+    url: https://Www.Gwern.net/doc/ai/nn/retrieval/2016-covington.pdf
+    title: "Deep Neural Networks for YouTube Recommendations"
+    published: 2016-09
+    venue: RecSys 2016（出版方页面 https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/）
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "Ranking by click-through rate often promotes deceptive videos that the user does not complete"
+    excerpt_2: "the positive (clicked) impressions are weighted by the observed watch time on the video"
+    excerpt_3: "Our final ranking objective is constantly being tuned based on live A/B testing results"
+    note: 正文摘录读自论文全文 PDF 的公开存档副本；出版方页面只有摘要。
+
+  - key: zhao2019multitask
+    type: PAPER
+    url: https://research.google/pubs/recommending-what-video-to-watch-next-a-multitask-ranking-system/
+    title: "Recommending What Video to Watch Next: A Multitask Ranking System"
+    published: 2019-09
+    venue: RecSys 2019
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "the presence of multiple competing ranking objectives"
+    excerpt_2: "implicit selection biases in user feedback"
+    excerpt_3: "soft-parameter sharing techniques such as Multi-gate Mixture-of-Experts so as to efficiently optimize for multiple ranking objectives"
+
+  - key: zhan2022duration
+    type: PAPER
+    url: https://arxiv.org/abs/2206.06003v1
+    title: "Deconfounding Duration Bias in Watch-time Prediction for Video Recommendation"
+    published: 2022-06-13
+    venue: arXiv:2206.06003（作者来自快手）
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "duration is a confounding factor that concurrently affects video exposure and watch-time prediction"
+    excerpt_2: "Models trained on this imbalanced data face the risk of bias amplification"
+    excerpt_3: "We have fully launched our approach on Kuaishou App"
+
+  - key: gao2022kuairand
+    type: PAPER
+    url: https://arxiv.org/abs/2208.08696
+    title: "KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos"
+    published: 2022-08-18
+    venue: CIKM 2022（DOI 10.1145/3511808.3557624）
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-12-05
+    excerpt: "randomly exposed videos inserted in the recommendation feeds in two weeks"
+    excerpt_2: "KuaiRand records 12 kinds of user feedback signals"
+    excerpt_3: "we enable the research of advanced debiasing large-scale recommendation scenarios for the first time"
+
+  - key: chen2024shorter
+    type: PAPER
+    url: https://arxiv.org/html/2410.16058v1
+    title: "Shorter Is Different: Characterizing the Dynamics of Short-Form Video Platforms"
+    published: 2024-10-21
+    venue: arXiv:2410.16058
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-11-05
+    excerpt: "We find that videos are shortened by multiples on Kuaishou."
+    excerpt_2: "Users interact with videos less per view, but top videos can even more effectively acquire users’ collective attention."
+    excerpt_3: "ordinary content creators have higher probabilities of producing hit videos."
+
+  - key: cunningham2024nonengagement
+    type: PAPER
+    url: https://arxiv.org/abs/2402.06831
+    title: "What We Know About Using Non-Engagement Signals in Content Ranking"
+    published: 2024-02-09
+    venue: arXiv:2402.06831
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "Many online platforms predominantly rank items by predicted user engagement."
+    excerpt_2: "There is strong evidence that ranking by predicted engagement is effective in increasing user retention."
+    excerpt_3: "Predicted engagement often has a negative relationship with quality scores."
+    excerpt_4: "Surveys can provide information that engagement signals do not."
+
+  # ---------- 平台对诱导互动的规则 ----------
+  - key: tiktok_integrity
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/community-guidelines/en/integrity-authenticity/
+    title: "Integrity and Authenticity"
+    published: null   # 抓取副本显示 Last updated: March 2023；另一路径版本标 Released April 17, 2024，未核实哪版为现行
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: unknown
+    excerpt: "Content is ineligible for the FYF if it seeks to trick or manipulate others to increase followers, likes, or views."
+    excerpt_2: "“like-for-like” promises and false incentives for engaging with content"
+
+  - key: smt2024ctas
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagram-clarifies-advice-on-single-word-ctas-and-longer-reels/718151/
+    title: "Instagram Clarifies Advice on Single Word CTAs and Longer Reels"
+    published: 2024-06-05
+    accessed: 2026-12-14
+    excerpt: "If we believe your content explicitly asks for engagement through shares, comments, tags, or other actions"
+    excerpt_2: "then we won't recommend it"
+    excerpt_3: "What is engagement bait is if the end goal is to simply maximize the quantity of engagements"
+    excerpt_4: "An example of this is asking people to comment with a specific word, number, or emoji."
+    note: 行业媒体转引 Instagram 的说明；excerpt 与 excerpt_2 是同一句的前后两段。
+
+  # ---------- 创作者后台可见的信号 ----------
+  - key: tiktok_analytics_intro
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/creator-academy/en/article/tool-analytics-intro
+    title: "TikTok Creator Academy: tool-analytics-intro"
+    published: null
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: unknown
+    excerpt: "average watch time, watched the full video (percentage of viewers who watched the entire video)"
+    excerpt_2: "Traffic Source: Learn how your audience found your content and from where on TikTok (For You feed, profile, etc)."
+    note: 抓取结果没有页面标题，title 用 URL 中的文章标识代替；online 模式下标题比对不适用。
+
+  - key: smt2025retention
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagram-adds-retention-insights-reels/758464/
+    title: "Instagram Adds Retention Metrics for Reels"
+    published: 2025-08-24
+    accessed: 2026-12-14
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "skip rate is the percentage of views from people who decided to skip your reel during those first 3 seconds."
+    excerpt_2: "we're also replacing the view rate metric with skip rate in the coming weeks."
+    note: 行业媒体引用 Instagram 的公告原文。
+
+  - key: ig2024trialreels
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-trial-reels
+    title: "Trial reels: Try content with non-followers first to see what performs best"
+    published: 2024-12-10
+    accessed: 2026-12-13
+    excerpt: "Trial reels will be shown to non-followers first."
+    excerpt_2: "Approximately 24 hours after you share a trial reel, you can view key engagement metrics in the reels viewer"
