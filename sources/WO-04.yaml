@@ -1,0 +1,211 @@
+# WO-04 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-15 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 复用已登记的键（ling2021tiktokvirality、zannettou2024donation、mosseri2023ranking、crane2008dynamic、
+# tiktok2024fyfrestrict）时，摘录均为本单当日重新抓取的结果；URL 为本单实际读取的版本，可能与旧单登记的镜像不同。
+sources:
+  # ---------- 单条内容的衰减 ----------
+  - key: socialinsider2025views
+    type: CASE
+    url: https://www.socialinsider.io/blog/tiktok-virality-insights/
+    title: "How Long Does It Take for a TikTok to Get Views?"
+    published: 2025-10-23
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-12-14
+    excerpt: "videos collect the highest surge in views within the first 1–5 days after posting"
+    excerpt_2: "view growth slows and stabilizes between 6.4K–7.3K views over the next few weeks"
+    excerpt_3: "The findings of this study are based on the analysis of 16,978,075 TikTok videos"
+    excerpt_4: "The findings of research are based on the analysis of 6M TikTok posts, coming from 72K accounts"
+    note: >-
+      行业分析公司的博客，样本为粉丝 1K–1M 的品牌账号（2025-01 至 2025-08）。方法未公开；
+      样本量在文中前后不一致（方法部分 16,978,075 条视频，引言 6M 条帖子、72K 个账号）。
+
+  - key: ling2021tiktokvirality
+    type: PAPER
+    url: https://par.nsf.gov/servlets/purl/10399977
+    title: "Slapping Cats, Bopping Heads, and Oreo Shakes: Understanding Indicators of Virality in TikTok Short Videos"
+    published: 2021-11-03
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: unknown
+    excerpt: "98% of viral short videos are at the prime of their lifespan, while 85% of non-viral ones are too old to be seen."
+    excerpt_2: "online events that go viral are likely to do so shortly after they are posted"
+    note: NSF 公共存取库的版本（与 arXiv 2111.02452 同文）；样本 400 条视频，与 WO-02 的 C-WO02-13 是同一批数据。
+
+  - key: zannettou2024donation
+    type: PAPER
+    url: https://pure.tudelft.nl/ws/portalfiles/portal/209246642/3613904.3642433.pdf
+    title: "Analyzing User Engagement with TikTok's Short Format Video Recommendations using Data Donations"
+    published: 2024-05
+    venue: CHI 2024
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "median: 3.29 days vs. median: 1.21 days for followings and non-followings, respectively"
+    excerpt_2: "Video Age: The difference between the video's creation date and the date that our participant watched the video."
+    excerpt_3: "We recruited 347 TikTok users and collected 9.2M TikTok video recommendations they received."
+    note: >-
+      CHI 2024 正式版（TU Delft 机构库）。原句前半写"videos from followings tend to be newer"，
+      与括号内数字方向相反（关注来源中位数 3.29 天大于非关注 1.21 天），本单只使用数字并在正文提示矛盾。
+      与 Vombatkere 等 2024（C-WO01-04）为同一批 347 名用户的数据捐赠，证据不独立。
+
+  - key: crane2008dynamic
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2572957
+    title: "Robust dynamic classes revealed by measuring the response function of a social system"
+    published: 2008-10-14
+    venue: PNAS 105(41)
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-11-10
+    excerpt: "most videos' dynamics (≈90%) either do not experience much activity or can be described statistically as a Poisson process"
+    excerpt_2: "the endogenous critical class with an exponent 1 − 2θ"
+    excerpt_3: "θ = 0.4 ± 0.1"
+    excerpt_4: "relaxing with an exponent 1 − θ"
+    excerpt_5: "relax as 1/t1+θ"
+    excerpt_6: "nearly 5 million time series"
+    note: PubMed Central 全文；数据为近 500 万条 YouTube 视频 8 个月的日内播放序列（2007–2008）。
+
+  - key: mosseri2023ranking
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/instagram-ranking-explained
+    title: "Instagram Ranking Explained"
+    published: 2023-05-31
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "more mundane information about the content itself, like when it was posted"
+    excerpt_2: "Account Status is the best way to understand if your account and content is eligible to be recommended on Instagram."
+    excerpt_3: "If anything makes your content less visible, you should know about it and be able to appeal."
+
+  - key: tiktok2024fyfrestrict
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/cgupdate?lang=en-ZA
+    title: "More updates to help the TikTok community create and share safely"
+    published: 2024-04-22
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "make an entire account temporarily ineligible for recommendation in the For You feed"
+    excerpt_2: "This new feature will enable creators to quickly audit their account and their last 30 posts"
+    excerpt_3: "Their account and content will be harder to find in search."
+
+  # ---------- 非算法流量 ----------
+  - key: forbes2023heating
+    type: CASE
+    url: https://www.forbes.com.au/news/innovation/tiktoks-secret-heating-button-can-make-anyone-go-viral
+    title: "TikTok's secret 'heating' button can make anyone go viral"
+    published: 2023-01-20
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: unknown
+    excerpt: "boosting videos into the For You feed through operation intervention"
+    excerpt_2: "around 1-2%"
+    excerpt_3: "TikTok has never publicly disclosed that it engages in heating."
+    excerpt_4: "that content makes up approximately .002% of videos in For You feeds."
+    excerpt_5: "achieve a certain number of video views,"
+    note: >-
+      Forbes（Emily Baker-White）报道，澳大利亚版转载页。excerpt_2 是报道引用的内部文档 MINT Heating Playbook 的说法
+      （加热视频约占每日总播放的 1–2%）；TikTok 发言人称美国区获批推广的内容约占 For You 视频的 0.002%，未直接回应 1–2%。
+
+  # ---------- 外部审计：机器人账号 ----------
+  - key: mosnar2025revisiting
+    type: PAPER
+    url: https://arxiv.org/pdf/2504.18140
+    title: "Revisiting Algorithmic Audits of TikTok: Poor Reproducibility and Short-term Validity of Findings"
+    published: 2025-07
+    venue: SIGIR 2025
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: unknown
+    excerpt: "these one-shot audit findings often hold only in the short term"
+    excerpt_2: "stemming from social media platform changes and content evolution"
+    excerpt_3: "where the average similarity in feeds amounted to 35%"
+    excerpt_4: "The average Jaccard similarity between the video feeds of these users is only 10%"
+    excerpt_5: "watch is the strongest personalisation factor, followed by the follow action."
+    excerpt_6: "The ratio of videos containing at least one of the hashtags is around 36%"
+    excerpt_7: "the ratio of videos containing at least one of the creators is 6%"
+    excerpt_8: "Just by choosing a different evaluation metric, we can observe completely different findings."
+    excerpt_9: "follow action does not seem to work on the web interface even for non-bot accounts."
+    note: >-
+      复现 Boeker 与 Urman 2022、Vombatkere 等 2024（部分复现 Mousavi 等 2024）；数据采集于 2025-01 至 2025-02。
+      正文报告：相似度约 35% 降到约 10%；观看成为最强信号、关注第二；个性化占比按话题标签约 36%、按创作者约 6%。
+
+  - key: ibrahim2025partisan
+    type: PAPER
+    url: https://arxiv.org/html/2501.17831v2
+    title: "TikTok's recommendations skewed towards Republican content during the 2024 U.S. presidential race"
+    published: 2025-05-07
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-12-09
+    excerpt: "create hundreds of 'sock puppet' TikTok accounts in Texas, New York, and Georgia"
+    excerpt_2: "our experiments may not fully capture the complexity of real user behavior"
+    excerpt_3: "11.8% more party-aligned recommendations compared to their Democratic-seeded counterparts"
+    excerpt_4: "each week, 21 new TikTok accounts are created by randomly combining"
+    excerpt_5: "Over the duration of 27 weeks, 567 experiments were conducted."
+    excerpt_6: "Of the 567 experiments conducted, 323 met our inclusion criteria."
+    note: >-
+      方法部分：27 周、每周新建 21 个账号，共 567 次实验运行，其中 323 次符合纳入标准。
+      论文不同章节给出的视频总数不一致（摘要约 39.4 万，引言 34 万以上），本单不引用总数。
+
+  - key: nutakki2026igcomments
+    type: PAPER
+    url: https://arxiv.org/html/2603.21953
+    title: "You See It, They Don't: An Exploratory Study of User-to-User Variation in Instagram Comments"
+    published: 2026-04-30
+    venue: ICWSM 2026（short paper）
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-10-14
+    excerpt: "Using four sock-puppet accounts varying in gender and political leaning"
+    excerpt_2: "Variation is better explained by account metrics like comment and follower counts than by user attributes."
+    excerpt_3: "on average, only 12% of the comments differ across users"
+
+  # ---------- 外部审计：平台合作实验 ----------
+  - key: guess2023chrono
+    type: PAPER
+    url: https://www.networkscienceinstitute.org/publications/how-do-social-media-feed-algorithms-affect-attitudes-and-behavior-in-an-election-campaign
+    title: "How do social media feed algorithms affect attitudes and behavior in an election campaign?"
+    published: 2023-07-27
+    venue: Science 381(6656), 398–404
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-12-14
+    excerpt: "Moving users out of algorithmic feeds substantially decreased the time they spent on the platforms and their activity."
+    excerpt_2: "The amount of political and untrustworthy content they saw increased on both platforms"
+    note: Science 论文的摘要页（Network Science Institute 收录）；Guess、Malhotra、Pan 等，2020 年美国大选期间与 Meta 合作的随机实验。
+
+  # ---------- 外部审计：研究接口与数据完整性 ----------
+  - key: entrena2025researchapi
+    type: PAPER
+    url: https://arxiv.org/abs/2506.09746
+    title: "TikTok's Research API: Problems Without Explanations"
+    published: 2025-06-12
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "The current API lacks the necessary capabilities for thorough independent research and scrutiny."
+    excerpt_2: "Our experiment reveals that the API fails to provide metadata for one in eight videos provided through data donations"
+    note: 据摘要转述，该接口是 TikTok 2023 年为满足欧盟 DSA 在欧洲扩展的 Research API。
+
+  - key: corso2024researchapi
+    type: PAPER
+    url: https://arxiv.org/pdf/2402.13855
+    title: "What we can learn from TikTok through its Research API"
+    published: 2024-04-04
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-11-28
+    excerpt: "The API failed to meet the required quotas, delivering at most 65% (out of 72k) of the requested videos"
+    excerpt_2: "the TikTok Research API service is a black-box system and we cannot explore the inner mechanisms"
+
+  - key: steel2025hour
+    type: PAPER
+    url: https://arxiv.org/html/2504.13279v5
+    title: "Just Another Hour on TikTok: ID sampling to obtain a complete slice of TikTok"
+    published: 2026-05-19
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-11-25
+    excerpt: "at 26 days after post time, deleted posts accounted for 12% of posts, and at 215 days after post time, they accounted for 20% of posts"
+    excerpt_2: "shows significant deviations in terms of metadata and availability of posts"
+
+  - key: ec2025dsadataaccess
+    type: PLATFORM_DOC
+    url: https://digital-strategy.ec.europa.eu/en/news/commission-adopts-delegated-act-data-access-under-digital-services-act
+    title: "Commission adopts delegated act on data access under the Digital Services Act"
+    published: 2025-07-02
+    accessed: 2026-12-15
+    tool_copy_retrieved_at: 2026-12-08
+    excerpt: "On 2 July 2025, the Commission published a delegated act."
+    excerpt_2: "to research the systemic risks and on the mitigation measures in the European Union"
+    note: 监管方（欧盟委员会）的一手官方文件；证据等级体系没有"监管文件"一类，按一手官方文档归入 PLATFORM_DOC。
