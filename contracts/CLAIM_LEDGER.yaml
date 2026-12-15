@@ -47,6 +47,8 @@ claims:
   sources:
   - boeker2022personalization
   - vombatkere2024exploration
+  conflicts_with:
+  - C-WO04-10
 - id: C-WO01-05
   wo: WO-01
   statement: ByteDance 公开的 Monolith 系统采用无冲突嵌入表（带过期与频次过滤）和在线训练，论文声明落地于 BytePlus Recommend，摘要未提及 TikTok。
@@ -403,6 +405,138 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO04-01
+  wo: WO-04
+  statement: Socialinsider 2025 对粉丝 1K–1M 品牌账号 TikTok 视频的统计：最大增长在发布后第 1–5 天，之后几周放缓趋稳；方法未公开、样本量前后不一致，只作量级参考。
+  evidence: CASE
+  status: active
+  sources:
+  - socialinsider2025views
+- id: C-WO04-02
+  wo: WO-04
+  statement: Zannettou 等（CHI 2024）数据捐赠：观看时视频年龄中位数关注来源 3.29 天、非关注来源 1.21 天（原文文字方向与数字矛盾，只用数字）；推荐流观看集中在新视频。与 C-WO01-04、C-WO02-11 为同一批数据，证据不独立。
+  evidence: PAPER
+  status: active
+  sources:
+  - zannettou2024donation
+- id: C-WO04-03
+  wo: WO-04
+  statement: Ling 等 2021：98% 的病毒短视频处于生命周期黄金期，85% 的非病毒视频已太老而不再被看到；与 C-WO02-13 同一批 400 条数据，只迁移"视频年龄是强相关因素"。
+  evidence: PAPER
+  status: active
+  sources:
+  - ling2021tiktokvirality
+- id: C-WO04-04
+  wo: WO-04
+  statement: Crane 与 Sornette（YouTube 2008）：约 90% 视频活动很少或近似泊松；爆发后按松弛指数分三类（内生临界 1−2θ、外生临界 1−θ、外生次临界 1/t^(1+θ)），θ=0.4±0.1；只迁移"用衰减形状诊断来源"的思路。
+  evidence: PAPER
+  status: active
+  sources:
+  - crane2008dynamic
+- id: C-WO04-05
+  wo: WO-04
+  statement: Instagram 2023-05 排序说明把帖子发布时间列为 Feed 信号；Reels 输入信号是否包含发布时间未核实。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - mosseri2023ranking
+- id: C-WO04-06
+  wo: WO-04
+  statement: 两平台有推荐资格自查入口：Instagram Account Status（并称降低可见度的情况应让创作者知道并可申诉）；TikTok 2024-04 推出 Account Check 检查账号与最近 30 条帖子。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - mosseri2023ranking
+  - tiktok2024fyfrestrict
+- id: C-WO04-07
+  wo: WO-04
+  statement: 分批试投推荐流中单条视频衰减以分段断崖为主（某关未通过即停止推荐投放），硬拟合平滑幂律会误读；仿真中通过 2 关以上的视频超额下降均 > 2（自然对数），平滑幂律均 < 1，断崖位置与推荐停止相差不超过 6 小时。形状由设定带出，只说明机制充分性。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO04-08
+  wo: WO-04
+  statement: 账号流量衰减至少有四种观测上相似的成因：推荐资格限制、回归均值、平台侧变化（重训、规则、人工加热结束）、感兴趣人群耗尽；需按可观测性从高到低排查。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO04-09
+  wo: WO-04
+  statement: Forbes 2023-01 报道 TikTok 存在人工加热，内部文档称加热视频约占每日总播放 1–2%；TikTok 称美国区获批推广内容约占 For You 视频 0.002%，未直接回应 1–2%。
+  evidence: CASE
+  status: active
+  sources:
+  - forbes2023heating
+- id: C-WO04-10
+  wo: WO-04
+  statement: Mosnar 等（SIGIR 2025，数据 2025-01 至 02）复现 TikTok 审计：一次性审计发现往往只短期成立；用户间推荐流平均相似度从 35% 降到约 10%，观看成为最强个性化因素、关注其次，含已互动话题标签的视频比例约 36%、含已互动创作者的约 6%（与 30%–50% 的利用占比口径不同）；换一个评估指标可能得到完全不同的发现。
+  evidence: PAPER
+  status: active
+  sources:
+  - mosnar2025revisiting
+  conflicts_with:
+  - C-WO01-04
+- id: C-WO04-11
+  wo: WO-04
+  statement: Ibrahim 等 2025：2024 美国大选期间三州 27 周每周新建 21 个机器人账号（567 次运行、323 次纳入），共和党倾向账号同党派推荐约多 11.8%；本单只迁移多地点、多周、每周新账号的审计设计。
+  evidence: PAPER
+  status: active
+  sources:
+  - ibrahim2025partisan
+- id: C-WO04-12
+  wo: WO-04
+  statement: Nutakki 等（ICWSM 2026）用 4 个机器人账号审计 Instagram 评论排序，约 12% 可见评论因用户而异，差异更多由账号指标解释；Instagram 公开审计证据规模小。
+  evidence: PAPER
+  status: active
+  sources:
+  - nutakki2026igcomments
+- id: C-WO04-13
+  wo: WO-04
+  statement: Guess 等（Science 2023）：2020 年与 Meta 合作随机把 Facebook 与 Instagram 用户 Feed 改为时间倒序，使用时长与活动明显下降、所见内容改变；平台合作随机实验是识别排序作用的最强外部证据。
+  evidence: PAPER
+  status: active
+  sources:
+  - guess2023chrono
+- id: C-WO04-14
+  wo: WO-04
+  statement: TikTok Research API 数据不完整：数据捐赠中约每 8 条视频有 1 条不返回元数据且无说明（Entrena-Serrano 等 2025）；按配额请求最多交付 65%（Corso 等 2024）。
+  evidence: PAPER
+  status: active
+  sources:
+  - entrena2025researchapi
+  - corso2024researchapi
+- id: C-WO04-15
+  wo: WO-04
+  statement: Steel 等 ID 抽样：TikTok 帖子发布 26 天后已删除 12%、215 天后 20%；研究接口与网页在元数据与可得性上有明显偏差；只用仍在线视频画衰减可能有生存偏差。
+  evidence: PAPER
+  status: active
+  sources:
+  - steel2025hour
+- id: C-WO04-16
+  wo: WO-04
+  statement: 欧盟委员会 2025-07-02 发布 DSA 数据访问授权法规，经审核的研究者可访问超大型平台内部数据以研究欧盟系统性风险；不适用于创作者，也不说明欧盟以外地区。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ec2025dsadataaccess
+- id: C-WO04-17
+  wo: WO-04
+  statement: 回归均值推演：播放分布不变时，爆款后 20 条中位数仅约为爆款的 0.13（σ=1.0），相对爆款前基线基本不变；S-03 规则几乎不误报，真实下降一半时检出率 σ≈0.6 约 0.78、σ≈1.0 约 0.28。数值随设定变化，只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO04-18
+  wo: WO-04
+  statement: 审计功效推演：账号间有随机差异时有效样本量由账号数主导；每组总观看 1 万次时 10 号×1000 条功效约 0.25，40 号×250 条约 0.73，80 号×125 条约 0.95（设计效应 1+(m−1)·ICC）。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO04-19
+  wo: WO-04
+  statement: 分发参数（衰减速度、信号杠杆、阈值位置）有有效期，应在平台重训或规则更新后及固定周期（如 90 天）重新估计，不作为长期常数。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:
@@ -411,3 +545,10 @@ conflicts:
   ruling: C-WO01-02 是 TikTok 官方 2020 年对排序输入的说法（粉丝数不是直接因素）；C-WO02-13 是 2021 年前 400 条视频的相关性分类结果（粉丝数预测力最强）。二者测的不是同一件事：前者是排序模型的直接输入，后者是包含 Following 流量与早期互动等间接路径在内的总相关；且两者都早于 2026 年美国区重训。没有证据表明其中一条已被推翻。
   decided_in: WO-02
   outcome: 两条都保留，限定适用条件：C-WO01-02 只指直接输入，C-WO02-13 只指相关预测力；用 WO-01 的 S-02（控制与不控制早期互动两组回归）区分直接与间接作用。
+- id: X-002
+  claims:
+  - C-WO01-04
+  - C-WO04-10
+  ruling: C-WO01-04 是 2021–2023 年数据的审计结论（Boeker 与 Urman 机器人审计中关注影响最强；Vombatkere 等数据捐赠中利用占 30%–50%）；C-WO04-10 是 2025-01 至 02 用机器人账号对同一设计的复现（观看最强、关注第二；含已互动创作者的视频比例约 6%、含已互动话题标签的约 36%，与利用占比口径不同）。二者测量时间不同，且 Vombatkere 的占比来自数据捐赠、复现用机器人，方法不同；复现还显示相似度指标的选择会改变结论。没有证据表明 2021–2023 年的测量本身有误，差异最可能来自平台与内容随时间的变化。两条都早于 2026 年美国区重训。
+  decided_in: WO-04
+  outcome: 两条都保留，限定时间：C-WO01-04 只代表 2021–2023 年，C-WO04-10 只代表 2025 年初；"观看者一侧的关注、点赞、观看时长都会改变推荐"这一方向结论两者一致，继续有效；"哪种行为最强"与个性化占比不作为 2026 年的事实使用，WO-01 第 3 章"关注动作在审计中对推荐影响最强"一行同样只代表 2021–2023 年。需要时按 WO-04 S-04 用自有数据复验。
