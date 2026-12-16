@@ -1,0 +1,204 @@
+# WO-05 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-16 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# Pew Research Center 报告：非同行评审，但抽样框、问卷与账号核对方法公开，本单按 PAPER 归类（见 plans 与审计视角 A）。
+# 复用已登记的键：zannettou2024donation（本单读取作者主页 PDF 镜像）、tiktok_analytics_intro（本单当日重新抓取）。
+sources:
+  # ---------- 参与深度与集中度 ----------
+  - key: pew2024tiktokusers
+    type: PAPER
+    url: https://www.pewresearch.org/internet/2024/02/22/how-u-s-adults-use-tiktok.md
+    title: "How U.S. Adults Use TikTok"
+    published: 2024-02-22
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "The top 25% of U.S. adults on TikTok by posting volume produce 98% of all publicly accessible videos from this group."
+    excerpt_2: "About half of all U.S. adults on the site have never posted a video themselves."
+    excerpt_3: "The median poster has put up a total of six public videos."
+    excerpt_4: "The median U.S. adult user follows 154 other accounts but has just 36 accounts who follow them"
+    excerpt_5: "To conduct this analysis, we surveyed 2,745 U.S. adult TikTok users in August 2023."
+    excerpt_6: "869 of these respondents volunteered a valid TikTok handle"
+    excerpt_7: "This allowed us to analyze their actual (observed) behaviors on the platform."
+    note: Pew 页面的 Markdown 版本（与 HTML 版同文）。
+
+  - key: pew2021eighty20
+    type: PAPER
+    url: https://www.pewresearch.org/decoded/2021/02/25/contending-with-the-80-20-rule-when-studying-online-behavior/
+    title: "Contending with the 80/20 rule when studying online behavior"
+    published: 2021-02-25
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "we've found that the most active 10% of Twitter users produce 80% of all tweets from U.S. adults"
+    excerpt_2: "10% of the most popular YouTube channels produce 70% of all the videos from that group."
+    excerpt_3: "we are often trying to measure the experiences of typical users, in our reports we usually report on medians rather than means."
+    excerpt_4: "By presenting our findings based on users rather than posts"
+    note: Pew 方法论博客（Decoded）；例子是 Twitter 与 YouTube，不含 TikTok 或 Instagram。
+
+  - key: omar2020watch
+    type: PAPER
+    url: https://distantreader.org/stacks/journals/ijim02/ijim02-12429.pdf
+    title: "Watch, Share or Create: The Influence of Personality Traits and User Motivation on TikTok Mobile Video Usage"
+    published: 2020
+    venue: International Journal of Interactive Mobile Technologies 14(04), 121-137
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "it was users’ motivations, not personality traits, that have significant influence on TikTok use."
+    excerpt_2: "archiving (β =.380, p<.001) and self-expression (β =.391, p<.001) were significant predictors to TikTok producing behavior"
+    excerpt_3: "A sample of 385 TikTok users was finally achieved"
+    excerpt_4: "the majority were from China (87.5%)"
+    excerpt_5: "Data was drawn from an online survey conducted in March 2019."
+    note: >-
+      期刊 PDF 的公开镜像（期刊页面 https://www.online-journals.org/index.php/i-jim/article/view/12429 ，
+      摘要中同样写有"consuming, participating and producing behaviors"）。
+
+  - key: bossen2020ug
+    type: PAPER
+    url: https://eprints.kingston.ac.uk/id/eprint/47303/6/Bossen-C-47303-AAM.pdf
+    title: "Uses and gratifications sought by pre-adolescent and adolescent TikTok consumers"
+    published: 2020
+    venue: Young Consumers 21(4)
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "passive consumptive behaviours were prevalent amongst both pre-adolescent and adolescent group"
+    excerpt_2: "the gratification of entertainment/affect was the primary driver behind all behaviours"
+    excerpt_3: "by fame-seeking, self-expression, and identity-creation needs"
+    excerpt_4: "contributory behaviours were motivated by a wish to expand one's social networks"
+    excerpt_5: "The respondents were aged between 11-16"
+    excerpt_6: "actual TikTok consumers within the sample accounted for 51% (n=159)"
+    note: 金斯顿大学知识库的作者接受稿（AAM）。
+
+  # ---------- 个人数据下载与行为分布 ----------
+  - key: zannettou2024donation
+    type: PAPER
+    url: https://homes.cs.washington.edu/~franzi/pdf/zannettou-tiktok-chi24.pdf
+    title: "Analyzing User Engagement with TikTok's Short Format Video Recommendations using Data Donations"
+    published: 2024-05
+    venue: CHI 2024
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "Search History: A record of the search queries the user made on TikTok, along with the time they made each query."
+    excerpt_2: "Share History: A record of the videos the user shared, the time they shared them, and the method used to share"
+    excerpt_3: "13K search actions from 332 participants"
+    excerpt_4: "24.9K shares from 253 participants"
+    excerpt_5: "52.4K comments from 227 participants"
+    excerpt_6: "given that shares comprise only 2% of all engagement actions"
+    excerpt_7: "9.2M video views made between July 26, 2020, and February 21, 2022"
+    excerpt_8: "We recruited 347 TikTok users and collected 9.2M TikTok video recommendations they received."
+    note: >-
+      作者主页的 PDF 镜像（与 WO-02、WO-04 登记的 TU Delft 版本同文）。数据为 347 名用户的捐赠，
+      与 C-WO01-04（Vombatkere 等部分）、C-WO02-11、C-WO04-02 同一批数据，证据不独立。
+
+  # ---------- 搜索入口 ----------
+  - key: tc2024tiktoksearch
+    type: CASE
+    url: https://techcrunch.com/2024/09/24/tiktok-comes-for-googles-ad-business-as-it-starts-letting-advertisers-target-its-search-results-page
+    title: "TikTok comes for Google's ad business as it starts letting advertisers target its search results page"
+    published: 2024-09-24
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-11-21
+    excerpt: "the company says that 57% of its users utilize its search functionality"
+    excerpt_2: "23% of users search for something within 30 seconds of opening up the app."
+    note: TechCrunch（Aisha Malik）转引 TikTok 自己的研究；方法、地区与时间窗未公开。
+
+  - key: adobe2026tiktoksearch
+    type: CASE
+    url: https://www.adobe.com/express/learn/blog/using-tiktok-as-a-search-engine
+    title: "Using TikTok as a search engine: Consumer and business perspectives"
+    published: 2026-02-17
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-12-14
+    excerpt: "Adobe Express surveyed 807 consumers and 200 small business owners in the US for this report."
+    excerpt_2: "Nearly one in two consumers (49%) use TikTok as a search engine."
+    excerpt_3: "consumers said they prefer video tutorials (61%) the most"
+    excerpt_4: "Among Gen Z, the preference for TikTok over Google has declined, from nearly one in 10 (8%) in 2024 to just 4% by 2026."
+    excerpt_5: "Data was collected in January 2026."
+    note: 软件公司营销博客中的消费者问卷，抽样方法未公开，只作量级参考。
+
+  # ---------- 私域转发与社交位置 ----------
+  - key: bi2025mosseridms
+    type: CASE
+    url: https://www.aol.com/news/instagram-head-adam-mosseri-paradigm-100002747.html
+    title: "Instagram head Adam Mosseri on the 'paradigm shift' from posting in public to sharing in private"
+    published: 2025-05-21
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-10-23
+    excerpt: "there are way more photos and videos shared into DMs than into stories"
+    excerpt_2: "The amount of content people post publicly in feeds is going down across the entire industry"
+    note: >-
+      Business Insider（Peter Kafka）对 Adam Mosseri 的采访，经 AOL 转载；页面显示"Updated Wed, May 21, 2025"，
+      原始采访日期未核实。published 填页面更新日期。
+
+  - key: smt2024sendsperreach
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagram-chief-post-share-rates-key-driver-reach/716540/
+    title: "Instagram Chief Says Post Share Rates Are Now a Key Driver of Reach"
+    published: 2024-05-19
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "generally, I think the rate is more important than the count."
+    excerpt_2: "But sends per reach correlate more, in my experience, with overall reach than anything else,"
+    note: Social Media Today（Andrew Hutchinson）转引 Mosseri 的话；原文为个人经验语气（in my experience），未区分粉丝与非粉丝。
+
+  # ---------- 创作者可见的汇总指标 ----------
+  - key: metagraph_iginsights
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/docs/instagram-platform/api-reference/instagram-user/insights
+    title: "Instagram User Insights - Instagram Platform"
+    published: null
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "Break down results by followers or non-followers."
+    excerpt_2: "The number of shares of your posts, stories, reels, videos and live videos."
+    excerpt_3: "The number of saves of your posts, reels, and videos."
+    excerpt_4: "Not returned if the IG User has less than 100 followers."
+    excerpt_5: "Not returned if the IG User has less than 100 engagements during the timeframe."
+    note: Meta 开发者文档（Instagram Graph API，适用于专业账号）；页面标题按文档路径填写，online 模式标题比对可能需调整。
+
+  - key: tiktok_analytics_intro
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/creator-academy/en/article/tool-analytics-intro
+    title: "TikTok Creator Academy: tool-analytics-intro"
+    published: null
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "traffic source type (where viewers found your videos, including your profile, the For You feed, etc.)"
+    excerpt_2: "Learn your viewers' gender, age, and location distribution."
+    excerpt_3: "Learn the keywords that your audience is commenting on."
+    note: >-
+      与 WO-03 同一页面，本单当日重新抓取。页面未提到新老观看者、粉丝与非粉丝拆分、搜索词或收藏数（抓取工具核对结论，非原文）。
+      TikTok 支持中心的分析说明页被 robots 规则拒绝抓取，未读取。
+
+  # ---------- 平台使用面 ----------
+  - key: pew2026tiktokfacts
+    type: PAPER
+    url: https://pewresearch.org/short-reads/2026/03/02/8-facts-about-americans-and-tiktok
+    title: "8 facts about Americans and TikTok"
+    published: 2026-03-02
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "About four-in-ten U.S. adults (37%) say they use TikTok, up from 21% in 2021."
+    excerpt_2: "About six-in-ten adults under 30 (63%) say they're on the platform, compared with smaller shares of older adults."
+    excerpt_3: "conducted Feb. 5-June 18, 2025."
+
+  - key: pew2026tiktoknews
+    type: PAPER
+    url: https://pewresearch.org/short-reads/2026/10/19/1-in-5-americans-regularly-get-news-on-tiktok/
+    title: "1 in 5 Americans regularly get news on TikTok"
+    published: 2026-10-19
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: unknown
+    excerpt: "A fifth of U.S. adults regularly get news on TikTok, according to a Pew Research Center survey from August."
+    excerpt_2: "Looking specifically at U.S. adults who use TikTok, 53% say they regularly get news on the platform."
+    excerpt_3: "Survey of U.S. adults conducted Aug. 24-30, 2026."
+
+  - key: pew2025teens
+    type: PAPER
+    url: https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025.md
+    title: "Teens, Social Media and AI Chatbots 2025"
+    published: 2025-12-09
+    accessed: 2026-12-16
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "The share of teens who say they are on TikTok almost constantly ticked up slightly to 21% this year, from 16% in 2022."
+    excerpt_2: "Fewer describe their use of Instagram and Snapchat as almost constant (12% for each)."
+    excerpt_3: "The Center conducted an online survey of 1,458 U.S. teens from Sept. 25 to Oct. 9, 2025, through Ipsos."

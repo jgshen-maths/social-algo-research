@@ -1,14 +1,79 @@
 # 人群细分枚举
-# WO-05（四维用户细分框架）负责定义并锁定 6 类人群 ID；锁定后 locked 改为 true。
+# WO-05（四维用户细分框架）定义并锁定 6 类人群 ID（2026-12-16）。
 # check_ledger.py 规则：WO-05 及之后的报告只能使用这里已锁定的 ID。
-version: 0
-locked: false
+# 锁定后改动 ID、名称或判定规则，须在某张工单内提出并经双视角审计通过（与 SCOPE_CONTRACT 同规则）；
+# 门槛数值的校准（S-01）可以在后续工单中更新，但 ID 不变。
+#
+# 适用对象：观看与使用平台的"用户"（观看者），不是创作者账号的体量分层。
+# WO-04 等报告里"新账号与小账号、中腰部、头部、品牌"之类分组描述的是账号体量与流量来源，
+# 继续作为描述性分组使用，不映射成 SEG-*。SEG-CREATOR 指"会发布内容的用户"，与账号体量无关。
+version: 1
+locked: true
 lock_wo: WO-05
+locked_on: 2026-12-16
 expected_count: 6
-dimensions: []        # WO-05 填写四个细分维度，例如：动机 / 消费深度 / 社交位置 / 平台习惯
-segments: []          # WO-05 填写 6 项，每项结构如下：
-#  - id: SEG-XXX        # 大写字母、数字、下划线
-#    name: 人群名称
-#    definition: 可操作化的判定口径（可观测指标 + 阈值）
-#    dimensions: {维度名: 取值}
-#    evidence: [引用键]
+
+dimensions:
+  - key: participation
+    name: 参与深度
+    values: [只看, 轻互动（点赞、收藏）, 表达互动（评论、发送）, 创作发布]
+    basis: 使用与满足研究把短视频使用分为观看、参与、创作三层（C-WO05-01、C-WO05-02）；发布高度集中（C-WO05-03、C-WO05-04）
+  - key: entry
+    name: 内容入口
+    values: [推荐流, 搜索, 关注关系]
+    basis: 推荐流观看中仅约一成来自已关注账号（C-WO02-11）；搜索使用面广但每次观看中占比低（C-WO05-05 至 07）
+  - key: social_position
+    name: 社交位置
+    values: [终端（只接收）, 私域转发（发送给认识的人）, 公域发言（评论区）, 公域广播（自己发布）]
+    basis: 分享向私信迁移（C-WO05-10）；发送率与覆盖相关（C-WO05-11、C-WO01-18）；多数用户粉丝很少（C-WO05-03）
+  - key: motive
+    name: 主导动机
+    values: [娱乐消遣, 信息求知, 社交连接, 自我表达]
+    basis: 使用与满足研究（C-WO05-01、C-WO05-02）；动机只能靠问卷测量，不进入行为判定规则，作为可证伪的预期值（假设 H4）
+
+# 行为判定规则（个体层，需要个人数据下载或自愿捐赠的数据；创作者后台只能看到汇总代理，见报告 S-02）
+assignment_rule:
+  window_days: 28            # 观察窗；不是 28 天时计数门槛按天数等比例换算
+  method: 按 segments 列表顺序逐条判定，命中即停（每人只得一个 ID）；同时保留四个维度的原始取值用于多标签分析
+  thresholds:
+    posts_min: 1.0           # 窗口内发布公开内容条数
+    comments_min: 4.0        # 窗口内评论条数（约每周 1 条）
+    shares_min: 4.0          # 窗口内发送 / 分享次数（含私信与站外）
+    searches_min: 8.0        # 窗口内站内搜索次数（约每周 2 次）
+    follow_view_share_min: 0.30   # 窗口内来自已关注账号的观看占比（约为已报告的整体占比 10.3% 的 3 倍，C-WO02-11）
+  stability_note: >-
+    仿真（sims/wo05_segments.py）显示 28 天窗的个体标签复测 kappa 约 0.6，单窗标签不能当作稳定属性；
+    个体层结论用两个连续窗口都落在同一类的人，或只报告各类占比（占比比个体标签稳定得多），见 C-WO05-16 与 S-01。
+  calibration: 门槛是设计取值，不是估计结果；由 S-01 在自愿捐赠数据上校准，校准后只改数值，不改 ID。
+
+segments:
+  - id: SEG-CREATOR
+    name: 创作发布者
+    definition: 28 天内在该平台发布公开内容 >= 1 条（帖子、视频、Reels；不含仅好友可见与私信）
+    dimensions: {participation: 创作发布, entry: 不限, social_position: 公域广播, motive: 自我表达（预期）}
+    evidence: [pew2024tiktokusers, omar2020watch, bossen2020ug]
+  - id: SEG-CONVERSER
+    name: 评论对话者
+    definition: 不满足 SEG-CREATOR，且 28 天内评论 >= 4 条
+    dimensions: {participation: 表达互动, entry: 不限, social_position: 公域发言, motive: 社交连接（预期）}
+    evidence: [zannettou2024donation, pew2021eighty20, omar2020watch]
+  - id: SEG-SHARER
+    name: 私域转发者
+    definition: 不满足以上两类，且 28 天内发送 / 分享 >= 4 次（私信发送、站外分享都计）
+    dimensions: {participation: 表达互动, entry: 不限, social_position: 私域转发, motive: 社交连接（预期）}
+    evidence: [bi2025mosseridms, smt2024sendsperreach, zannettou2024donation]
+  - id: SEG-SEEKER
+    name: 搜索求知者
+    definition: 不满足以上三类，且 28 天内站内搜索 >= 8 次
+    dimensions: {participation: 只看或轻互动, entry: 搜索, social_position: 终端, motive: 信息求知（预期）}
+    evidence: [tc2024tiktoksearch, adobe2026tiktoksearch, zannettou2024donation]
+  - id: SEG-LOYALIST
+    name: 关注圈层者
+    definition: 不满足以上四类，且 28 天内来自已关注账号的观看占全部观看 >= 30%
+    dimensions: {participation: 只看或轻互动, entry: 关注关系, social_position: 终端, motive: 社交连接（预期）}
+    evidence: [zannettou2024donation, bi2025mosseridms]
+  - id: SEG-DRIFTER
+    name: 推荐流漫游者
+    definition: 以上五类都不满足（只看或只点赞，主要从推荐流获得内容）
+    dimensions: {participation: 只看或轻互动, entry: 推荐流, social_position: 终端, motive: 娱乐消遣（预期）}
+    evidence: [bossen2020ug, pew2024tiktokusers, zannettou2024donation]

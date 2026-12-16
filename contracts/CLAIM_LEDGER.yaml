@@ -537,6 +537,122 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO05-01
+  wo: WO-05
+  statement: Omar 与 Dequan（iJIM 2020，2019-03、385 名、87.5% 来自中国）：TikTok 使用分观看、参与、创作三层，动机而非人格显著影响使用；存档与自我表达预测创作（β 约 0.38、0.39）；只迁移结构。
+  evidence: PAPER
+  status: active
+  sources:
+  - omar2020watch
+- id: C-WO05-02
+  wo: WO-05
+  statement: Bossen 与 Kottasz（2020，英国 11–16 岁 159 名）：被动观看普遍，娱乐与情感满足是首要驱动；创作由扩展社交网络、成名、自我表达与身份建构需求驱动。
+  evidence: PAPER
+  status: active
+  sources:
+  - bossen2020ug
+- id: C-WO05-03
+  wo: WO-05
+  statement: Pew 2024（2023-08 调查 2,745 名美国成年 TikTok 用户，其中 869 人提供账号供观察实际行为）：前 25% 发布者产出 98% 公开视频；约一半从未发布；中位发布者 6 条；中位用户关注 154、粉丝 36。
+  evidence: PAPER
+  status: active
+  sources:
+  - pew2024tiktokusers
+- id: C-WO05-04
+  wo: WO-05
+  statement: Pew 方法论（2021）：最活跃 10% Twitter 用户产出 80% 推文、最热门 10% YouTube 频道产出 70% 视频；应以人而非帖子为分析单位并报告中位数；只迁移方法论。
+  evidence: PAPER
+  status: active
+  sources:
+  - pew2021eighty20
+- id: C-WO05-05
+  wo: WO-05
+  statement: Zannettou 等（CHI 2024）：TikTok 个人数据下载含观看、点赞、搜索、分享（含方式）、评论、关注记录并带时间戳；347 名捐赠者 920 万次观看中 332 人搜索 1.3 万次、253 人分享 2.49 万次、227 人评论 5.24 万次，分享仅占互动 2%；与 C-WO02-11 同一批数据。
+  evidence: PAPER
+  status: active
+  sources:
+  - zannettou2024donation
+- id: C-WO05-06
+  wo: WO-05
+  statement: TechCrunch 2024-09 转引 TikTok 自有研究：57% 用户使用搜索，23% 在打开应用 30 秒内搜索；人头口径，方法未公开，不与行为口径合并。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2024tiktoksearch
+- id: C-WO05-07
+  wo: WO-05
+  statement: Adobe Express 2026-01 问卷（807 名美国消费者）：49% 把 TikTok 当搜索引擎，最偏好视频教程（61%）；Z 世代偏好 TikTok 胜过 Google 从 2024 年 8% 降到 2026 年 4%；抽样未公开。
+  evidence: CASE
+  status: active
+  sources:
+  - adobe2026tiktoksearch
+- id: C-WO05-08
+  wo: WO-05
+  statement: Pew：2025 年 37% 美国成年人使用 TikTok（30 岁以下 63%）；2026-08 五分之一美国成年人、53% 成年 TikTok 用户经常在 TikTok 获取新闻；信息求知是主流动机之一。
+  evidence: PAPER
+  status: active
+  sources:
+  - pew2026tiktokfacts
+  - pew2026tiktoknews
+- id: C-WO05-09
+  wo: WO-05
+  statement: Pew 2025（1,458 名美国青少年）：自称几乎一直在用 TikTok 的比例从 2022 年 16% 升到 21%，Instagram 与 Snapchat 为 12%；两平台使用强度结构不同，门槛需分平台校准。
+  evidence: PAPER
+  status: active
+  sources:
+  - pew2025teens
+- id: C-WO05-10
+  wo: WO-05
+  statement: Business Insider 采访 Mosseri（转载页 2025-05 更新，原始日期未核实）：Instagram 上发到私信的照片视频远多于快拍，行业内动态公开发布量在下降；口头说法，无数据。
+  evidence: CASE
+  status: active
+  sources:
+  - bi2025mosseridms
+- id: C-WO05-11
+  wo: WO-05
+  statement: Social Media Today 2024-05 转引 Mosseri：比率比计数重要，每次覆盖的发送数在其经验中比其他指标更与总覆盖相关；只说相关，与 C-WO01-18 方向一致。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2024sendsperreach
+- id: C-WO05-12
+  wo: WO-05
+  statement: Instagram Graph API 洞察（专业账号）：覆盖可按粉丝与非粉丝拆分，提供分享数与收藏数；粉丝少于 100 不返回粉丝人口统计，互动少于 100 次不返回互动受众人口统计。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metagraph_iginsights
+- id: C-WO05-13
+  wo: WO-05
+  statement: TikTok Creator Academy 分析说明：流量来源类型（主页、For You 等）、观看者性别年龄地区分布、评论关键词；本单抓取的说明页未见新老观看者、粉丝与非粉丝拆分、搜索词或收藏数。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_analytics_intro
+- id: C-WO05-14
+  wo: WO-05
+  statement: 四维（参与深度、内容入口、社交位置、主导动机）六类框架，按每 28 天行为逐条判定：CREATOR（发布≥1）→ CONVERSER（评论≥4）→ SHARER（发送≥4）→ SEEKER（搜索≥8）→ LOYALIST（关注观看≥30%）→ DRIFTER；门槛为设计取值，由 S-01 校准；动机只作可证伪的预期值。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO05-15
+  wo: WO-05
+  statement: 构成偏差推演：评论速率有个体差异时，按评论条数统计的评论区构成高估评论对话者约 3 倍，按去重作者约 1.5 倍，逆概率加权基本还原；只报告条数 > 去重作者 > 真实构成的排序。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO05-16
+  wo: WO-05
+  statement: 判定稳定性推演：两窗个体标签 kappa 随窗口变长上升（7 天约 0.32–0.34、28 天约 0.57–0.59、56 天约 0.67–0.68），各类占比比个体标签稳定得多；门槛浮动 25% 时兜底类 DRIFTER 占比变化最大（约 11 个百分点）；28 天单窗标签不能当稳定属性。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO05-17
+  wo: WO-05
+  statement: 创作者后台汇总代理（非粉丝或 For You 占比、粉丝或关注页占比、每次覆盖发送数、每次覆盖去重评论者数、搜索占比与收藏率）只近似对应各类人群的相对比重，是行为次数 / 覆盖而非人数占比，只能做账号内相对比较；某行为由对应人群贡献 < 50% 时该项代理不成立。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:
