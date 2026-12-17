@@ -20,7 +20,7 @@
 - [DONE] WO-05 四维用户细分框架（锁定 SEGMENT_ENUM.yaml 6 类人群 ID）
 - [DONE] WO-06 分众注意力与排斥雷区
 - [DONE] WO-07 种子节点与冷启动扩散（结构洞 / 饱和渗透） · 需仿真
-- [TODO] WO-08 破圈机制与跨平台溢出 · 阶段末跨单账本复核 [STAGE_TAG: stage-2]
+- [DONE] WO-08 破圈机制与跨平台溢出 · 阶段末跨单账本复核 [STAGE_TAG: stage-2]
 
 ## 阶段 3：影响策略与高粘性互动工程
 

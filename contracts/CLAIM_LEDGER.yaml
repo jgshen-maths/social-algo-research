@@ -962,6 +962,170 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO08-01
+  wo: WO-08
+  statement: "Weng、Menczer 与 Ahn（Scientific Reports 2013）用 2012-03-24 至 04-25 的 10% 公开推文样本（121,807,378 条推文、14,599,240 名用户）发现：一个话题标签渗透的社群越多，传播越广；社群强烈地把传播困在内部，少数病毒式话题像疾病一样跨越许多社群；只用每个话题标签前 50 条推文计算的社群特征，在预测中的精确率与召回率都更好。"
+  evidence: PAPER
+  status: active
+  sources:
+  - weng2013virality
+- id: C-WO08-02
+  wo: WO-08
+  statement: "Weng 等（ICWSM 2014）在只保留互相关注连接的 Twitter 网络上比较早期采纳者的影响力、社群集中度与采纳时间序列三类特征：基于社群结构的特征是对未来成功最有力的预测因子；早期流行度不是好的预测因子；只需要少量早期推文。"
+  evidence: PAPER
+  status: active
+  sources:
+  - weng2014predicting
+- id: C-WO08-03
+  wo: WO-08
+  statement: "TikTok 官方（2020）称：只按个性化与相关性优化，有让推荐内容越来越同质的风险；用户有时会刷到与其表达过的兴趣看似无关的视频，这是推荐方法中重要且有意的组成部分，用来让用户偶然发现新的内容类别、新的创作者与新的观点。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020foryou
+- id: C-WO08-04
+  wo: WO-08
+  statement: "TikTok 官方（2021-12）称：推荐系统会穿插可能落在用户表达偏好之外的推荐，并采用新的策略打断重复模式。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2021diversify
+- id: C-WO08-05
+  wo: WO-08
+  statement: "Instagram 官方（2023-05）称 Reels 与 Explore 都是为帮助用户发现新东西而设计，Reels 中多数内容来自用户没有关注的账号。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - mosseri2023ranking
+- id: C-WO08-06
+  wo: WO-08
+  statement: "Zannettou 等（IMC 2017）研究 2016-06-30 至 2017-02-28 期间 Twitter、Reddit 与 4chan 上分享的主流与另类新闻链接（Twitter 一侧 48.7 万条推文、27.9 万个不同链接），用 Hawkes 过程估计平台之间的影响：多数链接只出现在一个平台（另类新闻 82%、主流新闻 89%）；4chan 与 Reddit 内的极右社区对 Twitter 有出人意料的影响；更大范围的互联网的影响由背景率吸收。"
+  evidence: PAPER
+  status: active
+  sources:
+  - zannettou2017centipede
+- id: C-WO08-07
+  wo: WO-08
+  statement: "Zannettou 等（IMC 2018）用感知哈希与聚类追踪 Twitter、Reddit、4chan /pol/ 与 Gab 上 13 个月、26 亿条帖子中的 1.6 亿张图片，用 Hawkes 过程量化社区之间的相互影响：/pol/ 靠产出的模因数量影响整个模因生态，而 Reddit 的 The_Donald 版块把模因推到其他社区的成功率更高。"
+  evidence: PAPER
+  status: active
+  sources:
+  - zannettou2018memes
+- id: C-WO08-08
+  wo: WO-08
+  statement: "Bairathi、Lambrecht 与 Rao（Management Science，2026-12 在线发表）利用环球音乐（UMG）2024-01-31 起从 TikTok 撤出曲库这一事件，以仍留在 TikTok 上的索尼与华纳歌曲为对照，发现环球歌曲在 Spotify 上的播放下降，机制是用户在 TikTok 上发现歌曲后去流媒体收听；新歌下降更多。会议幻灯片版本给出的估计是播放下降 2.2%，Shazam 识别（发现）下降 10.6%。"
+  evidence: PAPER
+  status: active
+  sources:
+  - bairathi2026spillover
+  - bairathi_ftcslides
+- id: C-WO08-09
+  wo: WO-08
+  statement: "Winkler 等（arXiv 2405.14999v3，2026-05）用同一事件（2024-02-01 起 UMG 曲库在 TikTok 不可用，2024-05 初恢复）估计对 Spotify 的影响：按流量加权的对数回归、泊松伪极大似然与水平回归分别给出 −2.9%、−3.1%、−3.3% 的比例下降；不加权的对数回归却显示典型歌曲的播放上升约 0.63%；损失集中在 TikTok 曝光高的歌曲，长尾歌曲没有经济上有意义的变化；他们的数据中前 10% 的歌曲占 TikTok 创作的 96%、Spotify 播放的 76%。"
+  evidence: PAPER
+  status: active
+  sources:
+  - winkler2026tiktok
+  conflicts_with:
+  - C-WO08-10
+- id: C-WO08-10
+  wo: WO-08
+  statement: "同一研究团队的早期版本（arXiv 2405.14999 早期版，标题为 The Impact of Social Media on Music Demand）用 Luminate 的音乐流媒体市场数据，得出 UMG 撤出 TikTok 使受影响歌曲在音频平台的播放增加 2–3%，即短视频平台平均而言替代了传统流媒体。"
+  evidence: PAPER
+  status: superseded
+  sources:
+  - winkler2024tiktokv1
+  conflicts_with:
+  - C-WO08-09
+- id: C-WO08-11
+  wo: WO-08
+  statement: "TikTok 与 Luminate（2025-02）的音乐影响报告称：2024 年进入 Billboard Global 200 的歌曲中有 84% 先在 TikTok 上走红；美国 TikTok 用户发现并分享新音乐的可能性比一般短视频用户高 74%。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2025musicimpact
+- id: C-WO08-12
+  wo: WO-08
+  statement: "Music Business Worldwide（2026-11）报道 TikTok 2026 年的音乐影响报告（Luminate 编制）：2025 年进入 Billboard Global 200 的歌曲中有 94% 先在 TikTok 走红（分析 484 首歌），走红歌曲在榜上平均停留 8 周；在 516 名艺人的样本中，43% 的艺人 TikTok 观看与美国点播音频播放呈强或中等正相关；Luminate 称 2025 年的数字不能与上一年的分析直接比较。"
+  evidence: CASE
+  status: active
+  sources:
+  - mbw2026musicimpact
+- id: C-WO08-13
+  wo: WO-08
+  statement: "世界经济论坛（2022-03）转引 Forbes：2021 年美国纸质书销量增长 9%，达到 8.257 亿册；NPD BookScan 的分析师称 #BookTok \"无疑是一个因素\"。"
+  evidence: CASE
+  status: active
+  sources:
+  - wef2022booktok
+- id: C-WO08-14
+  wo: WO-08
+  statement: "Rao 等（2026-04 手稿）用中国抖音（论文称 Chinese TikTok）与小红书上随机抽取的 16,164 名创作者七年面板，利用创作者开设第二平台的时间先后做交错双重差分：开设第二平台使原平台粉丝增加 23.5%、互动增加 25.4%，互动增长主要来自受众扩大；跨平台复用的内容比只发一个平台的内容互动更高；多数创作者只部分复用，各平台仍以不同内容为主。"
+  evidence: PAPER
+  status: active
+  sources:
+  - rao2026multihoming
+- id: C-WO08-15
+  wo: WO-08
+  statement: "Instagram 官方（2024-04）把\"没有可见水印\"列为推荐资格条件之一；发现转载内容时会给转载加上指向原作者的标签；经过显著改动的内容不会被原作替换。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2024originality
+- id: C-WO08-16
+  wo: WO-08
+  statement: "TNW（2021-02）转述 The Verge 与 Instagram 创作者账号的说明：Instagram 将不再推荐带有其他应用标志（包括 TikTok）的视频。"
+  evidence: CASE
+  status: active
+  sources:
+  - tnw2021watermark
+- id: C-WO08-17
+  wo: WO-08
+  statement: "TikTok 社区准则\"诚信与真实性\"一章（抓取副本页头为 2023-03 更新）把\"未做任何新的或创造性编辑就导入或上传的复制或非原创内容\"列为不进入 For You 的内容。TechCrunch（2025-08）报道，2025-09-13 生效的新版准则不再有集中列出的 For You 不合格清单，相关细节分散在各章。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_cg_integrity
+  - tc2025guidelines
+- id: C-WO08-18
+  wo: WO-08
+  statement: "Marketing Interactive（2026-04）报道 Publicis Groupe 的 TikTok 趋势研究（Campaign Asia 标题称与 TikTok 合作）：只有少数趋势在两周后仍有热度；在一个东南亚国家启动的活动有 60%–70% 的机会在几天内在邻近市场获得关注；能跨市场流动的趋势通常基于共通的情绪、日常行为或可重复的文化线索。"
+  evidence: CASE
+  status: active
+  sources:
+  - mi2026trends
+  - campaignasia2026trends
+- id: C-WO08-19
+  wo: WO-08
+  statement: "早期社群分布的预测力随推荐探索减弱（仿真 sims/wo08_breakout.py 推演 A，10 个高聚类社群、每个 100 人，一半内容简单传染、一半阈值 2 复杂传染，4 个随机种子）：没有推荐曝光时，前 50 名采纳者所在社群数对\"最终规模前 20%\"的 AUC 约 0.83–0.97，破圈内容前 50 人平均分布在约 3.5–4.8 个社群，其余约 1.3–1.9 个，破圈内容中简单传染占 0.85–1.0（与 C-WO08-01 方向一致）；每个新采纳者带来 0.1 次推荐曝光时 AUC 约 0.77–0.90，0.5 次时降到约 0.50–0.56（两类内容前 50 人都分布在约 4 个社群）。只报告形状：推荐把每条内容的首批观看者撒到多个圈层后，\"早期是否跨圈\"不再区分内容，Weng 等的信号不能直接搬到 For You 与 Reels。网络、概率与曝光数都是示意值。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO08-20
+  wo: WO-08
+  statement: "推荐曝光的落点只对参与型内容有决定作用（推演 A2，关掉跨社群连接，每个新采纳者平均 0.5 次推荐曝光，4 个随机种子）：阈值 2 的复杂传染下，曝光落在相邻兴趣圈时平均渗透（社群内采纳 ≥ 50%）约 5.6–6.1 个社群，随机落点只有约 0.8–1.1 个（相差约 5–7 倍）；简单传染下两种落点约 3.6–4.9 个社群，比值约 0.94–1.18。只报告形状：参与型内容的破圈依赖推荐把曝光集中送进一个相邻圈层（与 C-WO07-20 的\"宽桥\"一致），被动观看式内容对落点不敏感。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO08-21
+  wo: WO-08
+  statement: "\"先在平台 A 走红\"的比例不能识别溢出（推演 B，4,000 首歌，外部需求冲击同时推高平台热度与外部上榜，平台反应快于榜单，4 个随机种子）：没有任何真实溢出时，平台上有的歌里上榜歌曲\"先走红\"的比例约 0.77–0.84，走红与未走红歌曲的上榜率差约 0.58–0.61，而随机留出一半歌曲的比较差约 −0.007 至 0.006；加入真实溢出后，\"先走红\"比例约 0.81–0.86，与无溢出时难以区分，留出比较差升到约 0.019–0.039。只报告形状：平台报告中的\"先走红比例\"（C-WO08-11、C-WO08-12）与观察性比较都会把共同需求冲击算成溢出，只有留出或外生撤出（C-WO08-08、C-WO08-09）能估计溢出。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO08-22
+  wo: WO-08
+  statement: "在 2026 年的 TikTok 与 Instagram 上，一条视频 24 小时观看者构成相对账号基线的偏移（TikTok：观看者地区与年龄分布；Instagram：非粉丝覆盖占比），在控制 24 小时观看数之后，对\"7 天播放进入账号近 60 条的前 20%\"只有很小的增量区分力（C-WO08-19 的推演迁移到创作者能看到的代理指标）。检验路径：S-01。依据的后台字段：TikTok 观看者性别年龄地区分布与流量来源（C-WO05-13）；Instagram 按粉丝与非粉丝拆分的覆盖（C-WO05-12）。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO08-23
+  wo: WO-08
+  statement: "创作者把自己的原创视频去掉其他平台水印、重新导出后同时发到第二个平台，不会降低原平台上该视频的表现（C-WO08-14 的方向迁移到 TikTok 与 Instagram；C-WO08-15、C-WO08-17 说明带水印或未加编辑的搬运会失去推荐资格，因此只讨论本人原创、重新导出的版本）。检验路径：S-02 的按视频随机对照。"
+  evidence: SPECULATION
+  status: active
+  sources:
+  - rao2026multihoming
 conflicts:
 - id: X-001
   claims:
@@ -984,3 +1148,10 @@ conflicts:
   ruling: 两项都是随机对照的撒种实验，但场景与采纳类型不同。C-WO07-01（Hinz 等 2011）是移动运营商的推荐转发营销，种子必须主动转发，高连接者胜出的原因是他们更愿意参与；C-WO07-02（Kim 等 2015）是洪都拉斯村庄的公共卫生行为，采纳成本高、需要身边多人确认，高连接者不比随机好，朋友提名更好。二者都早于 2026 年的 TikTok 与 Instagram，也都不是推荐中介的分发。WO-07 的仿真（C-WO07-19）显示同一布局在简单传染与复杂传染下排名相反，与这一分歧的方向一致。没有证据表明其中一项的测量有误。
   decided_in: WO-07
   outcome: 两条都保留，限定适用条件：C-WO07-01 只用于"种子需要主动转发、单次接触即可采纳"的传播；C-WO07-02 只用于"需要多人确认的高成本采纳"。实操上按内容类型选布局（WO-07 S-02），不把"挑连接多的人"当作通用规则。
+- id: X-004
+  claims:
+  - C-WO08-09
+  - C-WO08-10
+  ruling: 两条来自同一 arXiv 编号（2405.14999）与同一作者团队，用同一事件（2024-02-01 起 UMG 曲库在 TikTok 不可用）。C-WO08-10 是早期版本，结果数据为 Luminate 的音乐流媒体市场数据，结论是受影响歌曲播放增加 2–3%（替代）；C-WO08-09 是 2026-05 的 v3，观察期覆盖撤出与恢复，结果为 Spotify 播放，显示不加权对数回归为正（约 0.63%）而加权对数回归、泊松伪极大似然与水平回归为负（−2.9% 至 −3.3%），作者把符号差异归于重尾结果下估计量不同。独立研究 C-WO08-08（Bairathi 等，索尼与华纳歌曲作对照）同样得出 Spotify 播放下降。早期版本的"增加"与 v3 的不加权对数结果方向一致，说明分歧主要来自估计量与观察期，不是数据错误；但作者本人已用 v3 取代早期结论。
+  decided_in: WO-08
+  outcome: C-WO08-10 标为 superseded，不再作为"短视频替代流媒体"的证据使用；以 C-WO08-09 与 C-WO08-08 为准：短视频平台对站外总消费量有正向溢出，集中在头部与新歌，长尾基本不变。任何溢出估计都必须写明是"典型单品"还是"总量"口径（WO-08 S-03 同时报告两者）。
