@@ -653,6 +653,151 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO06-01
+  wo: WO-06
+  statement: TikTok 2019：长按点"不感兴趣"以后少看"那一类"视频；2023-03：对某创作者或某声音说不感兴趣以跳过其后续视频、按话题标签或短语过滤、刷新 For You；系统发现推荐过于重复时用其他话题替换。两份说明的作用对象口径不同。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2019notinterested
+  - tiktok2023refresh
+- id: C-WO06-02
+  wo: WO-06
+  statement: TikTok 2025-06：管理话题可调高或调低某话题内容量，但不会完全消除话题；智能关键词过滤上限 200 个，用 AI 扩展到相近词、同义词与俚语；平台称用户已排除 2 亿多个不同的词。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2025controls
+- id: C-WO06-03
+  wo: WO-06
+  statement: Meta 的 Instagram Feed 推荐系统卡（2026-06 更新）：推荐帖子上的"不感兴趣"使系统不再显示该作者的帖子并尝试降低相似内容；隐藏帖子；可暂停 Feed 推荐并隐藏含某些词、短语或表情的推荐；预测之一为"跳过 Feed 第一条帖子的可能性"。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metaigfeedrecs
+- id: C-WO06-04
+  wo: WO-06
+  statement: Instagram 2024-11 推出重置推荐（清空 Explore、Reels、Feed 推荐内容重新开始），另有隐藏字词可隐藏标题含某些词或短语的内容。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2024reset
+- id: C-WO06-05
+  wo: WO-06
+  statement: TechCrunch 报道 Instagram 2025-12 在美国推出 Reels"你的算法"：兴趣列表由行为决定、AI 概括，用户可选择多看或少看哪些话题，之后以英文推向全球；媒体转述。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2025youralgorithm
+- id: C-WO06-06
+  wo: WO-06
+  statement: Kaplan 等 TikTok 移动端受控审计（3 主题各 5 次共 15 次，2025-03 至 04 运行）：烹饪试点中继续观看账号话题占比 30.5%，跳过降到 16%（−47.5%），不感兴趣降到 4.75%（−84.4%）；多数运行显式少于隐式；不感兴趣在界面上藏得深；停用后许多账号回潮。C-WO02-10 的"2026 年"为发表年份。
+  evidence: PAPER
+  status: active
+  sources:
+  - kaplan2026agency
+- id: C-WO06-07
+  wo: WO-06
+  statement: 东北大学新闻稿转述：烹饪与健身各 5 次测试中各有 3 次不感兴趣优于划走；停止点击后被标记话题可能几分钟内重现；长期效果因话题差别很大。
+  evidence: CASE
+  status: active
+  sources:
+  - neu2026notinterested
+- id: C-WO06-08
+  wo: WO-06
+  statement: Vera 与 Ghosh（CHI 2025，2022-12 至 2023-02 访谈 14 名 TikTok 用户）：快速划走是最常用的移除手段（9 人），只有 2 人用过不感兴趣按钮；探索性样本只说明方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - vera2025unwanted
+- id: C-WO06-09
+  wo: WO-06
+  statement: Mozilla 2022（2 万多名参与者、5 亿多个 YouTube 视频）：用户控件只阻止不到一半的不想要推荐，"不感兴趣"只阻止 11%，"不推荐此频道"阻止 43%；只迁移"按钮承诺与实测可相差很大、控件间差别大"，数值不迁移。
+  evidence: PAPER
+  status: active
+  sources:
+  - mozilla2022controls
+- id: C-WO06-10
+  wo: WO-06
+  statement: Wang 等（RecSys 2023 工业论文）：负反馈常不进入序列检索模型的训练目标；加入后在未具名的大规模工业推荐系统线上实验中有效。
+  evidence: PAPER
+  status: active
+  sources:
+  - wang2023negative
+- id: C-WO06-11
+  wo: WO-06
+  statement: Instagram 对推给非粉丝的内容标准更高，举例暴力打斗、烟草与电子烟等受管制商品、性暗示，反复发布可使整个账号失去推荐资格；TikTok 社区准则把多人直播中嘉宾分享不合资格内容、以引流站外为主要目的的直播列为不进入 For You。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2022recguidelines
+  - tiktok2024cgaccounts
+- id: C-WO06-12
+  wo: WO-06
+  statement: Instagram 2025-10 起 18 岁以下默认进入 13+ 设置：隐藏或不推荐粗口、危险特技等内容，屏蔽更多成人搜索词结果，青少年不能关注经常分享不适龄内容的账号；2026-04-29 起把这些青少年从此类账号的粉丝列表中整体移除。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2025teen13
+- id: C-WO06-13
+  wo: WO-06
+  statement: Meta 2026-11：调整印度的系统，让更多用户说不想看的内容（含性暗示与暴力）不进入推荐，并称用户举报推荐内容的频率约为一年前的一半；口径未写明，只用方向。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2026india
+- id: C-WO06-14
+  wo: WO-06
+  statement: Meta 开发者博客（2025-12）：Instagram 接口提供 Reels 跳过率（前 3 秒内跳过的观看占比）；本单与 WO-05 抓取的 TikTok 说明页中未见跳过率，两平台抓取页面中也未见不感兴趣、隐藏或关键词过滤次数（抓取核对结果）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metaapi2025skiprate
+- id: C-WO06-15
+  wo: WO-06
+  statement: Rathje 等（PNAS 2021，Facebook 与 Twitter 上 2,730,215 条政治帖子）：每多一个指向对立群体的词，转发几率提高 67%，约为负面情绪词效应的 4.8 倍，并强烈预测愤怒反应；只迁移"同一措辞同时提高本圈层转发与对立圈层敌意"的方向，只作为要避开的雷区，不作为增长手段。
+  evidence: PAPER
+  status: active
+  sources:
+  - rathje2021outgroup
+- id: C-WO06-16
+  wo: WO-06
+  statement: Pecher 等 TikTok 极化话题审计（模拟 68 名美国用户、4 个话题，2025-09 与 2026-01）：感兴趣话题视频很快升到约 70%，美国政治话题约 60%–80%，对立立场偶尔出现；只用强正向信号，未测不感兴趣。
+  evidence: PAPER
+  status: active
+  sources:
+  - pecher2026drift
+- id: C-WO06-17
+  wo: WO-06
+  statement: 批次构成偏差仿真（4 个种子）：A 在每类人群跳过概率都低 5 个百分点，首批目标人群占比 20%–80% 随机时聚合跳过率把 A 判差的比例约 0.26–0.29，分层直接标准化约 0.075–0.091；占比波动收窄时聚合排反下降、分层基本不变。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO06-18
+  wo: WO-06
+  statement: 分层样本量推演：一类人群内区分 0.35 与 0.45 跳过概率（双侧 0.05、功效 0.8）每组约 376 次观看，0.30 与 0.35 约 1,377 次；单条视频目标人群约 100 次观看时需汇总约 4 条同类视频；数值由设定差距决定，只用来规定汇总单位。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO06-19
+  wo: WO-06
+  statement: 观看者的排斥信号可能通过排序中的负向预测降低内容对其他人的分发；公开审计只测了个人推荐流；用 S-03 的账号内同流量来源比较检验。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO06-20
+  wo: WO-06
+  statement: 各人群排斥渠道不同：SEG-DRIFTER 的短停留（< 3 秒）观看占比高于 SEG-SEEKER 与 SEG-LOYALIST，SEG-CONVERSER 部分在评论区表达；用 S-05 在捐赠数据上按相邻观看开始时间差检验（观看历史带开始时间，每段最后一条无法估计）。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - zannettou2024donation
+- id: C-WO06-21
+  wo: WO-06
+  statement: 雷区边界按受众（非粉丝、年龄、地区）与时间移动；资格规则收紧后非粉丝覆盖占比的下降先出现在受影响地区或年龄段；用 S-04 在规则变更日前后做差中差检验。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:

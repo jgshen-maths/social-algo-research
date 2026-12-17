@@ -1,0 +1,267 @@
+# WO-06 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-17 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# Mozilla RegretsReporter 研究：非同行评审，但参与者规模与方法页公开，与 Pew 同口径按 PAPER 归类（见 plans 与审计视角 A）。
+# 复用已登记的键：kaplan2026agency（WO-02 已登记，本单当日重新读取并补摘录）。
+sources:
+  # ---------- TikTok：排斥手段（平台说法） ----------
+  - key: tiktok2019notinterested
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/limiting-unwanted-content/?lang=en
+    title: "Limiting unwanted content"
+    published: 2019-04-25
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Simply long-press on that video and tap the Not Interested icon. You'll be shown less of that sort of video in the future."
+    note: TikTok Newsroom 2019 年文章；页面标题按文章主题登记，online 校验时需人工比对 <title>。
+
+  - key: tiktok2023refresh
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/introducing-a-way-to-refresh-your-for-you-feed-on-tiktok?lang=en-150
+    title: "Introducing a way to refresh your For You feed on TikTok"
+    published: 2023-03-16
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-21
+    excerpt: "When enabled, this feature allows someone to view content on their For You feed as if they just signed up for TikTok."
+    excerpt_2: "say \"not interested\" to skip future videos from a particular creator or that use a particular sound."
+    excerpt_3: "choose to automatically filter out videos that use specific hashtags or phrases from their For You feeds."
+    excerpt_4: "they will be substituted with videos about other topics to reduce the frequency of these recommendations."
+
+  - key: tiktok2025controls
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/tiktoks-new-features-to-help-you-control-your-scroll
+    title: "TikTok's new features to help you control your scroll"
+    published: 2025-06-03
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "allows users to dial up, or down, how much content they see of a particular topic."
+    excerpt_2: "These settings won't eliminate topics entirely but can influence how often they're recommended."
+    excerpt_3: "People can now include up to 200 keywords as a filter."
+    excerpt_4: "uses AI to capture additional videos featuring similar words, synonyms, and slang variations."
+    excerpt_5: "Our global community has used our existing keyword filters to exclude more than 200 million different words."
+
+  - key: tiktok2024cgaccounts
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/community-guidelines/en/accounts-features
+    title: "Community Guidelines: Accounts and Features"
+    published: 2024-04-17
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "LIVE content that is ineligible for the FYF, including content shared by a guest in a multi-guest LIVE"
+    excerpt_2: "the main purpose of the LIVE is redirecting people to go off-platform."
+    note: 页面标注 Released April 17, 2024，2024-05-17 生效；本单抓取时未见单独的 For You 资格章节，资格条款散见于直播与账号处罚部分。
+
+  # ---------- Instagram：排斥手段（平台说法） ----------
+  - key: metaigfeedrecs
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/features/explaining-ranking/ig-feed-recommendations
+    title: "Instagram Feed Recommendations AI system"
+    published: 2026-06-29
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "If you don’t want to see a specific post, you can select “Not Interested” in the three-dot overflow menu."
+    excerpt_2: "The system will no longer show you posts from that author and will attempt to demote similar content in the future."
+    excerpt_3: "You can hide a post so you’ll never see that post again."
+    excerpt_4: "snooze feed recommendations, and hide recommendations containing certain words, phrases or emojis."
+    excerpt_5: "How likely you are to skip over the first post in feed."
+    note: published 为页面标注的 UPDATED JUN 29, 2026（Meta 透明度中心系统卡）。
+
+  - key: ig2024reset
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2024/11/introducing-recommendations-reset-instagram/
+    title: "Reshape Your Instagram With a Recommendations Reset"
+    published: 2024-11-19
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "In just a few taps, you'll be able to clear your recommended content across Explore, Reels and Feed and start fresh."
+    excerpt_2: "using our Hidden Words feature to hide content with certain words or phrases in the caption."
+    note: 页面另标 2025-07-14 更新。
+
+  - key: tc2025youralgorithm
+    type: CASE
+    url: https://techcrunch.com/2025/12/10/instagrams-new-your-algorithm-tool-gives-you-more-control-over-the-reels-you-see
+    title: "Instagram's new 'Your Algorithm' tool gives you more control over the Reels you see"
+    published: 2025-12-10
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "Instagram says your list of interests is determined by your activity and summarized by AI."
+    excerpt_2: "select which topics you want to see more or less of, and your recommendations will adapt accordingly."
+    excerpt_3: "The new Instagram tool is available starting Wednesday in the U.S. and will roll out globally in English soon."
+    note: Instagram 官方博客同题页面本单抓取只得到元数据，故引用媒体报道，按 CASE。
+
+  # ---------- 排斥手段的实测效果 ----------
+  - key: kaplan2026agency
+    type: PAPER
+    url: https://arxiv.org/html/2605.10690
+    title: "When 'For You' Isn't For You: Measuring User Agency in TikTok's Algorithmic Feed"
+    published: 2026-05-11
+    venue: arXiv 2605.10690
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-11-01
+    excerpt: "the FYP algorithm is sensitive to both types of signals"
+    excerpt_2: "many find their feeds dominated by such content again."
+    excerpt_3: "is unintuitively buried in the interface."
+    excerpt_4: "compared 30.5% of the feed of the account which continued watching them"
+    excerpt_5: "On-topic videos constituted 16% of the implicit signaling account's feed."
+    excerpt_6: "(a 47.5% decrease)"
+    excerpt_7: "Explicit signaling led to an even more pronounced decrease at 4.75% (a total decrease of 84.4%)."
+    excerpt_8: "We ran Phases 2 and 3 five times for each topic, for a total of 15 runs."
+    excerpt_9: "For most runs, we see statistically fewer topic videos for the explicit signaling case compared to implicit signaling."
+    excerpt_10: "We chose three interest topics for our research into user agency: cooking, fitness, and sports betting."
+    excerpt_11: "we employ Android device emulators running through Android Studio"
+    excerpt_12: "Cooking 3/17/25 3/27/25 3/27/25 3/31/25 3/31/25 4/11/25 4/11/25 4/15/25 4/15/25 4/17/25 4/17/25"
+    excerpt_13: "Betting 3/17/25 4/10/25 4/10/25 4/10/25 4/10/25 4/14/25 4/14/25 4/16/25 4/16/25 4/18/25 4/18/25"
+    note: excerpt_12、13 是附录 Table A1 的表格行（单元格以空格连接，第 1 列为第 1 阶段，其后为 5 次运行的第 2、3 阶段日期），正文"2025-03 至 04"据此写出；健身一行同样落在 2025-04 内，未单独摘录。
+
+  - key: neu2026notinterested
+    type: CASE
+    url: https://news.northeastern.edu/2026/06/09/tiktok-not-interested-algorithm-control/
+    title: "TikTok's 'not interested' button"
+    published: 2026-06-09
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "In three out of the five tests the researchers conducted on both cooking and fitness content"
+    excerpt_2: "may begin popping up again within minutes after stopping."
+    excerpt_3: "varied significantly from topic to topic."
+    excerpt_4: "Generally, the 'Not Interested' button is better than just swiping past content, and users should use it."
+    note: 东北大学新闻稿对 kaplan2026agency 的转述与作者采访；标题按页面主题登记，online 校验时需人工比对；体育博彩主题"五次中四次"在本单摘录中未取得原句，正文不引用该数字。
+
+  - key: vera2025unwanted
+    type: PAPER
+    url: https://arxiv.org/html/2504.13895v1
+    title: "\"They've Over-Emphasized That One Search\": Controlling Unwanted Content on TikTok's For You Page"
+    published: 2025-04
+    venue: CHI 2025
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-03
+    excerpt: "Through qualitative interviews of 14 current and former TikTok users"
+    excerpt_2: "Overall, scrolling away quickly was the most frequently used tactic for removing content,"
+    excerpt_5: "practiced by 9 out of 14 participants."
+    excerpt_3: "P1 and P4 leveraged TikTok’s “Not Interested“ button on specific videos"
+    excerpt_4: "We conducted semi-structured interviews remotely via Zoom between December 2022 and February 2023."
+    note: excerpt_2 与 excerpt_5 是同一句话的前后两段（抓取工具单条引文限长）；"2 人"与 excerpt_3 一致；样本为 14 人的探索性访谈。
+
+  - key: mozilla2022controls
+    type: PAPER
+    url: https://www.mozillafoundation.org/en/blog/mozilla-investigation-youtubes-dislike-button-other-user-controls-largely-fail-to-stop-unwanted-recommendations/
+    title: "Mozilla Investigation: YouTube's Dislike Button, Other User Controls Largely Fail to Stop Unwanted Recommendations"
+    published: 2022-09-20
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "the data of more than 20,000 participants who used Mozilla's RegretsReporter browser extension"
+    excerpt_2: "data about more than 500 million YouTube videos"
+    excerpt_3: "prevent less than half of unwanted recommendations"
+    excerpt_4: "The “Not Interested” tool prevented only 11% of unwanted recommendations."
+    excerpt_5: "only 43% of unwanted recommendations are prevented"
+    note: excerpt_5 对应"不推荐此频道"控件；研究报告与方法页在 mozillafoundation.org/youtube/user-controls，本单引用新闻稿原文。
+
+  - key: wang2023negative
+    type: PAPER
+    url: https://arxiv.org/abs/2308.12256v1
+    title: "Learning from Negative User Feedback and Measuring Responsiveness for Sequential Recommenders"
+    published: 2023-08-23
+    venue: RecSys 2023 Industry Track
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-15
+    excerpt: "negative feedback signals are often ignored in the training objective of sequential retrieval models"
+    excerpt_2: "We demonstrate the effectiveness of this approach using live experiments on a large-scale industrial recommender system."
+
+  - key: zannettou2024donation
+    type: PAPER
+    url: https://homes.cs.washington.edu/~franzi/pdf/zannettou-tiktok-chi24.pdf
+    title: "Analyzing User Engagement with TikTok's Short Format Video Recommendations using Data Donations"
+    published: 2024-05
+    venue: CHI 2024
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Video Viewing History: A record of the videos the user watched and the time they began watching them."
+    excerpt_2: "we aim to infer the duration of each video view based on the timestamps."
+    excerpt_3: "we can not reliably determine how much time a user spent on the last video of each session"
+    note: 复用 WO-02、WO-05 已登记的键；本单当日重新读取作者主页 PDF，补登记观看历史的时间字段与停留时长推断的限制，用于 S-05 与 C-WO06-20 的检验路径。
+
+  # ---------- 平台侧雷区：推荐资格、年龄、地区 ----------
+  - key: ig2022recguidelines
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators
+    title: "What Creators Need To Know About Instagram Recommendations"
+    published: 2022-08-30
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "Because recommended content is shown to people who don't already follow you, we have a higher standard"
+    excerpt_2: "Content that may depict violence, such as people fighting"
+    excerpt_3: "Content that promotes the use of certain regulated products, such as tobacco or vaping products"
+    excerpt_4: "Content that may be sexually explicit or suggestive, such as pictures of people in see-through clothing"
+    excerpt_5: "your entire account may become ineligible for recommendation"
+    note: 页面另标 2023-04-25 更新。
+
+  - key: ig2025teen13
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2025/10/instagram-teen-accounts-pg-13-ratings/amp/
+    title: "Instagram Teen Accounts Will Be Inspired by 13+ Movie Ratings Criteria and Parent Feedback"
+    published: 2025-10-14
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Teens under 18 will be automatically placed into an updated 13+ setting"
+    excerpt_2: "hiding or not recommending posts with strong language, certain risky stunts"
+    excerpt_3: "Teens will no longer be able to follow accounts that we've found regularly share age-inappropriate content"
+    excerpt_4: "block teens' ability to see content results for a wider range of mature search terms, such as 'alcohol' or 'gore'"
+    excerpt_5: "Now, we're taking the additional step of removing these teens from these accounts' follower lists entirely"
+    excerpt_6: "Update on April 29, 2026 at 12:00PM PT:"
+
+  - key: ig2026india
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2026/11/an-update-on-the-content-we-recommend-on-instagram-in-india/
+    title: "An Update on the Content We Recommend on Instagram in India"
+    published: 2026-11-16
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "Today, our systems keep more of this content out of recommendations."
+    excerpt_2: "including sexually suggestive content and content that depicts violence."
+    excerpt_3: "we've seen people report recommended content about half as often as they were a year ago."
+    excerpt_4: "guided by what our users told us they want from their recommendations."
+    note: 标题按页面主题登记，online 校验时需人工比对 <title>；"一年前"的比较对象与口径（全球还是印度）在摘录中未写明，正文只写方向。
+
+  # ---------- 创作者可见的排斥信号 ----------
+  - key: metaapi2025skiprate
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/
+    title: "Instagram API Updates"
+    published: 2025-12-03
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-26
+    excerpt: "The percentage of views where viewers skip a Reel within the first 3 seconds"
+    note: Meta 开发者博客（URL 原文拼写为 instragram）；标题按页面主题登记。
+
+  # ---------- 对立圈层与极化话题 ----------
+  - key: rathje2021outgroup
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/8256037
+    title: "Out-group animosity drives engagement on social media"
+    published: 2021-06-29
+    venue: PNAS 118(26)
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Analyzing posts from news media accounts and US congressional members (n = 2,730,215)"
+    excerpt_2: "on two of the largest social media platforms: Facebook and Twitter"
+    excerpt_3: "Each individual term referring to the political out-group increased the odds of a social media post being shared by 67%."
+    excerpt_4: "the average effect size of out-group language was about 4.8 times as strong as that of negative affect language"
+    excerpt_5: "Language about the out-group was a very strong predictor of \"angry\" reactions"
+    note: 摘录中的 n 原文为斜体，抓取后去掉格式。
+
+  - key: pecher2026drift
+    type: PAPER
+    url: https://arxiv.org/html/2603.20723v1
+    title: "Algorithmic Audit of Personalisation Drift in Polarising Topics on TikTok"
+    published: 2026-03-21
+    venue: arXiv 2603.20723
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-24
+    excerpt: "the number of videos of interest quickly increases to around 70%"
+    excerpt_2: "until reaching approximately 60−80% of all videos"
+    excerpt_3: "with occasional videos from the inverse stance"
+    excerpt_4: "it was run in September 2025 (the first two subsets) and January 2026 (the third subset)"
+    excerpt_5: "we focus only on the USA"
+    excerpt_6: "explore only strong feedback signal through watch, like and bookmark actions at the same time"
+    note: 结论部分写明模拟了 68 名对 4 个极化话题感兴趣的用户（"68 users with an interest in 4 polarising topics"）；不感兴趣的视频在 1–2 秒后划走，是模拟设定，不是被测控件。
+    excerpt_7: "68 users with an interest in 4 polarising topics"
