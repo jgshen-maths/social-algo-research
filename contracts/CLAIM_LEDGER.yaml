@@ -798,6 +798,170 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO07-01
+  wo: WO-07
+  statement: Hinz 等（Journal of Marketing 2011）在两个小规模田野实验和一次涉及 20 多万名移动运营商客户的真实病毒营销活动中比较了四种撒种策略：最好的撒种策略的成功率可以达到其他策略的 8 倍；撒给连接多的人最成功，原因是这些人更愿意参与转发。
+  evidence: PAPER
+  status: active
+  sources:
+  - hinz2011seeding
+  - hinz2011seedingwp
+  conflicts_with:
+  - C-WO07-02
+- id: C-WO07-02
+  wo: WO-07
+  statement: Kim 等（Lancet 2015）在洪都拉斯 32 个村庄做整群随机对照试验，比较三种撒种：随机村民、社会连接最多的村民、随机村民提名的朋友。撒给连接最多的人，两种公共卫生干预的采纳都不比随机撒种多；撒给"被提名的朋友"使营养干预的采纳比随机撒种增加 12.2%。
+  evidence: PAPER
+  status: active
+  sources:
+  - kim2015lancet
+  conflicts_with:
+  - C-WO07-01
+- id: C-WO07-03
+  wo: WO-07
+  statement: Beaman 等（AER 2021）结合社交网络数据与马拉维 200 个村庄的田野实验发现，撒给网络中心位置的农民对启动扩散很重要；他们给出的解释是复杂传染：许多农民要从多个人那里学到之后才会采纳。
+  evidence: PAPER
+  status: active
+  sources:
+  - beaman2021aer
+- id: C-WO07-04
+  wo: WO-07
+  statement: Guilbeault 与 Centola（Nature Communications 2021）指出，基于经典路径长度的中心性指标和撒种策略经常认错对复杂传染最有效的网络位置；他们提出"复杂路径长度"与"复杂中心性"，在模型里采用集中撒种，并把两个节点之间桥的"宽度"定义为一个变量；用印度 43 个村庄小额信贷项目的扩散数据做了验证。
+  evidence: PAPER
+  status: active
+  sources:
+  - guilbeault2021complex
+- id: C-WO07-05
+  wo: WO-07
+  statement: Akbarpour、Malladi 与 Saberi（AER 2025）证明，在很宽一类随机网络上，要么随机多撒几个种子就能比"最优撒种"扩散得更大，要么最优撒种本身扩散也有限；真实网络上的仿真支持这一结论。
+  evidence: PAPER
+  status: active
+  sources:
+  - akbarpour2025seeds
+- id: C-WO07-06
+  wo: WO-07
+  statement: Burt（American Journal of Sociology 2004）研究一家美国大型电子公司经理人的网络：跨群体的中间人（占据结构洞的人）提出的想法更可能被评为有价值；中间人位置让人看到其他人看不到的选项，这是中间人位置成为社会资本的机制。
+  evidence: PAPER
+  status: active
+  sources:
+  - burt2004goodideas
+- id: C-WO07-07
+  wo: WO-07
+  statement: Ugander 等（PNAS 2012）用 Facebook 新用户收到邀请邮件后注册的过程发现，一个人被"传染"的概率主要由其联系人构成的连通分量个数（来自几个互不相连的圈子）决定，而不是联系人的总数。
+  evidence: PAPER
+  status: active
+  sources:
+  - ugander2012diversity
+- id: C-WO07-08
+  wo: WO-07
+  statement: Watts（PNAS 2002）的阈值模型表明，稀疏随机网络可能出现极其罕见但规模极大的"全局级联"，系统表现为"平时稳健、偶尔脆弱"。
+  evidence: PAPER
+  status: active
+  sources:
+  - watts2002cascades
+- id: C-WO07-09
+  wo: WO-07
+  statement: Bakshy 等（WSDM 2011）追踪 2009 年两个月内 Twitter 关注网络上 7400 万次扩散事件、160 万名用户：最大的级联往往由过去有影响力、粉丝多的用户产生，但"哪个用户或哪条链接会产生大级联"的预测相当不可靠；在合理的成本假设下，成本效益最高的是影响力一般甚至低于平均的"普通影响者"。
+  evidence: PAPER
+  status: active
+  sources:
+  - bakshy2011influencer
+- id: C-WO07-10
+  wo: WO-07
+  statement: Aral 与 Dhillon（Nature Human Behaviour 2018）显示：在经验影响模型下选出的最优种子是连接相对少、中心性相对低、与联系人关系更紧密嵌入的节点；传统模型会把传播量平均低估 21.7%。
+  evidence: PAPER
+  status: active
+  sources:
+  - aral2018empirical
+- id: C-WO07-11
+  wo: WO-07
+  statement: Lanz 等（Journal of Marketing Research 2019）用一个全球领先的音乐平台数据发现：被撒种对象的回应率随双方地位（粉丝体量）差距增大而明显下降；作者建议低地位创作者逐步积累地位，先撒给低地位用户，而不是试图"跳"到高地位用户那里。
+  evidence: PAPER
+  status: active
+  sources:
+  - lanz2019climb
+- id: C-WO07-12
+  wo: WO-07
+  statement: Wies、Bleier 与 Edeling（Journal of Marketing 2023）用 1,700 多名影响者、800 多场活动的 Instagram 数据做多方法研究，发现影响者粉丝数与互动之间是倒 U 形关系；粉丝过多时互动可能性下降，研究把它归因于观看者感到与影响者的关系较弱。
+  evidence: PAPER
+  status: active
+  sources:
+  - wies2023goldilocks
+- id: C-WO07-13
+  wo: WO-07
+  statement: TechCrunch 2021-10 报道 Instagram 推出 Collabs：对方接受后，两个账号都出现在帖子或 Reels 的抬头，内容分发给双方的粉丝，并出现在双方主页，共用观看数、点赞数与评论区。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2021collabs
+- id: C-WO07-14
+  wo: WO-07
+  statement: Social Media Today 2024-05 报道，据后台代码发现 TikTok 在测试合作发布：创作者可邀请最多 5 名其他创作者，合作帖出现在双方主页；报道时尚未发布。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2024tiktokcollab
+- id: C-WO07-15
+  wo: WO-07
+  statement: TikTok 官方（2020）称：粉丝多的账号发布的视频很可能获得更多观看，原因是该账号已经积累了较大的粉丝基础；但粉丝数和账号过往的高表现视频都不是推荐的直接因素。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020foryou
+- id: C-WO07-16
+  wo: WO-07
+  statement: Instagram 官方（2025-02）称：Reels 发布后同时给粉丝和非粉丝看；在非粉丝中，先推荐给一小批平台认为会喜欢的人；这一过程按互动分发内容，用来让各种体量的创作者都有机会被新受众看到。另有 Trial Reels 只先给非粉丝看（C-WO01-19）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2025breakthrough
+  - ig2024trialreels
+- id: C-WO07-17
+  wo: WO-07
+  statement: ByteDance 的 Next-User Retrieval（arXiv 2025）指出，依赖物品 ID 与历史的方法对曝光和反馈都很少的新内容无效；该方法为新内容生成"下一个可能互动的用户"，已接入抖音主推荐系统，线上实验中日活跃用户提升 0.0142%、发布量提升 0.1144%。
+  evidence: PAPER
+  status: active
+  sources:
+  - bytedance2025nextuser
+- id: C-WO07-18
+  wo: WO-07
+  statement: Wang 等（Google，arXiv 2025）在一个大规模短视频推荐系统中指出：新内容缺少互动数据，很难被有效展示给相关用户；纯粹"以用户为中心"的探索会让新内容的首批受众选得不好。他们改为"为新内容找最合适的用户"并加入过滤，线上探索曝光减少 20%，可推荐内容池扩大 10%。
+  evidence: PAPER
+  status: active
+  sources:
+  - wang2025itemcentric
+- id: C-WO07-19
+  wo: WO-07
+  statement: 种子布局效果依赖传播类型（仿真推演 A，示意参数）：简单传染下高连接、每社群最高连接、跨圈层桥与随机多撒一倍覆盖约 0.20–0.23，同社群集中撒种最低；阈值 3 的复杂传染下随机与分散撒种几乎都失败，同社群集中撒种稳定饱和本社群，高连接与桥的结果波动很大；"随机多撒一倍"只在简单传染下能替代挑种子。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO07-20
+  wo: WO-07
+  statement: 参与型内容在集中撒种后先饱和一个圈层，能否越出圈层取决于圈层之间桥的宽度（推演 C：每人跨社群弱连接从 0.1 增到 0.6 条，被渗透社群数从约 1 个升到约 2–3.6 个）；行为门槛低（阈值 2）时布局差异基本消失，布局只在门槛附近重要。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO07-21
+  wo: WO-07
+  statement: 若平台把创作者自带观看者的互动计入首批扩量判定，自带受众兴趣匹配度高于平台挑选的观看者时抬高首批通过概率，低于时拉低（推演 B：0.8/0.5/0.2 对应约 0.68/0.45/0.21）；若不计入则无影响。平台未公开口径，用 S-01 的 Trial Reels 随机对照检验。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - ig2024trialreels
+- id: C-WO07-22
+  wo: WO-07
+  statement: 在推荐中介的平台上，创作者网络撒种的作用集中在首批信号与需要多人强化的参与型内容；对被动观看式内容，平台按兴趣挑选首批受众已经在替创作者撒种，网络撒种的边际作用小于旧的关注关系平台。用 S-04 比较 Instagram Collab 帖与同月同题材单独帖的 7 天非粉丝覆盖检验。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - tc2021collabs
+- id: C-WO07-23
+  wo: WO-07
+  statement: TikTok 与 Instagram 创作者合作邀请的接受率随双方粉丝数差距增大而下降，向体量相近或略大的创作者发邀请比向大很多的创作者更有效；用 S-03 的邀请记录按粉丝数比值分档检验。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:
@@ -813,3 +977,10 @@ conflicts:
   ruling: C-WO01-04 是 2021–2023 年数据的审计结论（Boeker 与 Urman 机器人审计中关注影响最强；Vombatkere 等数据捐赠中利用占 30%–50%）；C-WO04-10 是 2025-01 至 02 用机器人账号对同一设计的复现（观看最强、关注第二；含已互动创作者的视频比例约 6%、含已互动话题标签的约 36%，与利用占比口径不同）。二者测量时间不同，且 Vombatkere 的占比来自数据捐赠、复现用机器人，方法不同；复现还显示相似度指标的选择会改变结论。没有证据表明 2021–2023 年的测量本身有误，差异最可能来自平台与内容随时间的变化。两条都早于 2026 年美国区重训。
   decided_in: WO-04
   outcome: 两条都保留，限定时间：C-WO01-04 只代表 2021–2023 年，C-WO04-10 只代表 2025 年初；"观看者一侧的关注、点赞、观看时长都会改变推荐"这一方向结论两者一致，继续有效；"哪种行为最强"与个性化占比不作为 2026 年的事实使用，WO-01 第 3 章"关注动作在审计中对推荐影响最强"一行同样只代表 2021–2023 年。需要时按 WO-04 S-04 用自有数据复验。
+- id: X-003
+  claims:
+  - C-WO07-01
+  - C-WO07-02
+  ruling: 两项都是随机对照的撒种实验，但场景与采纳类型不同。C-WO07-01（Hinz 等 2011）是移动运营商的推荐转发营销，种子必须主动转发，高连接者胜出的原因是他们更愿意参与；C-WO07-02（Kim 等 2015）是洪都拉斯村庄的公共卫生行为，采纳成本高、需要身边多人确认，高连接者不比随机好，朋友提名更好。二者都早于 2026 年的 TikTok 与 Instagram，也都不是推荐中介的分发。WO-07 的仿真（C-WO07-19）显示同一布局在简单传染与复杂传染下排名相反，与这一分歧的方向一致。没有证据表明其中一项的测量有误。
+  decided_in: WO-07
+  outcome: 两条都保留，限定适用条件：C-WO07-01 只用于"种子需要主动转发、单次接触即可采纳"的传播；C-WO07-02 只用于"需要多人确认的高成本采纳"。实操上按内容类型选布局（WO-07 S-02），不把"挑连接多的人"当作通用规则。

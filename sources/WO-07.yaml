@@ -1,0 +1,241 @@
+# WO-07 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-17 经任务会话的网页检索与抓取工具读取。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 复用已登记的键：tiktok2020foryou（WO-01 已登记，本单当日重新读取并补摘录）、ig2024trialreels（摘录照抄 WO-01 当日抓取结果）。
+# Lanz 等论文的曼海姆大学仓库页返回人机验证页，未通过；改读本古里安大学论文目录页的摘要。
+sources:
+  # ---------- 撒种实验与田野证据 ----------
+  - key: hinz2011seeding
+    type: PAPER
+    url: https://ama.org/2019/01/16/seeding-strategies-for-viral-marketing-an-empirical-comparison
+    title: "Seeding Strategies for Viral Marketing: An Empirical Comparison"
+    published: 2011-11   # Journal of Marketing 75(6): 55-71
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "The empirical results show that the best seeding strategies can be up to eight times more successful"
+    excerpt_2: "Seeding to well-connected people is the most successful approach"
+    excerpt_3: "because these attractive seeding points are more likely to participate in viral marketing campaigns"
+    note: AMA 期刊页（2019 年上线的期刊文章页）；正式文献为 Hinz, Skiera, Barrot, Becker, Journal of Marketing 2011。
+
+  - key: hinz2011seedingwp
+    type: PAPER
+    url: https://ftp.zew.de/pub/zew-docs/veranstaltungen/ICT2011/Papers/Hinz.pdf
+    title: "Seeding Strategies for Viral Marketing: An Empirical Comparison (ZEW ICT Conference 2011 version)"
+    published: 2011
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "We therefore compare four different seeding strategies in two complementary small-scale field experiments"
+    excerpt_2: "one real-life viral marketing campaign that involved more than 200,000 customers of a mobile phone service provider"
+    excerpt_3: "Seeding to well-connected individuals is most successful."
+    note: 同一研究的会议版本，只用来登记研究设计；结论以期刊版为准。
+
+  - key: kim2015lancet
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4638320
+    title: "Social network targeting to maximise population behaviour change: a cluster randomised controlled trial"
+    published: 2015   # The Lancet 386(9989)
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-08
+    excerpt: "we delivered two dissimilar public health interventions to 32 villages in rural Honduras"
+    excerpt_2: "Targeting the most highly connected individuals produced no greater adoption of the interventions than random targeting."
+    excerpt_3: "increased adoption of the nutritional intervention by 12·2% compared to random targeting"
+    excerpt_4: "(3) nominated friends of random villagers"
+
+  - key: beaman2021aer
+    type: PAPER
+    url: https://www.aeaweb.org/doi/10.1257/aer.20200295
+    title: "Can Network Theory-Based Targeting Increase Technology Adoption?"
+    published: 2021-06   # American Economic Review 111(6): 1918-43
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "By combining social network data and a field experiment in 200 villages in Malawi,"
+    excerpt_2: "we find that targeting central farmers is important to spur the diffusion process."
+    excerpt_3: "We also provide evidence of one explanation for why centrality matters: a diffusion process governed by complex contagion."
+    excerpt_4: "many farmers need to learn from multiple people before they adopt themselves."
+
+  - key: guilbeault2021complex
+    type: PAPER
+    url: https://www.nature.com/articles/s41467-021-24704-6
+    title: "Topological measures for identifying and predicting the spread of complex contagions"
+    published: 2021-07   # Nature Communications 12
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Centrality measures and seeding strategies based on the classical definition of path length frequently misidentify the network features that are most effective for spreading complex contagions."
+    excerpt_2: "We validate our theory using empirical data on the spread of a microfinance program in 43 rural Indian villages."
+    excerpt_3: "we adopt a clustered seeding strategy"
+    excerpt_4: "Let the width of the bridge between i and j be defined as Wij"
+
+  - key: akbarpour2025seeds
+    type: PAPER
+    url: https://www.aeaweb.org/doi/10.1257/aer.20180798
+    title: "Just a Few Seeds More: Value of Network Information for Diffusion"
+    published: 2025-11   # American Economic Review 115(11): 3713-48
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "either seeding a few more individuals at random can prompt a larger diffusion than optimal seeding"
+    excerpt_2: "optimal seeding itself results in limited spread."
+    excerpt_3: "These findings hold across a broad range of random networks and are supported by simulations on real-world networks."
+
+  # ---------- 社交网络扩散的结构性结论 ----------
+  - key: bakshy2011influencer
+    type: PAPER
+    url: https://www.microsoft.com/en-us/research/?p=162831
+    title: "Everyone's an influencer: quantifying influence on twitter"
+    published: 2011-02   # WSDM 2011
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "tracking 74 million diffusion events that took place on the Twitter follower graph over a two month interval in 2009."
+    excerpt_2: "the attributes and relative influence of 1.6M Twitter users"
+    excerpt_3: "predictions of which particular user or URL will generate large cascades are relatively unreliable."
+    excerpt_4: "individuals who exert average or even less-than-average influence."
+    excerpt_5: "the largest cascades tend to be generated by users who have been influential in the past and who have a large number of followers"
+    excerpt_6: "the most cost-effective performance can be realized using"
+    note: excerpt_5、excerpt_6 由抓取工具分段返回（原句较长）；"普通影响者成本效益最高"是摘要在"合理假设下"的结论，正文写明这一限定。
+
+  - key: aral2018empirical
+    type: PAPER
+    url: https://ide.mit.edu/wp-content/uploads/2018/05/Aral_et_al-2018-Nature_Human_Behaviour.pdf?x41178
+    title: "Social influence maximization under empirical influence models"
+    published: 2018   # Nature Human Behaviour 2: 396-403
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-12
+    excerpt: "The optimal seeds chosen under empirical influence models are relatively less well-connected and less central nodes"
+    excerpt_2: "more cohesive, embedded ties with their contacts"
+    excerpt_3: "leads traditional models to underestimate influence propagation by 21.7% on average"
+
+  - key: burt2004goodideas
+    type: PAPER
+    url: https://www.journals.uchicago.edu/doi/10.1086/421787
+    title: "Structural Holes and Good Ideas"
+    published: 2004-09   # American Journal of Sociology 110(2)
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "provides a vision of options otherwise unseen, which is the mechanism by which brokerage becomes social capital."
+    excerpt_2: "the networks around managers in a large American electronics company"
+    excerpt_3: "more likely to have ideas evaluated as valuable"
+
+  - key: ugander2012diversity
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3341012
+    title: "Structural diversity in social contagion"
+    published: 2012-04   # PNAS 109(16)
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-09-21
+    excerpt: "is tightly controlled by the number of connected components"
+    excerpt_2: "rather than by the actual size of the neighborhood."
+    excerpt_3: "the process whereby users join the site in response to an invitation e-mail"
+
+  - key: watts2002cascades
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC122850/
+    title: "A simple model of global cascades on random networks"
+    published: 2002-04   # PNAS 99(9)
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-12-08
+    excerpt: "susceptible to very large cascades—herein called global cascades—that occur very rarely."
+    excerpt_2: "the robust yet fragile nature of many complex systems"
+
+  # ---------- 创作者之间的撒种 ----------
+  - key: lanz2019climb
+    type: PAPER
+    url: https://cris.bgu.ac.il/en/publications/climb-or-jump-status-based-seeding-in-user-generated-content-netw/
+    title: "Climb or Jump: Status-Based Seeding in User-Generated Content Networks"
+    published: 2019-06   # Journal of Marketing Research 56(3): 361-378
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "The authors use data from a worldwide leading music platform."
+    excerpt_2: "The authors find that the responsiveness of seeding targets strongly declines with status difference."
+    excerpt_3: "they should gradually build their status by targeting low-status users"
+
+  - key: wies2023goldilocks
+    type: PAPER
+    url: https://www.ama.org/2022/10/11/press-release-from-the-journal-of-marketing-goldilocks-influencers-why-high-follower-count-may-not-be-the-best-driver-of-engagement-on-social-media/
+    title: "Finding Goldilocks Influencers: How Follower Count Drives Social Media Engagement"
+    published: 2022-10   # Journal of Marketing 87(3), 2023；本页为期刊新闻稿
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "a multimethod study based on Instagram data that includes more than 1,700 influencers across more than 800 campaigns"
+    excerpt_2: "the relationship between an influencer's follower count and engagement follows an inverted U-shape"
+    excerpt_3: "the negative engagement likelihood effect caused by low perceived tie strength"
+    note: 期刊新闻稿（AMA 发布）转述论文；论文本身为 Wies, Bleier, Edeling, Journal of Marketing 2023，结论与数据规模以新闻稿原文为准。
+
+  # ---------- 平台文档 ----------
+  - key: tiktok2020foryou
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you/?lang=en
+    title: "How TikTok recommends videos #ForYou"
+    published: 2020-06-18
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-25
+    excerpt: "While a video is likely to receive more views if posted by an account that has more followers,"
+    excerpt_2: "by virtue of that account having built up a larger follower base,"
+    excerpt_3: "neither follower count nor whether the account has had previous high-performing videos are direct factors"
+
+  - key: ig2025breakthrough
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through
+    title: "Helping creators of all sizes break through"
+    published: 2025-02-26
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: 2026-10-26
+    excerpt: "When you post a reel on Instagram, it's shown to both followers and non-followers."
+    excerpt_2: "Among non-followers, your reel is initially recommended and shown to a small audience of people we think will enjoy it."
+    excerpt_3: "This process is designed to level the playing field by distributing content based on its engagement"
+    excerpt_4: "giving creators of all sizes a way to break through and be seen by new audiences."
+
+  - key: ig2024trialreels
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-trial-reels
+    title: "Trial reels: Try content with non-followers first to see what performs best"
+    published: 2024-12-10
+    accessed: 2026-12-13
+    excerpt: "Trial reels will be shown to non-followers first."
+    excerpt_2: "Approximately 24 hours after you share a trial reel, you can view key engagement metrics in the reels viewer"
+
+  - key: tc2021collabs
+    type: CASE
+    url: https://techcrunch.com/2021/10/19/instagram-is-adding-collabs-new-music-features-for-reels-desktop-posting-and-more/amp
+    title: "Instagram is adding 'Collabs,' new music features for Reels, desktop posting and more"
+    published: 2021-10-19
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "If the other person accepts, both accounts will appear in the post or the Reels header and content will be shared to both sets of followers."
+    excerpt_2: "the post or Reel will appear on both their Profile Grids and it will have a shared view count, like count and comment thread"
+
+  - key: smt2024tiktokcollab
+    type: CASE
+    url: https://www.socialmediatoday.com/news/tiktoks-testing-a-new-collaboration-feature-for-posts/715994/
+    title: "TikTok's Testing a New Collaboration Feature for Posts"
+    published: 2024-05-13
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Creators will be able to invite up to 5 other creators to make a collaboration post"
+    excerpt_2: "Collaborator posts will appear on the creator and collaborator profiles"
+    excerpt_3: "hasn't been released as yet."
+    note: 依据为后台代码发现，非官方发布；标题按文章主题登记，online 校验时需人工比对 <title>。
+
+  # ---------- 工业界的新内容冷启动 ----------
+  - key: bytedance2025nextuser
+    type: PAPER
+    url: https://arxiv.org/html/2506.15267v1
+    title: "Next-User Retrieval: Enhancing Cold-Start Recommendations via Generative Next-User Modeling"
+    published: 2025-06   # arXiv 2506.15267，作者均属 ByteDance
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "Next-User Retrieval has been successfully integrated into Douyin's main recommendation system"
+    excerpt_2: "ineffective for new items with limited exposure and feedback"
+    excerpt_3: "increases of 0.0142% in daily active users and +0.1144% in publications"
+
+  - key: wang2025itemcentric
+    type: PAPER
+    url: https://arxiv.org/html/2507.09423v1
+    title: "Item-centric Exploration for Cold Start Problem"
+    published: 2025-07   # arXiv 2507.09423，作者均属 Google
+    accessed: 2026-12-17
+    tool_copy_retrieved_at: unknown
+    excerpt: "New items, due to their inherent lack of sufficient interaction data, are difficult to effectively expose to relevant users."
+    excerpt_2: "a purely user-centric approach can lead to suboptimal initial audience targeting for new items."
+    excerpt_3: "the introduction of the filtering mechanism led to a 20% reduction in overall exploration item impressions"
+    excerpt_4: "we observed a remarkable 10% increase in the size of the recommendable corpus"
+    note: 正文称"a large-scale short video recommendation system"，未点名平台；作者简介写 Google (YouTube)。
