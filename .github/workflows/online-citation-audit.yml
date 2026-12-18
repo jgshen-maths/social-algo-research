@@ -1,0 +1,53 @@
+name: online-citation-audit
+
+# 在线文献验真（WO-10A）：在 GitHub Actions 公网环境核验 sources/WO-*.yaml 的全部登记引用。
+# 报告模式，不阻断：结果写入运行摘要并上传 artifact；门禁判定仍以 gates 工作流的离线检查为准。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  online-audit:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: 在线验真（verify_citations.py --online，报告模式）
+        continue-on-error: true
+        run: >-
+          python scripts/verify_citations.py --online
+          --online-json build/online_citation_audit.json
+          --summary build/online_citation_audit.md
+      - name: 含在线存在率的评分卡
+        if: always()
+        continue-on-error: true
+        run: |
+          python scripts/score_research.py --no-gates --online-json build/online_citation_audit.json
+          mkdir -p build
+          cp docs/scorecard.json build/scorecard_with_online.json
+          {
+            echo ""
+            echo "## 评分卡（含在线真实存在率）"
+            echo ""
+            sed -n '/## 五项核心指标/,/## 按工单/p' SCORECARD.md | sed '$d'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 上传验真结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: online-citation-audit
+          path: |
+            build/online_citation_audit.json
+            build/online_citation_audit.md
+            build/scorecard_with_online.json
+          if-no-files-found: warn
