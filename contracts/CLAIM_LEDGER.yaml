@@ -1292,6 +1292,182 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO10-01
+  wo: WO-10
+  statement: Facebook 广告帖上随机改变评论区可见性与立场（2025-03 至 04，超过一百万用户）：有评论区提高互动，任意评论使总互动比对照均值 0.485% 提高 13.4%；反对评论显著放大反应、评论与链接点击，支持评论作用很小；配套在线实验中评论使看帖时间增加近 30 秒，反对评论使有激励捐款减少 7.5%。只迁移评论区是内容的一部分、评论立场改变观看者态度与行为的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - donati2026comments
+- id: C-WO10-02
+  wo: WO-10
+  statement: 美国人口代表性样本实验：看到不文明博客评论使读者对纳米技术的风险感知沿宗教虔诚度与原有立场两极分化。只迁移评论语气改变读者对主体内容判断的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - anderson2014nasty
+- id: C-WO10-03
+  wo: WO-10
+  statement: 吸烟者观看控烟公益广告：配正面评论的广告被认为更有效，不配评论的条件感知效果评分最高。只迁移评论区不总是加分的方向，结果是自评的感知效果。
+  evidence: PAPER
+  status: active
+  sources:
+  - shi2014psacomments
+- id: C-WO10-04
+  wo: WO-10
+  statement: 六项研究（两项大规模现场实验、四项在线实验）：自动过滤有害评论在因果意义上改善广告转化率、广告支出回报与购买意向；收益取决于平台是否公开品牌删评行为以及被过滤的是哪类评论；品牌自己公开删评做法时作用仍存在。迁移为只过滤辱骂与垃圾评论，隐藏针对内容的批评可能适得其反。
+  evidence: PAPER
+  status: active
+  sources:
+  - park2026moderation
+- id: C-WO10-05
+  wo: WO-10
+  statement: 667 名参与者实验：负面情绪与负面讨论环境同时存在时恶意帖子占 68%，只有其一时 47% 与 49%，两者都正面时 35%；CNN.com 超过 1,600 万条帖子中首帖被标记时其他用户后续帖子更可能被标记（转述约 1.8 倍）。只迁移先出现的不友善内容提高后来者不友善概率的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - cheng2017troll
+- id: C-WO10-06
+  wo: WO-10
+  statement: Reddit r/science 上随机置顶社区规则评论（2,190 个讨论帖，2016）：首次评论者评论保持可见的概率从 52.5% 提高 8.4 个百分点，首次评论者参与率平均提高 70%。只迁移在评论区顶部写明规则可同时减少违规与增加新人参与的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - matias2019rules
+- id: C-WO10-07
+  wo: WO-10
+  statement: Twitter 发布前提示重新考虑冒犯性回复：被提示用户发布的冒犯性推文少 6%，之后新写的冒犯性推文与收到的冒犯性回复都减少；工程博客称基于超过 20 万次提示，之后再写冒犯性回复的可能性低 4%。属平台方提示，创作者对应动作是置顶规则。
+  evidence: PAPER
+  status: active
+  sources:
+  - katsaros2022prompt
+  - x2022reconsidering
+- id: C-WO10-08
+  wo: WO-10
+  statement: 维基百科六个语言版本 850 万编辑讨论页上 5,700 万条评论：有毒评论始终与编辑活动减少相关，短期相当于每人少 0.5–2 个活跃日，完全离开项目的风险显著上升。只迁移不友善评论压低之后参与的方向（观察性）。
+  evidence: PAPER
+  status: active
+  sources:
+  - smirnov2023toxic
+- id: C-WO10-09
+  wo: WO-10
+  statement: TripAdvisor 酒店开始回复评价后评价多 12%，评分平均提高 0.12 星，负面评分减少但负面评价更详细。对象是商家回复酒店评价，只迁移回复带来更多发言的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - proserpio2017responses
+  conflicts_with:
+  - C-WO10-10
+- id: C-WO10-10
+  wo: WO-10
+  statement: 多重差分设计（同一酒店回复前后、允许与不允许回复的网站对比）：商家回复刺激评价活动，尤其刺激负面评价。对象是商家回复酒店评价，只迁移新增发言中负面意见可能更多的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - chevalier2018channels
+  conflicts_with:
+  - C-WO10-09
+- id: C-WO10-11
+  wo: WO-10
+  statement: 2025-12 至 2026-03 诗歌类搜索结果 7,332 条帖子：log(评论+1) 对 log(点赞+1) 斜率 Instagram 0.4792、TikTok 0.7593，点赞翻倍时评论约增 39% 与 69%；低互动帖子 Instagram 评论/点赞比更高。只迁移评论随点赞弹性小于 1 且两平台不同，比值不能跨规模或跨平台直接比较。
+  evidence: PAPER
+  status: active
+  sources:
+  - knox2026ratios
+- id: C-WO10-12
+  wo: WO-10
+  statement: 据 Nutakki 等对 Meta 透明度中心的转述：Meta 于 2025-03 宣布用 AI 系统个性化排序 Instagram 用户看到的评论，信号包括举报、删除、回复、点击或划过一条评论的可能性。Meta 原页未能直接核对；创作者看到的评论区排序不等于观看者看到的。
+  evidence: PAPER
+  status: active
+  sources:
+  - nutakki2026commentsignals
+- id: C-WO10-13
+  wo: WO-10
+  statement: TechCrunch 2022-09 报道 TikTok 全球推出评论点踩按钮，点踩次数对评论者与其他用户都不可见，TikTok 称用于识别不相关或不恰当评论，点踩不是举报；文章未说用于排序。
+  evidence: CASE
+  status: active
+  sources:
+  - techcrunch2022dislike
+- id: C-WO10-14
+  wo: WO-10
+  statement: TikTok 官方：过滤全部评论打开后评论须经创作者批准才显示，建立在已有的垃圾、冒犯性评论与关键词过滤之上，并有提示请用户重新考虑不友善评论（2021-03）；创作者关怀模式过滤被识别为冒犯、不当或粗俗的评论（2025-07）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2021filterall
+  - tiktok2025creatorcare
+- id: C-WO10-15
+  wo: WO-10
+  statement: TikTok 官方（2020-06）：创作者可用视频回复自己视频下的任何评论，并把评论作为贴纸放进视频。回答评论可变成一条进入正常推荐分发的新视频。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020videoreply
+- id: C-WO10-16
+  wo: WO-10
+  statement: Instagram 官方：评论发布前提醒可能冒犯并促使一部分人撤回；限制某人后其评论只有本人可见（2019-07）；Limits 全球开放，可隐藏非粉丝与新近关注者的评论与私信请求，Meta 称针对公众人物的大量负面来自非关注者，自动过滤词表扩大（2021-08）。Limits 同时隐藏正常非粉丝评论，只作短期应对。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2019antibullying
+  - meta2021limits
+- id: C-WO10-17
+  wo: WO-10
+  statement: The Next Web 2020-07 报道 Instagram 允许在帖子下置顶最多 3 条评论，Instagram 称目的是突出正面内容；本单抓取页面中未见 TikTok 官方置顶评论说明。
+  evidence: CASE
+  status: active
+  sources:
+  - tnw2020pinned
+- id: C-WO10-18
+  wo: WO-10
+  statement: Meta 开发者文档：应用可在评论创建后 7 天内向评论者发送私信回复，只能发一条，对方回复后才能继续；直播私信回复只能在直播进行时发送。这是工具边界，不说明推荐资格。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta_privatereplies
+- id: C-WO10-19
+  wo: WO-10
+  statement: Fast Company 2026-12 报道 Instagram 上流行评论指定词由第三方服务自动私信链接；Meta 发言人称使用第三方服务完全可以，Meta 未说明这类帖子会被推荐还是降权。与 C-WO03-11 不矛盾：工具被允许不等于索取评论指定词的内容有推荐资格。
+  evidence: CASE
+  status: active
+  sources:
+  - fastco2026commentdm
+- id: C-WO10-20
+  wo: WO-10
+  statement: 仿真推演 A：评论区有感染时，只处理最早 20 条评论也降低之后未处理评论的不友善占比（感染强度 1.5 时约 0.090 降至 0.082，置顶规则约 0.072）；感染强度为 0 时早期隐藏不再改变之后占比。只报告形状，存档中早期与后期不友善评论的相关可完全来自题材，创作者拿不到隐藏评论在序列中的位置，本单不设计感染检验，S-02 只检验置顶规则的总作用。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO10-21
+  wo: WO-10
+  statement: 仿真推演 B：创作者回复把总评论数的组间对数差抬到约 0.63–0.65，去掉创作者回复后约 0.23–0.26，按去重非创作者评论人数约 0.08–0.10（真实作用 0.10）。比较回复策略必须去掉创作者自己的回复与来回对话。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO10-22
+  wo: WO-10
+  statement: 仿真推演 C：处理同时扩大覆盖时评论/点赞比的组间差期望等于直接作用减去（1 − 弹性）乘点赞作用；弹性 0.48 时比值差约 −0.14 至 −0.05（与真实方向相反），0.76 时约 0.02–0.07，控制点赞后的系数两者都约 0.15–0.18。比值不能跨平台比较。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO10-23
+  wo: WO-10
+  statement: 2026 年两平台上，创作者发布后 2 小时内回复早期评论会提高 7 天内每千次观看的非创作者新评论数，同时提高负面评论占比（X-007 两条方向迁移）。检验路径：S-01 按视频随机对照。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO10-24
+  wo: WO-10
+  statement: Instagram（TikTok 在应用提供置顶时同样）上，发布后立即置顶一条写明讨论规则的创作者评论，会降低 7 天内非创作者评论中被平台过滤进隐藏区的占比，且不减少每千次观看非创作者评论数（C-WO10-06 方向迁移）。检验路径：S-02 按视频随机对照。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO10-25
+  wo: WO-10
+  statement: Instagram 上号召评论指定词领取的帖子，非粉丝覆盖占比低于同题材其他帖子（C-WO03-11 在后台字段 C-WO05-12 上的表现）。检验路径：S-04 存档回顾。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:
@@ -1335,3 +1511,10 @@ conflicts:
   ruling: C-WO09-01（Berger 与 Milkman，2008 年纽约时报）发现正面内容更易被分享、悲伤内容更少被分享；C-WO09-06（Robertson 等，Upworthy 2013–2015）发现负面词提高点击、正面词降低点击、悲伤提高点击。两者结果变量不同：前者是读完文章后的邮件分享（传播），后者是看到标题时的点击（消费）；设计也不同：前者是不同文章之间的观察性比较加实验室实验，后者是同一新闻不同标题的随机对照。没有证据表明其中一项的测量有误，方向差别与结果变量的差别一致：负面或悲伤措辞让人点开，但不一定让人转给别人。两者都早于 2026 年，都不是短视频或推荐流。
   decided_in: WO-09
   outcome: 两条都保留，限定结果变量：C-WO09-01 只用于分享或转发，C-WO09-06 只用于点击或打开；不把负面措辞提高点击读成提高分享。两平台上措辞对分享的作用按 WO-09 S-01 的按视频随机对照检验，主指标为每千次观看分享数，同时记录跳过率或完整看完比例。
+- id: X-007
+  claims:
+  - C-WO10-09
+  - C-WO10-10
+  ruling: C-WO10-09（Proserpio 与 Zervas 2017）发现酒店开始回复后评价增加、评分上升、负面评分减少但负面评价更详细；C-WO10-10（Chevalier 等 2018）发现商家回复尤其刺激负面评价。两者都发现回复带来更多评价，分歧在负面：前者看评分均值与负面评分占比，后者看负面评价的数量与活动，结果变量不同；后者给出的机制是商家对负面评价回复得更多、更详细。没有证据表明其中一项测量有误。两者都是商家回复酒店评价，评价写一次就结束，都不是 2026 年短视频评论区，回复者也不是创作者。
+  decided_in: WO-10
+  outcome: 两条都保留，限定结果变量：C-WO10-09 只用于评分均值与负面占比，C-WO10-10 只用于负面评价的数量；不把回复带来更多评论读成评论区更正面。两平台上回复的作用按 WO-10 S-01 检验，同时报告每千次观看非创作者新评论数与负面评论占比。

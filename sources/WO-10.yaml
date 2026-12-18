@@ -1,0 +1,304 @@
+# WO-10 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-18（NZDT 晚间，UTC 为 2026-12-18 上午）经任务会话的网页检索与抓取工具读取，
+# accessed 写 UTC 日期 2026-12-18。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 未使用：TikTok 帮助中心 support.tiktok.com 的创作者最佳做法页与评论页被站点 robots 拒绝；
+# Emerald 上 YouTube 评论互动论文（OIR-04-2022-0217）返回机器人验证页、韩国大学 Pure 页面抓取失败；
+# Meta 透明度中心的 Instagram Comments AI system 页只返回标题与元数据，改用 Nutakki 等论文对该页的转述（见 nutakki2026commentsignals）；
+# Cornell 的 Cheng 等论文介绍页只有跳转元数据，改用 PMC 全文页。
+sources:
+  # ---------- 评论区对观看者的作用 ----------
+  - key: donati2026comments
+    type: PAPER
+    url: https://marketing.wharton.upenn.edu/wp-content/uploads/2026/04/04.23.2026-Donati-Dante-PAPER.pdf
+    title: "Social Media Comments"
+    published: 2026-04   # Dante Donati, Lena Song；工作论文初稿（Wharton 营销系研讨会稿件），未见正式发表
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "manipulates and randomizes comment visibility and stance using Meta's built-in A/B testing infrastructure."
+    excerpt_2: "The experiment ran from March 26 to April 13, 2025, and reached over one million Facebook users."
+    excerpt_3: "We find that the presence of a comment section increases engagement with the post."
+    excerpt_4: "opposing comments significantly amplify reactions, comments, and link clicks relative to the control"
+    excerpt_5: "whereas supportive comments have little effect."
+    excerpt_6: "a 13.4 percent increase relative to the control mean of 0.485 percent"
+    excerpt_7: "Mixed (0.062 pp, p < 0.01; 12.8 percent) and Supportive (0.047 pp, p < 0.01; 9.7 percent)"
+    excerpt_8: "reduces incentivized donations by 7.5%"
+    excerpt_9: "increase the time spent viewing the post by almost 30 seconds on average"
+    excerpt_10: "we selected environmental justice to focus on in order to maximize statistical power"
+    note: >-
+      四组：无可见评论（对照）、反对、支持、混合；各组的评论计数显示被设为相同。excerpt_9 来自约 5,000 名 Prolific 被试的配套实验，
+      不是 Facebook 上的停留时间；excerpt_8 出自引言，捐赠结果的细节在抓取未覆盖的部分。抓取只读到全文前 100,000 字符。
+
+  - key: anderson2014nasty
+    type: PAPER
+    url: https://academic.oup.com/jcmc/article/19/3/373/4067522
+    title: "The \"Nasty Effect:\" Online Incivility and Risk Perceptions of Emerging Technologies"
+    published: 2014   # Journal of Computer-Mediated Communication 19(3)；Anderson, Brossard, Scheufele, Xenos, Ladwig
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-11
+    excerpt: "Using an experiment given to a sample representative of the U.S. population,"
+    excerpt_2: "We found that exposure to uncivil blog comments can polarize risk perceptions of nanotechnology"
+    excerpt_3: "along the lines of religiosity and issue support."
+    note: 抓取工具对方法部分给的是转述（全国代表性样本中的组间实验，读中性博文后看文明或不文明评论），本单不引用样本量。
+
+  - key: shi2014psacomments
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4281938
+    title: "Effects of Online Comments on Smokers' Perception of Anti-Smoking Public Service Announcements"
+    published: 2014   # Journal of Computer-Mediated Communication 19(4)；Shi, Messaris, Cappella
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "PSAs with positive (i.e. anti-smoking) comments were perceived by smokers as more effective"
+    excerpt_2: "Smokers in the no comment condition gave the highest perceived effectiveness score to PSAs."
+    note: 抓取工具对样本量给的是转述，本单不引用样本量。
+
+  - key: park2026moderation
+    type: PAPER
+    url: https://www.hbs.edu/ris/Publication%20Files/27-011_c6254e6d-ceb1-45b3-a266-efec393d2f4d.pdf
+    title: "Automated Comment Moderation Enhances Social Media Advertising Performance"
+    published: 2026   # Jiwoon Park, Julian De Freitas；Harvard Business School Working Paper 27-011
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Across six empirical studies—including two large-scale field experiments and four online studies—"
+    excerpt_2: "we demonstrate that automated moderation of harmful comments causally improves ad performance,"
+    excerpt_3: "including conversion rates, return on ad spend, and purchase intentions."
+    excerpt_4: "depend on whether the platform is transparent about the brand's moderation behavior, and what types of comments are moderated."
+    excerpt_5: "At the same time, the moderation effect persists when the brand is transparent about its own moderation practices."
+    note: >-
+      抓取工具转述：研究 1 为 Trustpilot 的前后对比（非随机）；研究 2 为 Instagram 与 Facebook 上两组相同广告的同期 A/B 测试，
+      论文未写明随机方式；研究 4 中平台公开品牌的删评行为且被隐藏的是针对品牌的攻击时，删评降低购买意向。各研究的具体数字本单不引用。
+
+  # ---------- 评论区里的感染与规则 ----------
+  - key: cheng2017troll
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5791909
+    title: "Anyone Can Become a Troll: Causes of Trolling Behavior in Online Discussions"
+    published: 2017   # CSCW 2017；Cheng, Bernstein, Danescu-Niculescu-Mizil, Leskovec
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "667 participants (40% female, mean age 34.2, 54% Democrat, 25% Moderate, 21% Republican) completed the experiment"
+    excerpt_2: "The proportion of troll posts was highest in the (NegMood, NegContext) condition with 68% troll posts"
+    excerpt_3: "drops in both the (NegMood, PosContext) and (PosMood, NegContext) conditions with 47% and 49% each"
+    excerpt_4: "is lowest in the (PosMood, PosContext) condition with 35%"
+    excerpt_5: "an analysis of over 16 million posts on CNN.com"
+    excerpt_6: "subsequent posts by other users were more likely to be flagged"
+    note: >-
+      抓取工具转述：观察数据中首帖被标记时，其他用户后续帖子被标记的比例为 3.1%，未被标记时为 1.7%（"被标记"是论文对恶意发言的代理）。
+      这两个数字没有原句摘录，正文只写"约 1.8 倍"并注明来自转述，不作为论断的核心数字。
+
+  - key: matias2019rules
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6525516
+    title: "Preventing harassment and increasing group participation through social norms in 2,190 online science discussions"
+    published: 2019   # PNAS 116(20)；J. Nathan Matias
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-09
+    excerpt: "Moderators decided to test a “sticky comment” that displayed community rules at the top of a discussion."
+    excerpt_2: "The experiment included 2,190 discussions of academic publications."
+    excerpt_3: "Without posting the rules, a first-time commenter in a discussion about a peer-reviewed article has a 52.5% chance"
+    excerpt_4: "Posting the rules causes an 8.4-percentage-point increase in the chance"
+    excerpt_5: "increasing the participation rate of first-time commenters in a discussion by 70% on average."
+    excerpt_6: "I evaluated the effect of rule postings in r/science from August 25, 2016, through September 23, 2016."
+    note: 守规指评论未被版主删除、保持可见。原文结果部分与方法部分对同一估计给出的 P 值不同（0.038 与 0.014），本单不引用 P 值。
+
+  - key: katsaros2022prompt
+    type: PAPER
+    url: https://arxiv.org/abs/2112.00773v1
+    title: "Reconsidering Tweets: Intervening During Tweet Creation Decreases Offensive Content"
+    published: 2022   # ICWSM 2022；Katsaros, Yang, Fratamico
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "users in our treatment prompted with this intervention posted 6% fewer offensive Tweets"
+    excerpt_2: "we also observed a decrease in both the number of offensive Tweets that prompted users create in the future"
+    excerpt_3: "the number of offensive replies to prompted Tweets"
+
+  - key: x2022reconsidering
+    type: CASE
+    url: https://blog.x.com/engineering/en_us/topics/insights/2022/reconsidering-tweets
+    title: "Reconsidering Tweets"
+    published: 2022-06-09   # Twitter（现 X）工程博客
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "decreased by 6% for prompted users"
+    excerpt_2: "canceled or revised to be less offensive"
+    excerpt_3: "over 200,000 prompts"
+    excerpt_4: "4% less likely"
+    note: 抓取工具转述：每 100 条被提示的推文中 9 条被取消、22 条被修改；图注写 17%。两个口径不一致，本单不引用这些比例。
+
+  - key: smirnov2023toxic
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10697426/
+    title: "Toxic comments are associated with reduced activity of volunteer editors on Wikipedia"
+    published: 2023   # PNAS Nexus 2(12)；Smirnov 等
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "we analyze all 57 million comments made on user talk pages of 8.5 million editors"
+    excerpt_2: "across the six most active language editions of Wikipedia"
+    excerpt_3: "toxic comments are consistently associated with reduced activity of editors"
+    excerpt_4: "equivalent to 0.5–2 active days per user in the short term"
+    excerpt_5: "a significantly increased risk of editors leaving the project altogether"
+
+  # ---------- 回复的作用 ----------
+  - key: proserpio2017responses
+    type: PAPER
+    url: https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Want-to-improve-your-business-s-online-ratings-Make-sure-to-respond-to-reviews
+    title: "Want to improve your business’s online ratings? Make sure to respond to reviews"
+    published: 2017   # Marketing Science 36(5)；Proserpio, Zervas；本页为 INFORMS 新闻稿
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "when hotels begin to respond, they receive 12 percent more reviews, and their ratings increase by an average of 0.12 stars."
+    excerpt_2: "While this gain appears modest, ratings tend to vary little over time."
+    excerpt_3: "fewer negative ratings at the cost of more detailed negative feedback."
+    excerpt_4: "tens of thousands of hotel reviews and responses from TripAdvisor."
+    note: 新闻稿转述作者解释：评分上升不是因为住客更满意，而是不满的住客较少发表无根据的差评。
+
+  - key: chevalier2018channels
+    type: PAPER
+    url: https://www.nber.org/papers/w23299
+    title: "Channels of Impact: User Reviews when Quality is Dynamic and Managers Respond"
+    published: 2018   # Marketing Science 37(5)；Chevalier, Dover, Mayzlin；NBER 工作论文页
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Using a multiple-differences specification, we show that reviewing activity and particularly"
+    excerpt_2: "negative reviewing is indeed stimulated by managerial response."
+    excerpt_3: "Our specification exploits comparison of the same hotel immediately before and after response initiation"
+    excerpt_4: "to sites that do not allow managerial response."
+    excerpt_5: "because managers respond more and in more detail to negative reviews,"
+
+  # ---------- 评论指标的口径 ----------
+  - key: knox2026ratios
+    type: PAPER
+    url: https://www.mdpi.com/2673-5172/7/4/227
+    title: "‘Running to the Comments’: Examining the Cross-Platform Elasticity of Comment-to-Like Ratios Across Instagram and TikTok"
+    published: 2026-10-30   # Journalism and Media 7(4), 227；JuEunhae Knox
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Results demonstrate that for low-engagement posts, Instagram’s ratios are higher"
+    excerpt_2: "those on TikTok scale at a much faster rate once posts gain more traction"
+    excerpt_3: "Instagram’s slope was 0.4792, while TikTok’s slope was 0.4792 + 0.2801 = 0.7593"
+    excerpt_4: "This is to say that on Instagram, if likes were to double, then there would be approximately an 39% increase in comments"
+    excerpt_5: "whereas on TikTok there would be about 69% increase in comments"
+    excerpt_6: "approximately 1200 posts per term (N = 7332) were collected on each platform"
+    excerpt_7: "Collection took 14 weeks between late December 2025 and early March 2026"
+    excerpt_8: "nothing has been said about the quality, format, or composition of these comments on either platform"
+    note: 数据来自诗歌类搜索词（instapoetry 与 tiktokpoetry 等三组），用插件从搜索结果采集；原文对两平台交叉点的位置前后写法不一致（约 1,000 与约 10,000 个点赞），本单不引用交叉点。
+
+  # ---------- 平台评论排序与工具 ----------
+  - key: nutakki2026commentsignals
+    type: PAPER
+    url: https://arxiv.org/html/2603.21953v1
+    title: "You See It, They Don't: An Exploratory Study of User-to-User Variation in Instagram Comments"
+    published: 2026-03-23   # v1；ICWSM 2026 海报；Nutakki, Kempermann, Weber
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-09-30
+    excerpt: "In March 2025, Meta announced that an AI system was being used to personalize comments shown to Instagram users"
+    excerpt_2: "the likelihood of a user to report, delete, reply, click on, or scroll past a comment"
+    note: 本条只用论文对 Meta 透明度中心 Instagram 评论页的转述；该页本单直接抓取只返回标题，未能核对原文。审计结果本身已由 C-WO04-12 登记。
+
+  - key: techcrunch2022dislike
+    type: CASE
+    url: https://techcrunch.com/2022/09/23/tiktok-releasing-comment-dislike-button-all-users
+    title: "TikTok is releasing its comment dislike button to all users worldwide"
+    published: 2022-09-23
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-12
+    excerpt: "commenters and other users also won't be able to see how many times a comment has been disliked"
+    excerpt_2: "identify irrelevant or inappropriate comments"
+    excerpt_3: "a new way to hear feedback directly from our community"
+    note: 抓取工具转述：TikTok 强调点踩不是举报，骚扰与仇恨言论仍走举报流程；文章未说点踩用于评论排序。
+
+  - key: tiktok2021filterall
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/new-tools-to-promote-kindness?lang=en
+    title: "New tools to promote kindness on TikTok"
+    published: 2021-03-10   # TikTok Newsroom
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-21
+    excerpt: "When enabled, comments aren't displayed unless the video's creator approves them using the new comment management tool."
+    excerpt_2: "builds on our existing collection of comment controls that allow people to filter spam and offensive comments, and specific keywords."
+    excerpt_3: "asks people to reconsider posting a comment that may be inappropriate or unkind."
+
+  - key: tiktok2025creatorcare
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/new-tools-for-creators?lang=en
+    title: "New tools for creators"
+    published: 2025-07-30   # TikTok Newsroom
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Creator Care Mode, which helps creators better filter out offensive and unwanted comments."
+    excerpt_2: "When activated, Creator Care Mode filters all comments identified as offensive, inappropriate, or profane"
+    excerpt_3: "those kinds of comments are less likely to appear in their comment section."
+    note: 抓取工具转述：该模式会根据创作者自己举报与删除评论的习惯调整过滤。
+
+  - key: tiktok2020videoreply
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/product-tutorial-reply-to-comments-with-video?lang=en
+    title: "Product tutorial: Reply to comments with video"
+    published: 2020-06-18   # TikTok Newsroom
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "On TikTok, you can now reply to any comment on your videos with a video response."
+    excerpt_2: "you can attach the comment to your video as a sticker, so that viewers see the comment you're referring to."
+
+  - key: ig2019antibullying
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/instagrams-commitment-to-lead-fight-against-online-bullying
+    title: "Our Commitment to Lead the Fight Against Online Bullying"
+    published: 2019-07-08   # Instagram 官方博客
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "notifies people when their comment may be considered offensive before it's posted."
+    excerpt_2: "it encourages some people to undo their comment"
+    excerpt_3: "Once you Restrict someone, comments on your posts from that person will only be visible to that person."
+
+  - key: meta2021limits
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2021/08/protecting-our-community-from-abuse-on-instagram/
+    title: "Protecting Our Community from Abuse on Instagram"
+    published: 2021-08-11   # Meta 新闻室
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "Limits will be available to everyone on Instagram globally from today."
+    excerpt_2: "from people who don't follow you, or who only recently followed you."
+    excerpt_3: "Our research shows that a lot of negativity towards public figures comes from people who don't actually follow them"
+    excerpt_4: "We’ve expanded the list of potentially offensive words, hashtags and emojis that we automatically filter out of comments"
+    excerpt_5: "We already show a warning when someone tries to post a potentially offensive comment."
+    note: Limits 自动隐藏非粉丝与新近关注者的评论和私信请求；页面未给出"负面来自非粉丝"的比例。
+
+  - key: tnw2020pinned
+    type: CASE
+    url: https://thenextweb.com/news/instagram-now-lets-you-pin-3-comments-on-your-posts-heres-how
+    title: "Instagram now lets you pin 3 comments on your posts — here's how"
+    published: 2020-07-07   # The Next Web
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "you can pin up to three comments"
+    excerpt_2: "the intention is to highlight positivity in your comments section, at least according to Instagram."
+
+  - key: meta_privatereplies
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/docs/instagram-platform/private-replies/
+    title: "Send a Private Reply to a Commenter"
+    published: unknown   # Meta 开发者文档，页面未显示更新日期
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Your app can send this private reply within 7 days of the creation time of the comment"
+    excerpt_2: "Only one message can be sent to the commenter"
+    excerpt_3: "Follow-up messages can only be sent if the recipient responds"
+    excerpt_4: "For Instagram Live, private replies can only be sent during the live broadcast"
+    note: 页面导言列出帖子、Reels、快拍、直播与广告帖，而"发送私信回复"一节只列帖子、Reels、快拍，页面前后不一致。
+
+  - key: fastco2026commentdm
+    type: CASE
+    url: https://fastcompany.com/91646353/how-comment-commandeered-your-instagram-feed
+    title: "How 'comment' commandeered your Instagram feed"
+    published: 2026-12-11   # Fast Company，Tanya Chen
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "We do encourage creators to earnestly engage with their audience in the comments and DMs"
+    excerpt_2: "Using a third-party service to do so is completely acceptable,"
+    excerpt_3: "Instagram doesn't like automation because it takes people off the app"
+    note: >-
+      前两句是 Meta 发言人的话；第三句是一名创作者的个人看法，不是 Meta 的说法。抓取工具转述：文章描述的做法是让关注者评论指定词，
+      由 Manychat 等服务自动私信链接；Meta 未说明这类帖子会被推荐还是降权。文中各创作者的收入与粉丝数字本单不引用。
