@@ -1,0 +1,269 @@
+# WO-09 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-18（NZDT 下午，UTC 为 2026-12-18 凌晨）经任务会话的网页检索与抓取工具读取，
+# accessed 写 UTC 日期 2026-12-18。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 未使用：PubMed 的 Tannenbaum 等摘要页抓取失败（改用 PMC 全文页）；ResearchGate 上一篇 TikTok 新闻视频情绪论文抓取失败，未使用；
+# Instagram 帮助中心的推荐指南页与付费合作标签页只返回页面元数据，没有正文，未使用其内容。
+sources:
+  # ---------- 唤醒与分享 ----------
+  - key: berger2012viral
+    type: PAPER
+    url: https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf
+    title: "What Makes Online Content Viral?"
+    published: 2012   # Journal of Marketing Research 49(2)；Berger, Milkman；作者主页上的稿件 PDF
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "Using a unique data set of all the New York Times articles published over a three-month period"
+    excerpt_2: "between August 30 and November 30, 2008"
+    excerpt_3: "positive content is more viral than negative content"
+    excerpt_4: "Content that evokes high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral."
+    excerpt_5: "Content that evokes low-arousal, or deactivating, emotions (e.g., sadness) is less viral."
+    excerpt_6: "experimental results further demonstrate the causal impact of specific emotion on transmission"
+    excerpt_7: "Arousal mediated the impact of emotion on social transmission."
+
+  - key: tellis2019virality
+    type: PAPER
+    url: https://www.ama.org/2020/06/11/what-drives-virality-sharing-of-online-digital-content-the-critical-role-of-information-emotion-and-brand-prominence
+    title: "What Drives Virality (Sharing) of Online Digital Content? The Critical Role of Information, Emotion, and Brand Prominence"
+    published: 2019   # Journal of Marketing 83(4)；Tellis, MacInnis, Tirunillai, Zhang；本页为美国营销协会的教学摘要页
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Positive emotions of amusement, excitement, inspiration, and warmth positively affect sharing."
+    excerpt_2: "Information-focused content has a significantly negative effect on sharing, except in risky contexts."
+    excerpt_3: "Prominent (early vs. late, long vs. short duration, persistent vs. pulsing) placement of brand names hurts sharing."
+    excerpt_4: "Emotional ads are shared more on general platforms (Facebook, Google+, Twitter) than on LinkedIn."
+    excerpt_5: "Two independent field studies"
+    note: "摘要页未给出广告条数；论文研究对象是 YouTube 视频广告（论文标题与 SSRN 工作稿标题均写明 YouTube Video Ads）。"
+
+  - key: shelepenkov2026arousal
+    type: PAPER
+    url: https://www.sciencedirect.com/science/article/abs/pii/S0747563226001573
+    title: "The role of arousal and valence in predictions of short video virality: A psychophysiological perspective"
+    published: 2026-06-01   # Computers in Human Behavior 184:109060；Shelepenkov, Kosonogov
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "involved 28 regular TikTok users"
+    excerpt_2: "content causing greater arousal and positive emotions is more likely to be shared"
+    excerpt_3: "heart rate, facial muscle activity, and skin conductance"
+    excerpt_4: "high explanatory power for content distribution (R2 = 0.51)"
+    note: "只读到摘要；视频条数摘要未给出。"
+
+  # ---------- 负面、道德情绪与对立群体 ----------
+  - key: brady2017moral
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5514704
+    title: "Emotion shapes the diffusion of moralized content in social networks"
+    published: 2017   # PNAS 114(28)；Brady, Wills, Jost, Tucker, Van Bavel
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-11-17
+    excerpt: "the presence of moral-emotional words in messages increased their diffusion by a factor of 20% for each additional word"
+    excerpt_2: "(n = 563,312)"
+    excerpt_3: "three polarizing moral/political issues"
+    excerpt_4: "moral contagion was bounded by group membership"
+    excerpt_5: "gun control (study 1), same-sex marriage (study 2), and climate change (study 3"
+    note: "数据为 Twitter 消息。"
+
+  - key: burton2021moral
+    type: PAPER
+    url: https://www.nature.com/articles/s41562-021-01133-5
+    title: "Reconsidering evidence of moral contagion in online social networks"
+    published: 2021   # Nature Human Behaviour 5:1629–1635；Burton, Cruz, Hahn
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Through out-of-sample prediction, model comparisons and specification curve analyses"
+    excerpt_2: "we find that the moral contagion model performs no better than an implausible XYZ contagion model."
+    excerpt_3: "This highlights the risks of using purely correlational evidence from large observational datasets"
+    note: "页面参考文献 8 为 Brady 等 2017 PNAS；本单只读到摘要与图注，未核实全文中复现的数据集细节。"
+
+  - key: robertson2023negativity
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10202797/
+    title: "Negativity drives online news consumption"
+    published: 2023   # Nature Human Behaviour 7:812–822；Robertson, Pröllochs, Schwarzenegger, Pärnamets, Van Bavel, Feuerriegel
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-25
+    excerpt: "Our dataset comprises ~105,000 different variations of news stories from Upworthy.com"
+    excerpt_2: "we conducted our analyses using a series of randomized controlled trials (N = 22,743)"
+    excerpt_3: "across more than 370 million overall impressions"
+    excerpt_4: "For a headline of average length, each additional negative word increased the click-through rate by 2.3%."
+    excerpt_5: "For each positive word in a headline of average length, the CTR decreases by 1.0%."
+    excerpt_6: "A one standard deviation increase in sadness increases the odds of a user clicking the headline by 0.7%"
+    excerpt_7: "decreases the odds of a user clicking on a headline by 0.9% and 0.7%, respectively"
+    excerpt_8: "we did not see a statistically significant effect for words related to ‘anger’"
+    excerpt_9: "between 24 January 2013 and 14 April 2015"
+    note: "excerpt_7 的\"respectively\"指 joy 与 fear（同一句前半，抓取工具给出的上下文）。"
+
+  # ---------- 2024–2025 年 TikTok 观察性证据 ----------
+  - key: solovev2025tiktokde
+    type: PAPER
+    url: https://arxiv.org/pdf/2509.10336
+    title: "TikTok Rewards Divisive Political Messaging During the 2025 German Federal Election"
+    published: 2025-09   # arXiv 2509.10336；Solovev, Drolsbach, Demirel, Pröllochs（页眉）
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-11-15
+    excerpt: "a comprehensive dataset of N = 25,292 TikTok videos posted by German politicians"
+    excerpt_2: "in the run-up to the 2025 German federal election"
+    excerpt_3: "the presence of Anger predicted 17.1 % more likes (coef: 0.158, p < 0.001),"
+    excerpt_4: "15.0 % more shares (coef: 0.140, p < 0.001), and 8.8 % more views (coef: 0.084, p < 0.001),"
+    excerpt_5: "Fear was linked to 6.7 % fewer likes (coef: −0.069, p < 0.05), but had no significant effect on other engagement measures."
+    excerpt_6: "79.2 % more comments (coef: 0.583, p < 0.001), 56.6 % more shares (coef: 0.448, p < 0.001),"
+    excerpt_7: "and 37.2 % more views (coef: 0.316, p < 0.001)."
+    excerpt_8: "First, our findings are based on observational data and we therefore refrain from making causal claims."
+    excerpt_9: "systematically reward divisive over unifying political communication"
+    excerpt_10: "Outgroup Animosity (e.g., expressions of hostility or negative attitudes toward other groups) was associated with 49.3 % more likes (coef: 0.401, p < 0.001),"
+    note: "原文中\"Disgust ... 49.8 % more views (coef: −0.404 ...)\"百分比与系数符号矛盾，本单不使用 Disgust 的观看数数字；未见正式发表。"
+
+  - key: biswas2025toxic
+    type: PAPER
+    url: https://misinforeview.hks.harvard.edu/article/toxic-politics-and-tiktok-engagement-in-the-2024-u-s-election/
+    title: "Toxic politics and TikTok engagement in the 2024 U.S. election"
+    published: 2025-08-20   # Harvard Kennedy School Misinformation Review；Biswas, Javadian Sabet, Lin
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-14
+    excerpt: "This yielded a dataset of 51,680 downloadable political video posts created by 15,344 unique users."
+    excerpt_2: "Toxic videos were associated with 2.3% more interactions."
+    excerpt_3: "Partisan videos receive nearly 2.2 times more median views and interactions compared to non-partisan videos."
+    excerpt_4: "we used linear mixed effect models with random effects on the user, post timing (i.e., day posted)"
+    excerpt_5: "to compare differences in views and interactions (total number of likes, comments, and shares on a video)"
+    excerpt_6: "As with any observational study relying on platform APIs,"
+    excerpt_7: "toxic and partisan content consistently attracts more user engagement—despite ongoing moderation efforts"
+    note: "抓取工具称图 2 说明与脚注 3 写到控制了观看数，本单未取得该句原文，正文不写\"控制了观看数\"。"
+
+  # ---------- 排序放大与社会反馈强化 ----------
+  - key: milli2025engagement
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11894805/
+    title: "Engagement, user satisfaction, and the amplification of divisive content on social media"
+    published: 2025-03-05   # PNAS Nexus 4(3)；Milli, Carroll, Wang, Pandey, Zhao, Dragan
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-04
+    excerpt: "In a preregistered algorithmic audit"
+    excerpt_2: "Over 2 weeks in February 2023, we recruited a group of Twitter users"
+    excerpt_3: "Twitter's engagement-based ranking algorithm amplifies emotionally charged, out-group hostile content"
+    excerpt_4: "users say makes them feel worse about their political out-group"
+    excerpt_5: "suggesting that the engagement-based algorithm underperforms in satisfying users' stated preferences"
+    excerpt_6: "find a reduction in angry, partisan, and out-group hostile content"
+    excerpt_7: "anger was by far the predominant emotion amplified by the engagement-based algorithm"
+    note: "抓取工具称结果部分报告 n = 806 名用户，本单未取得含该数字的原句，正文不写样本量。"
+
+  - key: brady2021outrage
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8363141
+    title: "How social learning amplifies moral outrage expression in online social networks"
+    published: 2021-08   # Science Advances 7(33)；Brady, McLoughlin, Doan, Crockett
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-03
+    excerpt: "In two preregistered observational studies on Twitter (7331 users and 12.7 million total tweets)"
+    excerpt_2: "positive social feedback for outrage expressions increases the likelihood of future outrage expressions"
+    excerpt_3: "in ideologically extreme networks, where outrage expression is more common, users are less sensitive to social feedback"
+    excerpt_4: "Study 3 directly manipulated social feedback and network-level norms of outrage expression"
+
+  - key: kramer2014contagion
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4066473
+    title: "Experimental evidence of massive-scale emotional contagion through social networks"
+    published: 2014   # PNAS 111(24)；Kramer, Guillory, Hancock；该文已刊出关注声明（expression of concern）
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-06
+    excerpt: "massive (N = 689,003) experiment on Facebook"
+    excerpt_2: "reducing the amount of emotional content in the News Feed"
+    excerpt_3: "These results indicate that emotions expressed by others on Facebook influence our own emotions"
+    excerpt_4: "the effect sizes from the manipulations are small"
+    excerpt_5: "an effect size of d = 0.001"
+    note: "PMC 页面显示该文已刊出关注声明（expression of concern）。"
+
+  # ---------- 说服：恐惧诉求与赞助披露 ----------
+  - key: tannenbaum2015fear
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5789790
+    title: "Appealing to fear: A meta-analysis of fear appeal effectiveness and theories"
+    published: 2015   # Psychological Bulletin 141(6)；Tannenbaum 等
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-04
+    excerpt: "The meta-analysis included 127 papers (9% unpublished) yielding 248 independent samples (NTotal = 27,372)"
+    excerpt_2: "Results showed a positive effect of fear appeals on attitudes, intentions, and behaviors"
+    excerpt_3: "the effectiveness of fear appeals increased when the message included efficacy statements"
+    excerpt_4: "recommended one-time only (vs. repeated) behaviors"
+    excerpt_5: "there are no identified circumstances under which they backfire and lead to undesirable outcomes"
+
+  - key: pan2025influencer
+    type: PAPER
+    url: https://link.springer.com/article/10.1007/s11747-024-01052-7
+    title: "Influencer marketing effectiveness: A meta-analytic review"
+    published: 2025   # Journal of the Academy of Marketing Science 53:52–78；Pan, Blut, Ghiassaleh 等
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "synthesizes 1,531 effect sizes from 251 papers"
+    excerpt_2: "We observed no significant effects for sponsorship disclosure."
+    excerpt_3: "We excluded sponsorship disclosure and consumer materialism because of the inadequate number of effect sizes."
+    excerpt_4: "self-expressive (vs. functional) products"
+
+  # ---------- 平台边界（2024–2026） ----------
+  - key: tiktok2026nyreport
+    type: PLATFORM_DOC
+    url: https://ag.ny.gov/sites/default/files/social-media-policy-report/2026-q1q2-tiktok-inc-policy-1.pdf
+    title: "New York S895B/A6789B Social Media Companies Terms of Service Report (TikTok USDS Joint Venture LLC), January 1 – June 30, 2026"
+    published: 2026-10-01   # 向纽约州总检察长提交；报告期 2026-01-01 至 06-30
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "Content is ineligible for the FYF if it contains misinformation that may cause moderate harm"
+    excerpt_2: "Content is ineligible for TikTok's For You feed if it contains unverified claims about an election"
+    excerpt_3: "we may label it as \"unverified\" and reduce its spread by making it ineligible for FYF"
+    excerpt_4: "Health misinformation that can result in moderate harm"
+    excerpt_5: "Unverified claims about a crisis or major civic event"
+    note: "抓取工具称报告把 Shocking and Graphic Content 与 Fake Engagement 列为可能不进入 FYF 的类别，但只返回了类别名，本单不据此写具体规则；报告由美国区的 USDS 合资公司提交。"
+
+  - key: tiktok2026disclosure
+    type: PLATFORM_DOC
+    url: https://ads.tiktok.com/help/article/about-the-content-disclosure-setting-for-creators
+    title: "About the content disclosure setting for creators"
+    published: 2026-04   # 页面标注 Last updated: April 2026
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "the video may not be eligible for distribution in the For You feed and will impact organic performance"
+    excerpt_2: "any money or benefits received for promoting something"
+    excerpt_3: "ensures that you're transparent about the type of content you're posting"
+
+  - key: meta2024lowquality
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/enforcement/taking-action/lowering-distribution-of-problematic-content/
+    title: "Lowering the distribution of problematic content"
+    published: 2024-11-12
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Low-quality content, such as clickbait and engagement bait"
+    excerpt_2: "If content on Facebook or Instagram doesn't violate the Community Standards"
+
+  - key: meta_sensationalhealth
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/sensationalist-health-content-commercial-health-posts
+    title: "Sensationalist health content and commercial health posts (Content Distribution Guidelines)"
+    published: current   # 页面标注 Current version，未见日期
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: unknown
+    excerpt: "Posts and links that have indications of low-quality or spammy health content"
+    excerpt_2: "sensational or exaggerated health claims"
+    excerpt_3: "posts attempting to sell products or services based on health-related claims"
+    note: "抓取到的正文未写明适用 Facebook 还是 Instagram，也未写明处理方式；本单只作\"Meta 把夸大健康说法归为低质量健康内容\"的方向。"
+
+  - key: ig_brandedcontent
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/earn-money/branded-content
+    title: "Branded content (Instagram Creators)"
+    published: unknown   # 页脚 © 2026 Meta，未见更新日期
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-10-26
+    excerpt: "If you’re getting paid in any form for your content, you’ll need to add a Paid Partnership label."
+    excerpt_2: "Yes, anything received from business partners counts, whether it be money or otherwise."
+
+  - key: engadget2024threadsbait
+    type: CASE
+    url: https://www.engadget.com/social-media/meta-is-working-to-fix-threads-engagement-bait-problem-173135011.html
+    title: "Meta is working to fix Threads' engagement bait problem"
+    published: 2024-10-07
+    accessed: 2026-12-18
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "We've seen an increase in engagement-bait on Threads and we're working to get it under control."
+    excerpt_2: "Not all comments or replies are good."
+    note: "媒体报道转引 Adam Mosseri 的帖子；对象是 Threads，不是 Instagram。"

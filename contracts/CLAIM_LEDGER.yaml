@@ -1126,6 +1126,172 @@ claims:
   status: active
   sources:
   - rao2026multihoming
+- id: C-WO09-01
+  wo: WO-09
+  statement: Berger 与 Milkman（JMR 2012，2008-08-30 至 11-30 纽约时报全部文章）：正面内容比负面更易被广泛分享；高唤醒正面（惊奇）或负面（愤怒、焦虑）情绪的内容更易被分享，低唤醒（悲伤）更少；实验显示具体情绪有因果作用，唤醒度起中介作用。旧年代文字新闻、无推荐流，只迁移唤醒度的方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - berger2012viral
+  conflicts_with:
+  - C-WO09-06
+- id: C-WO09-02
+  wo: WO-09
+  statement: Tellis 等（Journal of Marketing 2019，YouTube 视频广告两项现场研究）：好笑、兴奋、受鼓舞、温暖提高分享；以信息为主的内容降低分享（风险情境除外）；品牌名出现早、时间长、持续出现降低分享；情绪化广告在综合平台的分享多于 LinkedIn。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - tellis2019virality
+- id: C-WO09-03
+  wo: WO-09
+  statement: Shelepenkov 与 Kosonogov（CHB 2026，28 名 TikTok 常用者，脑电与心率、面部肌肉、皮肤电）：唤醒度更高、情绪更正面的短视频更可能被分享；生理信号模型解释力 R² = 0.51。实验室小样本，结果为自评分享意愿与点赞。
+  evidence: PAPER
+  status: active
+  sources:
+  - shelepenkov2026arousal
+- id: C-WO09-04
+  wo: WO-09
+  statement: Brady 等（PNAS 2017，Twitter 上三个极化议题 563,312 条消息）：每多一个道德情绪词扩散增加 20%，扩散受群体归属限制。受 Burton 等再分析挑战（X-005），只作方向，20% 不作效应量使用。
+  evidence: PAPER
+  status: contested
+  sources:
+  - brady2017moral
+  conflicts_with:
+  - C-WO09-05
+- id: C-WO09-05
+  wo: WO-09
+  statement: Burton、Cruz 与 Hahn（Nature Human Behaviour 2021）：用样本外预测、模型比较与设定曲线分析，道德感染模型不比不合理的 XYZ 感染对照模型更好；只靠大型观察性数据的相关证据有风险。
+  evidence: PAPER
+  status: active
+  sources:
+  - burton2021moral
+  conflicts_with:
+  - C-WO09-04
+- id: C-WO09-06
+  wo: WO-09
+  statement: Robertson 等（Nature Human Behaviour 2023，Upworthy 2013-01-24 至 2015-04-14，约 105,000 个标题版本、22,743 次随机对照、3.7 亿次以上曝光）：每多一个负面词点击率提高 2.3%，每多一个正面词降低 1.0%；悲伤每增加一个标准差点击几率提高 0.7%；喜悦与恐惧分别降低 0.9% 与 0.7%；愤怒无显著作用。结果是点击，不是分享。
+  evidence: PAPER
+  status: active
+  sources:
+  - robertson2023negativity
+  conflicts_with:
+  - C-WO09-01
+- id: C-WO09-07
+  wo: WO-09
+  statement: Solovev 等（arXiv 2509.10336，德国 2025 联邦选举前政治人物 25,292 条 TikTok 视频，观察性，作者不作因果结论）：愤怒对应点赞多 17.1%、分享多 15.0%、观看多 8.8%，评论无显著差别；恐惧对应点赞少 6.7%；对立群体敌意对应点赞多 49.3%、评论多 79.2%、分享多 56.6%、观看多 37.2%。厌恶的观看数原文自相矛盾，不使用。
+  evidence: PAPER
+  status: active
+  sources:
+  - solovev2025tiktokde
+- id: C-WO09-08
+  wo: WO-09
+  statement: Biswas 等（HKS Misinformation Review 2025，2024 美国大选期间 15,344 名用户的 51,680 条政治 TikTok 视频，对用户、发布日期与音乐设随机效应的混合模型，观察性）：有毒视频的互动（点赞评论分享之和）多约 2.3%；党派视频观看与互动中位数约为非党派的 2.2 倍。与 C-WO09-07 量级相差一个数量级以上，模型与变量不同，不能直接比较。
+  evidence: PAPER
+  status: active
+  sources:
+  - biswas2025toxic
+- id: C-WO09-09
+  wo: WO-09
+  statement: Milli 等（PNAS Nexus 2025，2023-02 两周预先登记的 Twitter 算法审计）：按互动排序放大情绪强烈、对对立群体有敌意的内容，用户称这些内容让其对对立群体感觉更糟；按互动排序在满足用户表达偏好上较差；按表达偏好排序时愤怒、党派与敌意内容减少；被放大的情绪以愤怒为主。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - milli2025engagement
+- id: C-WO09-10
+  wo: WO-09
+  statement: Brady 等（Science Advances 2021，两项预先登记的 Twitter 观察研究，7,331 名用户、1,270 万条推文，另有操纵反馈的实验）：激愤表达得到的正向社会反馈越多，之后表达激愤的可能越大；意识形态极端网络中用户对反馈不那么敏感。只迁移创作者从反馈学习措辞的机制方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - brady2021outrage
+- id: C-WO09-11
+  wo: WO-09
+  statement: Kramer 等（PNAS 2014，Facebook 689,003 人，减少动态消息中的情绪内容）：他人表达的情绪影响用户自己的情绪表达，效应量很小（d 低至 0.001）；该文已刊出关注声明。只迁移个体层效应很小与未经同意操纵情绪的伦理争议两点。
+  evidence: PAPER
+  status: active
+  sources:
+  - kramer2014contagion
+- id: C-WO09-12
+  wo: WO-09
+  statement: Tannenbaum 等（Psychological Bulletin 2015，127 篇论文、248 个独立样本、27,372 人）：恐惧诉求对态度、意向与行为有正向作用；附效能陈述、建议一次性行为时作用更大；未发现适得其反的情形。健康与安全传播为主，只迁移调节条件。
+  evidence: PAPER
+  status: active
+  sources:
+  - tannenbaum2015fear
+- id: C-WO09-13
+  wo: WO-09
+  statement: Pan 等（JAMS 2025，251 篇论文 1,531 个效应量的网红营销元分析）：赞助披露没有显著作用，因效应量不足未进入结构方程模型；披露对自我表达类产品的态度作用更正面。现有研究不支持隐藏合作以保住效果。
+  evidence: PAPER
+  status: active
+  sources:
+  - pan2025influencer
+- id: C-WO09-14
+  wo: WO-09
+  statement: TikTok 美国区 USDS 合资公司向纽约州提交的服务条款报告（2026-01 至 06，2026-10-01 提交）：可能造成中等伤害的错误信息、未经核实的选举说法不进入 For You；可把内容标为未经核实并使其不进入 For You 以减少传播；列出健康错误信息、危机或重大公共事件的未经核实说法等类别。只代表美国区。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2026nyreport
+- id: C-WO09-15
+  wo: WO-09
+  statement: TikTok 商务帮助中心（2026-04 更新）：为推广收到任何金钱或好处时要打开内容披露设置；不披露时视频可能不进入 For You 分发并影响自然流量表现。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2026disclosure
+- id: C-WO09-16
+  wo: WO-09
+  statement: Meta 透明度中心（2024-11-12）：Facebook 或 Instagram 上未违反社区守则的点击诱饵、互动诱饵等低质量内容可能被降低分发；内容分发指南另把耸人听闻或夸大的健康说法、基于健康说法推销产品的帖子归为低质量或垃圾健康内容（抓取页面未写明适用应用与处理方式）。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta2024lowquality
+  - meta_sensationalhealth
+- id: C-WO09-17
+  wo: WO-09
+  statement: Instagram Creators 品牌内容页：内容以任何形式获得报酬时需添加付费合作标签，从商业伙伴收到的任何东西都算；抓取页面未写明不加标签对推荐的影响。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig_brandedcontent
+- id: C-WO09-18
+  wo: WO-09
+  statement: Engadget（2024-10-07）报道 Mosseri 称 Threads 上互动诱饵增加、正在设法控制，并说不是所有评论或回复都是好的。对象是 Threads，只作 Meta 不把评论数增长本身当好结果的方向。
+  evidence: CASE
+  status: active
+  sources:
+  - engadget2024threadsbait
+- id: C-WO09-19
+  wo: WO-09
+  statement: 对立措辞净杠杆随受众构成翻转仿真（4 个种子）：分批试投每批本圈层占比 0.85、0.60、0.35、0.20 时，hostile 第 1 批通过率约 0.72–0.73（中性约 0.47–0.48），进入第 3 批约 0.38–0.41（中性约 0.22–0.23），但第 3 批通过率 0.000–0.002，到达第 4 批约 0.000–0.001（中性约 0.11）。盈亏平衡占比由参数决定；只报告圈内拿到早期互动、破圈被截停的形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO09-20
+  wo: WO-09
+  statement: 观察性估计口径仿真（4 个种子，真实每次观看作用约 3%）：不控制话题的系数约 0.84–0.90，控制话题约 0.09–0.12（含平台放大，倍数由设定决定），再控制观看数约 0.021–0.033，同一内容随机 A/B 约 0.025–0.032。只报告形状：控制变量与估计量可以让量级相差一个数量级以上，总互动与每次观看口径必须同时写明。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO09-21
+  wo: WO-09
+  statement: 创作者追逐后台数字仿真（400 人各 120 条、单条噪声标准差 1、4 个种子）：无真实优势时追逐噪声者最终激愤概率平均约 0.43–0.45（部分由下界反射带出）、标准差约 0.25–0.26，37%–41% 超过一半；每组至少 30 条且区间不含 0 才调整的规则下约 1%–3%；真实优势 0.2 时规则只在约 12%–13% 中检出。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO09-22
+  wo: WO-09
+  statement: 2026 年两平台上，同一条非政治内容用高唤醒正面开场比中性开场每千次观看分享更高，且不降低完整看完比例（TikTok）或不提高跳过率（Instagram）。检验路径：S-01 按视频随机对照。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - berger2012viral
+- id: C-WO09-23
+  wo: WO-09
+  statement: 创作者存档中被编码为含对立敌意或激愤措辞的视频，粉丝侧互动率高于同题材其他视频而非粉丝覆盖占比更低（C-WO09-19 迁移到后台字段：Instagram 粉丝与非粉丝覆盖 C-WO05-12、TikTok For You 占比 C-WO03-12）。检验路径：S-02 存档回顾，不做随机实验。
+  evidence: SPECULATION
+  status: active
+  sources: []
 conflicts:
 - id: X-001
   claims:
@@ -1155,3 +1321,17 @@ conflicts:
   ruling: 两条来自同一 arXiv 编号（2405.14999）与同一作者团队，用同一事件（2024-02-01 起 UMG 曲库在 TikTok 不可用）。C-WO08-10 是早期版本，结果数据为 Luminate 的音乐流媒体市场数据，结论是受影响歌曲播放增加 2–3%（替代）；C-WO08-09 是 2026-05 的 v3，观察期覆盖撤出与恢复，结果为 Spotify 播放，显示不加权对数回归为正（约 0.63%）而加权对数回归、泊松伪极大似然与水平回归为负（−2.9% 至 −3.3%），作者把符号差异归于重尾结果下估计量不同。独立研究 C-WO08-08（Bairathi 等，索尼与华纳歌曲作对照）同样得出 Spotify 播放下降。早期版本的"增加"与 v3 的不加权对数结果方向一致，说明分歧主要来自估计量与观察期，不是数据错误；但作者本人已用 v3 取代早期结论。
   decided_in: WO-08
   outcome: C-WO08-10 标为 superseded，不再作为"短视频替代流媒体"的证据使用；以 C-WO08-09 与 C-WO08-08 为准：短视频平台对站外总消费量有正向溢出，集中在头部与新歌，长尾基本不变。任何溢出估计都必须写明是"典型单品"还是"总量"口径（WO-08 S-03 同时报告两者）。
+- id: X-005
+  claims:
+  - C-WO09-04
+  - C-WO09-05
+  ruling: C-WO09-04（Brady 等 2017）是 Twitter 上 563,312 条消息的观察性回归，报告每个道德情绪词使扩散增加 20%；C-WO09-05（Burton 等 2021）用样本外预测、模型比较与设定曲线分析重新检验，道德感染模型不比不合理的 XYZ 感染对照更好。后者直接针对前者的推断方法，说明 20% 这类系数可能主要反映话题与账号等混杂，而不是措辞本身的作用；但再分析没有说明道德情绪词与转发同向变化这一相关不存在。两者都是 2017 年前后的 Twitter 文字数据，都不是推荐中介的分发。本单推演 B（C-WO09-20）给出混杂可以把量级放大一个数量级以上的形状。
+  decided_in: WO-09
+  outcome: C-WO09-04 标为 contested：只保留道德情绪词与转发同向变化、扩散主要留在本圈层的方向，20% 不作效应量或增长依据使用；C-WO09-05 保留。措辞的作用只用同一内容的随机对照估计（C-WO09-06 的设计、WO-09 S-01），观察性系数一律不当作措辞作用的大小。
+- id: X-006
+  claims:
+  - C-WO09-01
+  - C-WO09-06
+  ruling: C-WO09-01（Berger 与 Milkman，2008 年纽约时报）发现正面内容更易被分享、悲伤内容更少被分享；C-WO09-06（Robertson 等，Upworthy 2013–2015）发现负面词提高点击、正面词降低点击、悲伤提高点击。两者结果变量不同：前者是读完文章后的邮件分享（传播），后者是看到标题时的点击（消费）；设计也不同：前者是不同文章之间的观察性比较加实验室实验，后者是同一新闻不同标题的随机对照。没有证据表明其中一项的测量有误，方向差别与结果变量的差别一致：负面或悲伤措辞让人点开，但不一定让人转给别人。两者都早于 2026 年，都不是短视频或推荐流。
+  decided_in: WO-09
+  outcome: 两条都保留，限定结果变量：C-WO09-01 只用于分享或转发，C-WO09-06 只用于点击或打开；不把负面措辞提高点击读成提高分享。两平台上措辞对分享的作用按 WO-09 S-01 的按视频随机对照检验，主指标为每千次观看分享数，同时记录跳过率或完整看完比例。
