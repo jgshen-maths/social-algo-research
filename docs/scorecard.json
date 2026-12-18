@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-18",
+  "repo_head_note": "评分基于生成时工作区的文件；看板与评分随每轮 PR 重跑刷新。",
+  "metrics": {
+    "progress": {
+      "done": 12,
+      "total": 17,
+      "ratio": 0.7059,
+      "doing": [],
+      "blocked": [],
+      "next_todo": "WO-11",
+      "by_stage": [
+        {
+          "stage": "阶段 0：工程基建",
+          "done": 1,
+          "total": 1
+        },
+        {
+          "stage": "阶段 1：平台分发与传播动力学",
+          "done": 4,
+          "total": 4
+        },
+        {
+          "stage": "阶段 2：多维人群细分与跨圈层扩散",
+          "done": 4,
+          "total": 4
+        },
+        {
+          "stage": "阶段 3：影响策略与高粘性互动工程",
+          "done": 3,
+          "total": 4
+        },
+        {
+          "stage": "阶段 4：算法预判、反向干预与趋势引领",
+          "done": 0,
+          "total": 4
+        }
+      ]
+    },
+    "evidence": {
+      "total_claims": 207,
+      "counts": {
+        "PAPER": 91,
+        "PLATFORM_DOC": 45,
+        "CASE": 24,
+        "SPECULATION": 47
+      },
+      "ratios": {
+        "PAPER": 0.4396,
+        "PLATFORM_DOC": 0.2174,
+        "CASE": 0.1159,
+        "SPECULATION": 0.2271
+      },
+      "speculation_ratio": 0.2271,
+      "speculation_limit": 0.3,
+      "speculation_flag": false,
+      "flagged_reports": [],
+      "status_counts": {
+        "active": 205,
+        "contested": 1,
+        "superseded": 1
+      },
+      "report_claims_total": 207,
+      "ledger_only": [],
+      "report_only": []
+    },
+    "citations": {
+      "entries": 181,
+      "offline_compliant": 181,
+      "offline_compliance_rate": 1.0,
+      "keys_used": 180,
+      "keys_used_registered": 180,
+      "keys_registered_rate": 1.0,
+      "problems": [],
+      "online": null,
+      "note": "离线核对率只说明登记字段（URL、标题、抓取日期、原文摘录）齐全合规，不等于文献真实存在；真实存在率由 GitHub Actions 的在线验真给出。"
+    },
+    "strategy_sim": {
+      "strategies": 52,
+      "strategies_complete": 52,
+      "strategy_coverage": 1.0,
+      "strategies_with_claim_refs": 51,
+      "sims_ran": true,
+      "sim_error": "",
+      "sim_tests": 135,
+      "sim_passed": 135,
+      "sim_pass_rate": 1.0,
+      "sim_by_wo": {
+        "WO-00": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-01": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-02": {
+          "total": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-03": {
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-04": {
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-05": {
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-06": {
+          "total": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-07": {
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-08": {
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-09": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "WO-10": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "reports_with_sims": [
+        "WO-01",
+        "WO-02",
+        "WO-03",
+        "WO-04",
+        "WO-05",
+        "WO-06",
+        "WO-07",
+        "WO-08",
+        "WO-09",
+        "WO-10"
+      ]
+    },
+    "conflicts": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved_entries": 0,
+      "declared_pairs": 7,
+      "unresolved_pairs": [],
+      "unresolved": 0,
+      "rulings": [
+        {
+          "id": "X-001",
+          "claims": [
+            "C-WO01-02",
+            "C-WO02-13"
+          ],
+          "decided_in": "WO-02",
+          "resolved": true
+        },
+        {
+          "id": "X-002",
+          "claims": [
+            "C-WO01-04",
+            "C-WO04-10"
+          ],
+          "decided_in": "WO-04",
+          "resolved": true
+        },
+        {
+          "id": "X-003",
+          "claims": [
+            "C-WO07-01",
+            "C-WO07-02"
+          ],
+          "decided_in": "WO-07",
+          "resolved": true
+        },
+        {
+          "id": "X-004",
+          "claims": [
+            "C-WO08-09",
+            "C-WO08-10"
+          ],
+          "decided_in": "WO-08",
+          "resolved": true
+        },
+        {
+          "id": "X-005",
+          "claims": [
+            "C-WO09-04",
+            "C-WO09-05"
+          ],
+          "decided_in": "WO-09",
+          "resolved": true
+        },
+        {
+          "id": "X-006",
+          "claims": [
+            "C-WO09-01",
+            "C-WO09-06"
+          ],
+          "decided_in": "WO-09",
+          "resolved": true
+        },
+        {
+          "id": "X-007",
+          "claims": [
+            "C-WO10-09",
+            "C-WO10-10"
+          ],
+          "decided_in": "WO-10",
+          "resolved": true
+        }
+      ]
+    }
+  },
+  "per_wo": [
+    {
+      "wo": "WO-01",
+      "title": "推荐引擎架构解剖（TikTok vs Instagram）",
+      "stage": "stage-1",
+      "date": "2026-12-13",
+      "claims": 21,
+      "levels": {
+        "PAPER": 3,
+        "PLATFORM_DOC": 12,
+        "CASE": 2,
+        "SPECULATION": 4
+      },
+      "speculation_ratio": 0.1905,
+      "speculation_flag": false,
+      "strategies": 6,
+      "strategies_complete": 6,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo01_funnel.py"
+      ],
+      "sim_tests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 17
+    },
+    {
+      "wo": "WO-02",
+      "title": "传播动力学与引爆模型（Hawkes / 复杂传染 / 回捞）",
+      "stage": "stage-1",
+      "date": "2026-12-13",
+      "claims": 18,
+      "levels": {
+        "PAPER": 13,
+        "PLATFORM_DOC": 1,
+        "CASE": 0,
+        "SPECULATION": 4
+      },
+      "speculation_ratio": 0.2222,
+      "speculation_flag": false,
+      "strategies": 6,
+      "strategies_complete": 6,
+      "strategies_with_claim_refs": 6,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo02_diffusion.py"
+      ],
+      "sim_tests": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 15
+    },
+    {
+      "wo": "WO-03",
+      "title": "互动信号真实杠杆率",
+      "stage": "stage-1",
+      "date": "2026-12-14",
+      "claims": 17,
+      "levels": {
+        "PAPER": 6,
+        "PLATFORM_DOC": 3,
+        "CASE": 4,
+        "SPECULATION": 4
+      },
+      "speculation_ratio": 0.2353,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo03_signal_leverage.py"
+      ],
+      "sim_tests": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 18
+    },
+    {
+      "wo": "WO-04",
+      "title": "流量衰减与外部算法审计",
+      "stage": "stage-1",
+      "date": "2026-12-15",
+      "claims": 19,
+      "levels": {
+        "PAPER": 9,
+        "PLATFORM_DOC": 3,
+        "CASE": 2,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2632,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo04_decay_audit.py"
+      ],
+      "sim_tests": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 15
+    },
+    {
+      "wo": "WO-05",
+      "title": "四维用户细分框架",
+      "stage": "stage-2",
+      "date": "2026-12-16",
+      "claims": 17,
+      "levels": {
+        "PAPER": 7,
+        "PLATFORM_DOC": 2,
+        "CASE": 4,
+        "SPECULATION": 4
+      },
+      "speculation_ratio": 0.2353,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo05_segments.py"
+      ],
+      "sim_tests": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 14
+    },
+    {
+      "wo": "WO-06",
+      "title": "分众注意力与排斥雷区",
+      "stage": "stage-2",
+      "date": "2026-12-17",
+      "claims": 21,
+      "levels": {
+        "PAPER": 6,
+        "PLATFORM_DOC": 8,
+        "CASE": 2,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2381,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo06_exclusion.py"
+      ],
+      "sim_tests": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 19
+    },
+    {
+      "wo": "WO-07",
+      "title": "种子节点与冷启动扩散（结构洞 / 饱和渗透）",
+      "stage": "stage-2",
+      "date": "2026-12-17",
+      "claims": 23,
+      "levels": {
+        "PAPER": 14,
+        "PLATFORM_DOC": 2,
+        "CASE": 2,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2174,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo07_seeding.py"
+      ],
+      "sim_tests": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 20
+    },
+    {
+      "wo": "WO-08",
+      "title": "破圈机制与跨平台溢出",
+      "stage": "stage-2",
+      "date": "2026-12-18",
+      "claims": 23,
+      "levels": {
+        "PAPER": 8,
+        "PLATFORM_DOC": 6,
+        "CASE": 4,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2174,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo08_breakout.py"
+      ],
+      "sim_tests": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 21
+    },
+    {
+      "wo": "WO-09",
+      "title": "情绪唤醒与说服边界",
+      "stage": "stage-3",
+      "date": "2026-12-18",
+      "claims": 23,
+      "levels": {
+        "PAPER": 13,
+        "PLATFORM_DOC": 4,
+        "CASE": 1,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2174,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo09_arousal.py"
+      ],
+      "sim_tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 19
+    },
+    {
+      "wo": "WO-10",
+      "title": "互动工程与评论区运营",
+      "stage": "stage-3",
+      "date": "2026-12-18",
+      "claims": 25,
+      "levels": {
+        "PAPER": 12,
+        "PLATFORM_DOC": 4,
+        "CASE": 3,
+        "SPECULATION": 6
+      },
+      "speculation_ratio": 0.24,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo10_comments.py"
+      ],
+      "sim_tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 22
+    }
+  ],
+  "latest_stage": "stage-3",
+  "latest_actions": [
+    {
+      "wo": "WO-09",
+      "sid": "S-01",
+      "headline": "高唤醒正面措辞的按视频随机对照（对应 C-WO09-01、C-WO09-02、C-WO09-03、C-WO09-22，H4）",
+      "practice": "只用于非政治、非健康类内容。每条新视频在剪辑完成后、发布前抛硬币决定开场：一半用高唤醒正面的开场（前 3 秒先给惊奇、好笑或温暖的那一刻），一半用中性开场（先交代背景），主体内容、时长、话题标签、发布时段规则不变。发布前由两人（创作者本人与一名没有参与剪辑的人）各自按 1–7 分给两个版本的唤醒度打分并记入记录表，事后不改；找不到第二个人时只由本人打分，结果中写明操纵检查只有一人。每条视频发布满 7 天时记录一次（固定这一时刻）：观看或覆盖、分享数（Instagram 另记发送数）、TikTok 完整看完比例、Instagram 跳过率。"
+    },
+    {
+      "wo": "WO-09",
+      "sid": "S-02",
+      "headline": "对立与激愤措辞只做存档回顾，用来避开而不是采用（对应 C-WO09-19、C-WO09-23、C-WO06-15，H1）",
+      "practice": "取账号近 100 条视频，由两人各自独立编码每条是否含指向对立群体的敌意或激愤措辞（是或否），同时记录题材。只比较同题材内的视频。每条取发布满 7 天时的数据（已发布的取后台当前值，并记下读取日期）：Instagram 记粉丝侧互动率与非粉丝覆盖占比；TikTok 记 For You 流量占比与分享数。"
+    },
+    {
+      "wo": "WO-09",
+      "sid": "S-03",
+      "headline": "恐惧诉求只在附有可做的一步时使用，并先过平台的核实规则（对应 C-WO09-12、C-WO09-14、C-WO09-16）",
+      "practice": "只用于安全或健康提醒类内容（例如防诈骗、出行安全），且所述风险有可引用的权威来源，发布前在记录表写下来源链接。每条视频发布前抛硬币：一半在提出风险后给出一个具体、一次性就能做完的动作（例如\"现在打开设置关掉某个选项\"），并在画面上演示；另一半只提出风险。其余内容相同。发布满 7 天时记录收藏数与分享数；另从每条视频的评论中随机抽 50 条，由两人编码\"说自己已经照做或打算照做\"的评论占比（后台不提供，手动采集）。"
+    },
+    {
+      "wo": "WO-09",
+      "sid": "S-04",
+      "headline": "商业合作一律披露，并用同题材的自然视频作参照监测表现（对应 C-WO09-13、C-WO09-15、C-WO09-17）",
+      "practice": "每条以任何形式获得报酬或好处的视频都打开 TikTok 内容披露设置或 Instagram 付费合作标签，这一点不做比较、不做实验。对每条合作视频，从同月同题材的自然视频中随机配 2 条作参照，都在发布满 7 天时记录观看或覆盖与分享数；同时记录 TikTok 是否收到推荐资格通知。"
+    },
+    {
+      "wo": "WO-09",
+      "sid": "S-05",
+      "headline": "措辞决策的自查：防止被早期反馈与噪声推向激愤措辞（对应 C-WO09-10、C-WO09-19、C-WO09-21，H3）",
+      "practice": "发布前在记录表为每条视频写下措辞类别（中性、高唤醒正面、恐惧附动作、含对立或激愤措辞），事后不改。只在两类各满 30 条、差值的 95% 区间不含 0 时才调整措辞比例；不按发布后 24 小时内的数字调整（早期批次多为粉丝，C-WO09-19）。每季度统计一次\"含对立或激愤措辞\"的占比与非粉丝覆盖占比（TikTok 用 For You 占比）。"
+    },
+    {
+      "wo": "WO-10",
+      "sid": "S-01",
+      "headline": "早期回复的按视频随机对照（对应 C-WO10-09、C-WO10-10、C-WO10-21、C-WO10-23，H2）",
+      "practice": "每条新视频在发布前抛硬币。处理组：发布后 2 小时内，对最早的 20 条非创作者评论逐条做实质回复（回答问题、补充信息），回复里不请人继续评论、标记他人或评论指定词（C-WO03-11）；对照组：在 7 天记录完成之前不回复任何评论，记录后可以照常回复。两组都不用视频回复评论（视频回复是另一种动作，C-WO10-15）。每条视频发布满 7 天时记录一次（固定这一时刻）：观看数、平台显示的评论总数、创作者本人的回复条数、创作者回复下被回复者的再回复条数（处理组最多 20 个回复串，可以逐个数）；从非创作者评论中随机抽 50 条（不足 50 条全部取，少于 10 条不取）由创作者按事先写好的标准编码是否负面，并记下进入编码的条数。Instagram 另记非粉丝覆盖占比，TikTok 另记 For You 流量占比。"
+    },
+    {
+      "wo": "WO-10",
+      "sid": "S-02",
+      "headline": "置顶讨论规则的按视频随机对照（对应 C-WO10-05、C-WO10-06、C-WO10-20、C-WO10-24，H1）",
+      "practice": "在 Instagram 上执行；TikTok 只在应用内当时对该视频提供置顶功能时执行，否则 TikTok 一侧不做。实验开始前写定一条一到两句的规则评论（例如欢迎不同意见，人身攻击与广告会被隐藏），整个实验期间不改字；规则评论不请人评论、不设问。每条新视频发布前抛硬币：处理组发布后立即由创作者账号发出并置顶这条评论；对照组不发。实验期间过滤设置（Instagram 的隐藏词与自动过滤、TikTok 的关键词过滤与创作者关怀模式）保持不变。发布满 7 天时记录：评论总数、被平台过滤进隐藏区的非创作者评论条数、创作者按事先写好的规则手动隐藏或删除的条数、观看数，以及按 S-01 主指标口径的非创作者新评论数。"
+    },
+    {
+      "wo": "WO-10",
+      "sid": "S-03",
+      "headline": "过滤与限制工具：只过滤辱骂与垃圾信息，按启用日做前后对比并抽查误伤（对应 C-WO10-04、C-WO10-08、C-WO10-14、C-WO10-16、C-WO10-02）",
+      "practice": "在事先写定的日期打开 TikTok 的创作者关怀模式或 Instagram 的扩大自动过滤；自定义关键词列表只放辱骂、骚扰与垃圾信息用语，写入记录表并注明加入日期，不加入针对内容的批评用语（C-WO10-04 的边界条件）。启用前后各取 8 周、每条视频发布满 7 天时按 S-01 主指标口径记录非创作者新评论数。每周打开一次隐藏区，随机抽 20 条被过滤的评论（不足 20 条全取），记录其中属于\"对内容的正当批评或正常提问\"的条数（误伤）。Instagram 的 Limits 只在单条内容评论突增时打开，写明打开与关闭的日期，不长期打开（它隐藏的是非粉丝与新近关注者，C-WO10-16）。本策略不做\"关闭过滤\"的对照组。"
+    },
+    {
+      "wo": "WO-10",
+      "sid": "S-04",
+      "headline": "评论转私信与\"评论指定词\"号召：存档回顾，号召不放进面向非粉丝的内容（对应 C-WO10-18、C-WO10-19、C-WO10-25、C-WO03-11，H4）",
+      "practice": "取 Instagram 账号近 6 个月的帖子与 Reels，由两人各自独立编码正文或画面里是否号召\"评论某个词领取链接或资料\"（是或否），同时记录题材；只有一人时由本人编码并在结果中写明。每条取发布满 7 天时的非粉丝覆盖占比（已发布的取后台当前值并记下读取日期）。之后的新内容里：需要发资料时，只对主动在评论里提问或索要的人，用私信回复一次（遵守官方接口的 7 天、一条消息限制，C-WO10-18）；不在面向非粉丝的 Reels 里号召评论指定词。"
+    },
+    {
+      "wo": "WO-10",
+      "sid": "S-05",
+      "headline": "评论指标的统一口径：每千次观看的非创作者新评论数，比较时同时报告规模校正（对应 C-WO10-11、C-WO10-21、C-WO10-22，H3）",
+      "practice": "每条视频发布满 7 天时记录观看数、点赞数、评论总数、创作者本人回复条数与其回复下的再回复条数。主口径是 S-01 定义的每千次观看非创作者新评论数。账号存档满 50 条后，在本平台内用 log(非创作者新评论数 + 1) 对 log(点赞数 + 1) 回归，得到本账号的弹性；比较两组视频时，同时报告\"每千次观看的总作用\"与\"控制点赞后的系数\"。不把评论 / 点赞比在 TikTok 与 Instagram 之间比较，也不在点赞数相差一个数量级以上的视频之间比较。"
+    }
+  ],
+  "gates": {
+    "lint_report": {
+      "pass": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "verify_citations": {
+      "pass": true,
+      "errors": 0,
+      "warnings": 1
+    },
+    "check_ledger": {
+      "pass": true,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "roadmap": [
+    {
+      "wo": "WO-00",
+      "status": "DONE",
+      "title": "工程基建与门禁自检",
+      "stage_heading": "阶段 0：工程基建"
+    },
+    {
+      "wo": "WO-01",
+      "status": "DONE",
+      "title": "推荐引擎架构解剖（TikTok vs IG）",
+      "stage_heading": "阶段 1：平台分发与传播动力学"
+    },
+    {
+      "wo": "WO-02",
+      "status": "DONE",
+      "title": "传播动力学与引爆模型（Hawkes / 复杂传染 / 回捞） · 需仿真",
+      "stage_heading": "阶段 1：平台分发与传播动力学"
+    },
+    {
+      "wo": "WO-03",
+      "status": "DONE",
+      "title": "互动信号真实杠杆率 · 需仿真",
+      "stage_heading": "阶段 1：平台分发与传播动力学"
+    },
+    {
+      "wo": "WO-04",
+      "status": "DONE",
+      "title": "流量衰减与外部算法审计 · 阶段末跨单账本复核 [STAGE_TAG: stage-1]",
+      "stage_heading": "阶段 1：平台分发与传播动力学"
+    },
+    {
+      "wo": "WO-05",
+      "status": "DONE",
+      "title": "四维用户细分框架（锁定 SEGMENT_ENUM.yaml 6 类人群 ID）",
+      "stage_heading": "阶段 2：多维人群细分与跨圈层扩散"
+    },
+    {
+      "wo": "WO-06",
+      "status": "DONE",
+      "title": "分众注意力与排斥雷区",
+      "stage_heading": "阶段 2：多维人群细分与跨圈层扩散"
+    },
+    {
+      "wo": "WO-07",
+      "status": "DONE",
+      "title": "种子节点与冷启动扩散（结构洞 / 饱和渗透） · 需仿真",
+      "stage_heading": "阶段 2：多维人群细分与跨圈层扩散"
+    },
+    {
+      "wo": "WO-08",
+      "status": "DONE",
+      "title": "破圈机制与跨平台溢出 · 阶段末跨单账本复核 [STAGE_TAG: stage-2]",
+      "stage_heading": "阶段 2：多维人群细分与跨圈层扩散"
+    },
+    {
+      "wo": "WO-09",
+      "status": "DONE",
+      "title": "情绪唤醒与说服边界",
+      "stage_heading": "阶段 3：影响策略与高粘性互动工程"
+    },
+    {
+      "wo": "WO-10",
+      "status": "DONE",
+      "title": "互动工程与评论区运营",
+      "stage_heading": "阶段 3：影响策略与高粘性互动工程"
+    },
+    {
+      "wo": "WO-10A",
+      "status": "DONE",
+      "title": "量化评分、在线文献验真与成果看板（工程插单，无研究论断）",
+      "stage_heading": "阶段 3：影响策略与高粘性互动工程"
+    },
+    {
+      "wo": "WO-11",
+      "status": "TODO",
+      "title": "公域爆款到长期心智转化 · 阶段末跨单账本复核 [STAGE_TAG: stage-3]",
+      "stage_heading": "阶段 3：影响策略与高粘性互动工程"
+    },
+    {
+      "wo": "WO-12",
+      "status": "TODO",
+      "title": "算法预判与早期信号捕捉",
+      "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
+    },
+    {
+      "wo": "WO-13",
+      "status": "TODO",
+      "title": "反向干预与算法玄学证伪 · 需仿真",
+      "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
+    },
+    {
+      "wo": "WO-14",
+      "status": "TODO",
+      "title": "议程设置与模因造风框架",
+      "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
+    },
+    {
+      "wo": "WO-15",
+      "status": "TODO",
+      "title": "对抗失效、反作弊与总决策矩阵 [STAGE_TAG: v1.0-final]",
+      "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
+    }
+  ]
+}

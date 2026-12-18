@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WO-10 互动工程与评论区运营</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--muted:#5b636b;--line:#dcdfe3;--accent:#2f5fa7;
+--good:#1a7f37;--warn:#9a6700;--bad:#cf222e;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--card:#1e2227;--ink:#e6e8ea;--muted:#a0a7ae;
+--line:#353b42;--accent:#7aa7e8;--good:#4cc26a;--warn:#e0b341;--bad:#ff6b6b;--chip:#2a3036}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}h4,h5{font-size:15px;margin:14px 0 4px}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav.top a{background:var(--chip);padding:3px 10px;
+border-radius:999px;text-decoration:none;font-size:13px}
+.bar{height:14px;background:var(--chip);border-radius:7px;overflow:hidden;margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.stage{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--muted)}.card .v{font-size:26px;font-weight:600;margin:2px 0}
+.card .d{font-size:13px;color:var(--muted)}.red{color:var(--bad)!important}.ok{color:var(--good)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--chip)}
+.lv{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--chip);white-space:nowrap}
+.lv-SPECULATION{color:var(--warn)}.lv-PAPER{color:var(--good)}
+.cid,.sid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent)}
+.cite{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;
+background:var(--card);color:var(--ink)}.filters input{min-width:220px}
+ol.actions li{margin-bottom:8px}details summary{cursor:pointer;color:var(--accent)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--chip);padding:0 3px;border-radius:3px}
+pre{background:var(--chip);padding:10px;overflow-x:auto}
+.report li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← 返回看板</a></p><h1>WO-10 互动工程与评论区运营</h1><div class="tablewrap"><table class="small"><tr><th>wo_id</th><td>WO-10</td></tr><tr><th>title</th><td>互动工程与评论区运营</td></tr><tr><th>stage</th><td>stage-3</td></tr><tr><th>date</th><td>2026-12-18</td></tr><tr><th>platforms</th><td>TikTok, Instagram</td></tr><tr><th>segments</th><td>SEG-CREATOR, SEG-CONVERSER, SEG-SHARER, SEG-SEEKER, SEG-LOYALIST, SEG-DRIFTER</td></tr><tr><th>sims</th><td>sims/wo10_comments.py</td></tr><tr><th>requires_sim</th><td>True</td></tr></table></div><div class="report"><h3>1. 核心机制与模型拆解</h3>
+<p>本单回答四个问题：评论区本身会不会改变观看者的互动与判断；评论区里先出现的评论与规则提示会不会改变后来的评论；创作者回复评论带来什么；两平台给创作者的评论区工具、评论转私信自动化与评论类指标的边界在哪里。分三层看：</p>
+<ul>
+<li><strong>观看者层</strong>：看到的评论（有没有、立场、文明程度）怎样改变对主体内容的互动、判断与行为；
+</li>
+<li><strong>评论区层</strong>：评论者受前面评论与规则提示的影响，不友善评论怎样压低其他人的参与；
+</li>
+<li><strong>创作者层</strong>：回复、置顶、过滤、私信回复这些动作的作用，以及衡量它们时用什么口径。
+</li></ul>
+<p><strong>伦理边界</strong>：SCOPE_CONTRACT 的 out_of_scope 列有"黑产刷量教程：虚假账号、机器流量、买粉买赞、规避平台风控或反作弊的具体操作"与"针对具体个人的操纵、骚扰或隐私数据采集方法"。本单不写用小号、他人账号或付费服务在评论区放入评论，不写规避评论过滤的办法。C-WO10-01 的实验由研究者向评论区放入设定立场的评论，这一设计只作证据，不迁移为做法；第 4 章的实验只改变创作者本人的回复与置顶，不操纵他人评论。过滤只针对辱骂、骚扰与垃圾信息，不针对对内容的正当批评。</p>
+<p>已有论断按编号引用，不重复登记：评论是 Instagram 排序的预测目标（C-WO01-14、C-WO03-02）、TikTok 欺骗或操纵互动不进入 For You（C-WO03-10）、Instagram 明确索取评论指定词的内容不推荐（C-WO03-11）、Meta 降低互动诱饵分发（C-WO09-16）、Instagram 评论可见性的用户间差异审计（C-WO04-12）、评论区构成偏差（C-WO05-15）、TikTok 后台的评论关键词（C-WO05-13）、对立敌意与评论数的观察性关系（C-WO09-07）。</p>
+<h4>1.1 评论区对观看者的作用</h4>
+<ul>
+<li id="C-WO10-01"><span class="cid">C-WO10-01</span><span class="lv lv-PAPER">PAPER</span> Donati 与 Song（工作论文，2026-04）用 Meta 自带的 A/B 测试工具随机改变 Facebook 广告帖评论区的可见性与立场（无可见评论、反对、支持、混合四组，各组显示的评论计数相同），实验于 2025-03-26 至 04-13 进行，覆盖超过一百万名 Facebook 用户：有评论区会提高对帖子的互动，任意评论使总互动比对照组均值 0.485% 提高 13.4%，混合评论提高 12.8%，支持评论提高 9.7%；反对评论显著放大反应、评论与链接点击，作者概括支持评论作用很小；在约 5,000 名在线被试的配套实验中，评论使看帖时间平均增加近 30 秒，反对评论使有激励的捐款减少 7.5%。 <span class="cite">@donati2026comments</span>
+<ul>
+<li>可迁移性假设：同属 Meta、同为按互动排序的信息流，但对象是 Facebook 上倡议组织关于环境正义的广告帖，不是 Instagram 上的创作者内容。只迁移两个方向："评论区本身是内容的一部分，会提高互动与停留"，以及"评论的立场会改变观看者的态度与行为，互动最多的往往是反对评论"。研究者放入评论的设计不迁移为做法。
+</li></ul>
+</li>
+<li id="C-WO10-02"><span class="cid">C-WO10-02</span><span class="lv lv-PAPER">PAPER</span> Anderson 等（Journal of Computer-Mediated Communication 2014）用面向美国人口代表性样本的实验发现：看到不文明的博客评论会让读者对纳米技术的风险感知沿宗教虔诚度与原有立场两极分化。 <span class="cite">@anderson2014nasty</span>
+<ul>
+<li>可迁移性假设：2010 年代初的博客与问卷实验，不是短视频。只迁移"评论的语气会改变读者对主体内容的判断，且作用随读者原有立场不同"的方向。
+</li></ul>
+</li>
+<li id="C-WO10-03"><span class="cid">C-WO10-03</span><span class="lv lv-PAPER">PAPER</span> Shi、Messaris 与 Cappella（Journal of Computer-Mediated Communication 2014）让吸烟者观看控烟公益广告并配以不同评论：配正面（支持控烟）评论的广告被认为更有效，而不配评论的条件得到的感知效果评分最高。 <span class="cite">@shi2014psacomments</span>
+<ul>
+<li>可迁移性假设：YouTube 式页面的问卷实验，结果是自评的感知效果。只迁移"评论区并不总是加分，没有评论有时比有评论更好"的方向，与 C-WO10-01 的"有评论提高互动"不矛盾：前者结果是对主体内容的判断，后者是互动行为。
+</li></ul>
+</li>
+<li id="C-WO10-04"><span class="cid">C-WO10-04</span><span class="lv lv-PAPER">PAPER</span> Park 与 De Freitas（Harvard Business School 工作论文 27-011，2026）用六项研究（两项大规模现场实验、四项在线实验）发现：自动过滤有害评论在因果意义上改善广告表现，包括转化率、广告支出回报与购买意向；收益取决于平台是否公开品牌的删评行为以及被过滤的是哪类评论；品牌自己公开其删评做法时，过滤的作用仍然存在。 <span class="cite">@park2026moderation</span>
+<ul>
+<li>可迁移性假设：对象是品牌广告，现场实验之一是 Instagram 与 Facebook 上两组相同广告的同期 A/B 测试（论文未写明随机方式），另一项是前后对比。只迁移两点："过滤辱骂与垃圾评论对后续转化有利"，以及"把针对品牌或内容的批评也一并隐藏，在被看见时可能适得其反"（论文研究 4，抓取工具转述）。
+</li></ul>
+</li></ul>
+<h4>1.2 评论区里的感染、规则与不友善评论</h4>
+<ul>
+<li id="C-WO10-05"><span class="cid">C-WO10-05</span><span class="lv lv-PAPER">PAPER</span> Cheng 等（CSCW 2017）的实验有 667 名参与者：负面情绪与负面讨论环境同时存在时，参与者发出的恶意帖子占 68%；只有其中一项时为 47% 与 49%；两者都是正面时最低，为 35%。对 CNN.com 超过 1,600 万条帖子的分析显示，讨论的首帖被标记时，其他用户后续的帖子更可能被标记（抓取工具转述的比例约为 3.1% 对 1.7%，约 1.8 倍）。 <span class="cite">@cheng2017troll</span>
+<ul>
+<li>可迁移性假设：2010 年代的新闻网站评论区与实验室实验。只迁移"评论区里先出现的不友善内容会提高后来者发出不友善评论的概率"的方向；1.8 倍来自转述，只作仿真示意值的参照（C-WO10-20）。
+</li></ul>
+</li>
+<li id="C-WO10-06"><span class="cid">C-WO10-06</span><span class="lv lv-PAPER">PAPER</span> Matias（PNAS 2019）在 Reddit 的 r/science 上随机给 2,190 个学术论文讨论帖置顶或不置顶一条列出社区规则的评论（2016-08-25 至 09-23）：不置顶时，首次评论者的评论保持可见（未被版主删除）的概率为 52.5%，置顶规则使这一概率提高 8.4 个百分点；首次评论者的参与率平均提高 70%。 <span class="cite">@matias2019rules</span>
+<ul>
+<li>可迁移性假设：2016 年有严格版主的文字社区，"守规"以版主是否删除来衡量。只迁移"在评论区顶部写明讨论规则，可以同时减少违规与增加新人参与"的方向；Instagram 允许创作者置顶最多 3 条评论（C-WO10-17），是这一做法在两平台上最接近的工具。
+</li></ul>
+</li>
+<li id="C-WO10-07"><span class="cid">C-WO10-07</span><span class="lv lv-PAPER">PAPER</span> Katsaros、Yang 与 Fratamico（ICWSM 2022）报告 Twitter 在发布前提示用户重新考虑可能冒犯他人的回复：处理组中收到提示的用户发布的冒犯性推文少 6%，之后自己新写的冒犯性推文与被提示推文收到的冒犯性回复都减少；Twitter 工程博客（2022-06-09）称实验基于超过 20 万次提示，被提示用户之后再写冒犯性回复的可能性低 4%。 <span class="cite">@katsaros2022prompt</span> <span class="cite">@x2022reconsidering</span>
+<ul>
+<li>可迁移性假设：平台方的发布前提示，不是创作者能做的事；对象是 Twitter。只迁移"在发布评论前出现规则提醒能减少一部分不友善评论"的方向。两平台都有平台方的同类提示（C-WO10-14、C-WO10-16），创作者能做的对应动作是置顶规则（C-WO10-06）。
+</li></ul>
+</li>
+<li id="C-WO10-08"><span class="cid">C-WO10-08</span><span class="lv lv-PAPER">PAPER</span> Smirnov 等（PNAS Nexus 2023）分析维基百科六个最活跃语言版本中 850 万名编辑的用户讨论页上的全部 5,700 万条评论：有毒评论始终与编辑活动减少相关，短期内相当于每名用户少 0.5–2 个活跃日，且编辑完全离开项目的风险显著上升。 <span class="cite">@smirnov2023toxic</span>
+<ul>
+<li>可迁移性假设：志愿编辑社区的讨论页，观察性。只迁移"不友善评论会压低被针对者与旁观者之后的参与"的方向，这是 S-03 只过滤辱骂与垃圾信息的依据之一。
+</li></ul>
+</li></ul>
+<h4>1.3 回复评论的作用</h4>
+<ul>
+<li id="C-WO10-09"><span class="cid">C-WO10-09</span><span class="lv lv-PAPER">PAPER</span> Proserpio 与 Zervas（Marketing Science 2017）用 TripAdvisor 上数万条酒店评价与商家回复发现：酒店开始回复评价后，收到的评价多 12%，评分平均提高 0.12 星；作者把评分上升归于不满的住客较少发表无根据的差评，代价是负面评价更详细。 <span class="cite">@proserpio2017responses</span> {conflicts: C-WO10-10}
+</li>
+<li id="C-WO10-10"><span class="cid">C-WO10-10</span><span class="lv lv-PAPER">PAPER</span> Chevalier、Dover 与 Mayzlin（Marketing Science 2018）用多重差分设计，比较同一家酒店开始回复前后、以及同一酒店在允许商家回复与不允许回复的网站上的评价活动：商家回复会刺激评价活动，尤其刺激负面评价；作者的解释是商家对负面评价回复得更多、更详细。 <span class="cite">@chevalier2018channels</span> {conflicts: C-WO10-09}
+<ul>
+<li>两条的可迁移性假设：对象是酒店评价平台，回复者是商家，评价写一次就结束，不是短视频的评论区。只迁移"回复会带来更多发言，但新增的发言里负面意见可能更多"的方向。两条在负面评价上的方向分歧见裁决 X-007。
+</li></ul>
+</li></ul>
+<h4>1.4 评论类指标的口径</h4>
+<ul>
+<li id="C-WO10-11"><span class="cid">C-WO10-11</span><span class="lv lv-PAPER">PAPER</span> Knox（Journalism and Media 2026）在 2025-12 下旬至 2026-03 上旬，用诗歌类搜索词在两平台各采集约 1,200 条帖子每词（共 7,332 条），按 log(评论 + 1) 对 log(点赞 + 1) 回归：Instagram 的斜率为 0.4792，TikTok 为 0.7593；点赞翻倍时 Instagram 的评论约增加 39%，TikTok 约增加 69%；低互动帖子的评论 / 点赞比 Instagram 更高，帖子走热后 TikTok 的评论增长更快。作者说明没有讨论评论的质量、形式与构成。 <span class="cite">@knox2026ratios</span>
+<ul>
+<li>可迁移性假设：只有诗歌类内容，数据来自搜索结果。只迁移"评论随点赞的弹性小于 1，且两平台不同"这一点：评论 / 点赞比本身随规模下降，不能在规模不同的视频之间或跨平台直接比较（推演 C，C-WO10-22）。
+</li></ul>
+</li></ul>
+<h4>1.5 平台的评论排序与评论区工具（2019–2026）</h4>
+<ul>
+<li id="C-WO10-12"><span class="cid">C-WO10-12</span><span class="lv lv-PAPER">PAPER</span> 据 Nutakki 等（arXiv 2603.21953，2026）对 Meta 透明度中心的转述：Meta 于 2025-03 宣布用 AI 系统对 Instagram 用户看到的评论做个性化排序，输入信号包括用户举报、删除、回复、点击或划过一条评论的可能性。 <span class="cite">@nutakki2026commentsignals</span>
+<ul>
+<li>限定：本单直接抓取 Meta 页面只返回标题，未能核对原文；同一论文的审计结果（约 12% 的可见评论因用户而异）已登记为 C-WO04-12。含义：Instagram 上创作者看到的评论区排序不等于观看者看到的；"置顶"是创作者唯一能确定放在前面的位置。
+</li></ul>
+</li>
+<li id="C-WO10-13"><span class="cid">C-WO10-13</span><span class="lv lv-CASE">CASE</span> TechCrunch（2022-09-23）报道 TikTok 向全球用户推出评论点踩按钮：评论者与其他用户都看不到一条评论被点踩的次数；TikTok 称这能帮助它识别不相关或不恰当的评论，并强调点踩不是举报（抓取工具转述）。 <span class="cite">@techcrunch2022dislike</span>
+<ul>
+<li>限定：文章未说点踩用于评论排序。含义：评论区里观看者对评论的负反馈创作者看不到。
+</li></ul>
+</li>
+<li id="C-WO10-14"><span class="cid">C-WO10-14</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> TikTok Newsroom（2021-03-10）称：打开"过滤全部评论"后，评论要经视频创作者用评论管理工具批准才会显示；这建立在已有的过滤垃圾、冒犯性评论与指定关键词的评论控制之上；另有提示请用户重新考虑发布可能不恰当或不友善的评论。TikTok Newsroom（2025-07-30）称：创作者关怀模式（Creator Care Mode）打开后会过滤被识别为冒犯、不当或粗俗的全部评论，并按创作者自己举报与删除评论的习惯，使这类评论更少出现在其评论区（后半句为抓取工具转述）。 <span class="cite">@tiktok2021filterall</span> <span class="cite">@tiktok2025creatorcare</span>
+</li>
+<li id="C-WO10-15"><span class="cid">C-WO10-15</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> TikTok Newsroom（2020-06-18）称：创作者可以用视频回复自己视频下的任何评论，并把这条评论作为贴纸放进视频，让观看者看到所回应的评论。 <span class="cite">@tiktok2020videoreply</span>
+<ul>
+<li>含义：在 TikTok 上，回答评论区里的问题可以变成一条新视频，进入正常的推荐分发；这与在评论区里文字回复是不同的动作，第 4 章不把两者混在一起比较。
+</li></ul>
+</li>
+<li id="C-WO10-16"><span class="cid">C-WO10-16</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Instagram 官方博客（2019-07-08）称：AI 功能会在评论发布前提醒用户这条评论可能被认为具有冒犯性，早期测试显示它促使一部分人撤回评论；把某人设为"限制"后，此人在你帖子下的评论只有他自己看得到。Meta 新闻室（2021-08-11）称："限制发言"（Limits）面向全球开放，可以隐藏未关注你或新近才关注你的人的评论与私信请求；Meta 的研究显示针对公众人物的大量负面内容来自并不关注他们的人；Instagram 扩大了自动从评论中过滤的冒犯性词语、话题标签与表情的列表；用户试图发布可能冒犯的评论时会看到警告。 <span class="cite">@ig2019antibullying</span> <span class="cite">@meta2021limits</span>
+<ul>
+<li>限定："负面来自非粉丝"只针对公众人物，页面没有给出比例。含义：Limits 隐藏的恰好是破圈阶段的新观看者（C-WO06-17 的批次构成），长期打开会同时隐藏正常的非粉丝评论，第 4 章只把它当作短期应对。
+</li></ul>
+</li>
+<li id="C-WO10-17"><span class="cid">C-WO10-17</span><span class="lv lv-CASE">CASE</span> The Next Web（2020-07-07）报道 Instagram 允许用户在帖子下置顶最多 3 条评论，Instagram 称目的是突出评论区里的正面内容。 <span class="cite">@tnw2020pinned</span>
+<ul>
+<li>限定：本单抓取的页面中未见 TikTok 官方关于置顶评论的说明；第 4 章 S-02 在 TikTok 一侧只在应用内当时提供置顶功能时执行。
+</li></ul>
+</li>
+<li id="C-WO10-18"><span class="cid">C-WO10-18</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Meta 开发者文档"向评论者发送私信回复"写明：应用可以在评论创建后 7 天内向评论者发送私信回复；只能向评论者发送一条消息，对方回复后才能继续发送；直播中的私信回复只能在直播进行时发送。 <span class="cite">@meta_privatereplies</span>
+<ul>
+<li>含义：评论转私信的自动化在 Instagram 有官方接口，但接口本身限定为"一条评论一条私信、7 天内"；这是工具边界，不说明这类帖子的推荐资格。
+</li></ul>
+</li>
+<li id="C-WO10-19"><span class="cid">C-WO10-19</span><span class="lv lv-CASE">CASE</span> Fast Company（2026-12-11）报道 Instagram 上流行让关注者评论指定词、由 Manychat 等第三方服务自动私信链接或资料的做法；Meta 发言人称 Meta 鼓励创作者在评论与私信里真诚地与受众互动，使用第三方服务做这件事完全可以；文中一名创作者认为 Instagram 不喜欢自动化，因为它把人带离应用，这是个人看法。Meta 未说明这类帖子会被推荐还是降权（抓取工具转述）。 <span class="cite">@fastco2026commentdm</span>
+<ul>
+<li>与 C-WO03-11 的关系：C-WO03-11 是 Instagram 对"明确索取评论指定词以做大互动数量的内容不推荐"的规则说法；本条说明 Meta 允许用第三方服务做评论转私信，两者不矛盾：工具被允许，不等于把"评论某词领取"作为号召的内容有推荐资格。S-04 用存档回顾检验后者（C-WO10-25）。
+</li></ul>
+</li></ul>
+<h4>1.6 推演与待检验的机制（SPECULATION）</h4>
+<ul>
+<li id="C-WO10-20"><span class="cid">C-WO10-20</span><span class="lv lv-SPECULATION">SPECULATION</span> 评论区有感染时，只处理最早一段评论也会降低之后未处理评论的不友善占比；没有感染时这一作用消失（仿真 sims/wo10_comments.py 推演 A，每条视频 120 位评论者，每人只看到最前面 10 条评论，基线不友善概率 0.08，处理最早 20 条，2,000 条视频，4 个随机种子）：感染强度 1.5 时，第 21 条起的不友善占比在不处理时约 0.090–0.091，置顶规则（基线乘 0.82，按 Matias 的守规比例推算的示意值）约 0.072–0.073，只隐藏最早 20 条中 80% 的不友善评论约 0.082；感染强度为 0 时三者约为 0.080、0.065–0.066 与 0.079–0.080，早期隐藏不再改变之后的占比。只报告形状："早到的评论一直排在前面"是简化假设，降低幅度由感染强度与隐藏比例决定，不是发现。
+<ul>
+<li>含义：创作者存档里"早期不友善评论多的视频后来也多"是相关，可以完全来自题材（有的题材本身招来更多不友善评论），不能当作感染的证据。检验感染要按视频随机处理早期评论、再看之后没有被处理的评论，而创作者在后台拿不到被隐藏评论在整条评论序列中的位置，本单不设计感染检验；S-02 随机的是发布时置顶规则，只检验置顶规则的总作用。
+</li></ul>
+</li>
+<li id="C-WO10-21"><span class="cid">C-WO10-21</span><span class="lv lv-SPECULATION">SPECULATION</span> 创作者回复会把"总评论数"抬得远高于"新增评论人数"（推演 B，每条视频 5,000 次观看、每千次观看约 4 位评论者，处理组回复 60% 的评论，每条回复以 0.3 的概率引出一次再回复，回复对去重评论人数的真实作用为对数尺度 0.10，每组 400 条视频，4 个随机种子）：组间对数差按总评论数约 0.63–0.65，去掉创作者自己的回复后约 0.23–0.26，按去重非创作者评论人数约 0.08–0.10。只报告形状：总评论数包含创作者自己的回复与来回对话，比较回复策略时必须去掉这两部分。
+</li>
+<li id="C-WO10-22"><span class="cid">C-WO10-22</span><span class="lv lv-SPECULATION">SPECULATION</span> 处理同时扩大覆盖时，评论 / 点赞比的组间差会偏小，在弹性较低时与评论倾向的真实方向相反（推演 C，处理使 log(点赞) 提高 0.5、评论倾向直接提高 0.15，弹性取 Knox 的 0.48 与 0.76，每组 1,000 条视频，4 个随机种子）：弹性 0.48 时比值差约 −0.14 至 −0.05，总评论数之差约 0.38–0.43，控制点赞后的系数约 0.15–0.18；弹性 0.76 时比值差约 0.02–0.07，总评论数之差约 0.50–0.58，控制点赞后的系数约 0.15–0.18。只报告形状：比值差的期望值等于直接作用减去（1 − 弹性）乘点赞作用，是代数结果，仿真只确认噪声下仍成立；同一处理在两种弹性下给出不同的比值差，比值不能跨平台比较。
+</li>
+<li id="C-WO10-23"><span class="cid">C-WO10-23</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 2026 年的 TikTok 与 Instagram 上，创作者在发布后 2 小时内回复早期评论，会提高 7 天内每千次观看的非创作者评论数（去掉创作者自己的回复与其回复下的来回对话），同时提高负面评论的占比（C-WO10-09、C-WO10-10 的方向迁移到两平台，X-007）。检验路径：S-01。 <span class="cite">@proserpio2017responses</span>
+</li>
+<li id="C-WO10-24"><span class="cid">C-WO10-24</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 Instagram（TikTok 在应用提供置顶时同样适用）上，发布后立即置顶一条写明讨论规则的创作者评论，会降低 7 天内非创作者评论中被平台过滤进隐藏区的比例，且不减少每千次观看的非创作者评论数（C-WO10-06 的方向迁移到两平台，推演 A 的形状）。检验路径：S-02。 <span class="cite">@matias2019rules</span>
+</li>
+<li id="C-WO10-25"><span class="cid">C-WO10-25</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 Instagram 上，正文或视频里号召"评论指定词领取"的帖子，非粉丝覆盖占比低于同题材其他帖子（C-WO03-11 的推荐规则在创作者能看到的指标上的表现；依据的后台字段：粉丝与非粉丝覆盖拆分 C-WO05-12）。检验路径：S-04 的存档回顾。 <span class="cite">@fastco2026commentdm</span>
+</li></ul>
+<h3>2. TikTok 与 Instagram 差异对比表</h3>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>TikTok</th><th>Instagram</th><th>依据</th></tr></thead><tbody>
+<tr><td>评论在排序里的位置</td><td>本单未检索到 TikTok 官方对评论权重的说明；诱导或欺骗互动不进入 For You</td><td>评论是 Reels 排序的预测目标之一；评论区本身也按举报、删除、回复、点击、划过的可能性个性化排序</td><td>C-WO03-10, C-WO01-14, C-WO10-12</td></tr>
+<tr><td>创作者能确定放在前面的位置</td><td>本单抓取的页面中未见官方置顶说明；可用视频回复评论，把评论作为贴纸放进新视频</td><td>最多置顶 3 条评论</td><td>C-WO10-15, C-WO10-17</td></tr>
+<tr><td>过滤与审批</td><td>过滤垃圾、冒犯性评论与关键词；"过滤全部评论"需创作者批准才显示；创作者关怀模式按创作者举报删除习惯调整</td><td>自动过滤冒犯性词语、话题标签与表情；"限制"使某人的评论只有自己可见；Limits 隐藏非粉丝与新近关注者的评论</td><td>C-WO10-14, C-WO10-16</td></tr>
+<tr><td>观看者对评论的负反馈</td><td>点踩按钮，次数对所有人不可见</td><td>排序输入包括划过、举报的可能性；创作者看不到</td><td>C-WO10-13, C-WO10-12</td></tr>
+<tr><td>发布前提醒</td><td>提示用户重新考虑可能不友善的评论</td><td>发布可能冒犯的评论前显示警告</td><td>C-WO10-14, C-WO10-16</td></tr>
+<tr><td>评论转私信</td><td>本单未检索到 TikTok 一侧的官方接口说明</td><td>官方接口：评论后 7 天内、一条评论只能私信一次；Meta 称用第三方服务可以，但索取评论指定词的内容不推荐</td><td>C-WO10-18, C-WO10-19, C-WO03-11</td></tr>
+<tr><td>评论随点赞的弹性（诗歌类内容）</td><td>约 0.76，走热后评论增长更快</td><td>约 0.48，低互动帖子评论 / 点赞比更高</td><td>C-WO10-11</td></tr>
+</tbody></table></div>
+<h3>3. 按细分人群的分化表现</h3>
+<p>人群 ID 为 SEGMENT_ENUM.yaml version 1 锁定的 6 类（门槛为设计取值，未校准）。本单不引用 SEG-DRIFTER 的占比。"数据层"一栏注明来自个体层（自愿捐赠数据）、创作者汇总代理还是手动记录。本单的证据都不是按这 6 类人群测量的，表中的对应是机制上的预期；SEG-CONVERSER 的锁定定义是个体层的"28 天内评论 &gt;= 4 条"，创作者在自己的评论区里只能看到汇总，不能判定某个评论者属于哪一类。</p>
+<div class="tablewrap"><table><thead><tr><th>人群</th><th>在评论区运营中的角色</th><th>对应论断</th><th>创作者能看到的信号</th><th>数据层</th></tr></thead><tbody>
+<tr><td>SEG-CONVERSER 评论对话者</td><td>评论区的主要写作者；按条数统计会高估其占比；受前面评论与置顶规则影响最直接</td><td>C-WO10-05, C-WO10-06, C-WO05-15</td><td>去重非创作者评论数（手动）、被过滤进隐藏区的条数</td><td>汇总代理加手动记录</td></tr>
+<tr><td>SEG-CREATOR 创作发布者</td><td>回复、置顶、过滤、视频回复的执行者；自己的回复会混进评论总数</td><td>C-WO10-09, C-WO10-10, C-WO10-15, C-WO10-21</td><td>自己的回复条数与来回对话条数（手动）</td><td>手动记录</td></tr>
+<tr><td>SEG-DRIFTER 推荐流漫游者</td><td>破圈批次的主体，按锁定定义 28 天内评论少于 4 条；评论的立场与语气改变其对内容的判断；Limits 会隐藏这类非粉丝的评论</td><td>C-WO10-01, C-WO10-02, C-WO10-16</td><td>非粉丝覆盖占比（Instagram）、For You 占比（TikTok）</td><td>汇总代理</td></tr>
+<tr><td>SEG-LOYALIST 关注圈层者</td><td>早期评论多来自粉丝，决定评论区最早的语气；Limits 打开时只剩这类人与老粉丝的评论</td><td>C-WO10-05, C-WO10-16</td><td>粉丝侧覆盖与互动（Instagram）</td><td>汇总代理</td></tr>
+<tr><td>SEG-SHARER 私域转发者</td><td>评论转私信把一部分对话从公开评论区移到私信；本单没有证据说明这对转发行为的作用，未测量</td><td>C-WO10-18, C-WO10-19</td><td>未测量</td><td>未测量</td></tr>
+<tr><td>SEG-SEEKER 搜索求知者</td><td>锁定定义是站内搜索；评论区里的问题可以用视频回复变成新视频，本单没有证据说明搜索者会因此找到它，未测量</td><td>C-WO10-15（方向）</td><td>未测量</td><td>未测量</td></tr>
+</tbody></table></div>
+<h3>4. 可验证实操策略与失效边界</h3>
+<ul>
+<li id="S-01"><span class="sid">S-01</span> 早期回复的按视频随机对照（对应 C-WO10-09、C-WO10-10、C-WO10-21、C-WO10-23，H2）
+<ul>
+<li>做法：每条新视频在发布前抛硬币。处理组：发布后 2 小时内，对最早的 20 条非创作者评论逐条做实质回复（回答问题、补充信息），回复里不请人继续评论、标记他人或评论指定词（C-WO03-11）；对照组：在 7 天记录完成之前不回复任何评论，记录后可以照常回复。两组都不用视频回复评论（视频回复是另一种动作，C-WO10-15）。每条视频发布满 7 天时记录一次（固定这一时刻）：观看数、平台显示的评论总数、创作者本人的回复条数、创作者回复下被回复者的再回复条数（处理组最多 20 个回复串，可以逐个数）；从非创作者评论中随机抽 50 条（不足 50 条全部取，少于 10 条不取）由创作者按事先写好的标准编码是否负面，并记下进入编码的条数。Instagram 另记非粉丝覆盖占比，TikTok 另记 For You 流量占比。
+</li>
+<li>验证指标：主指标是每千次观看的非创作者新评论数 =（评论总数 − 创作者回复条数 − 再回复条数）/ 观看数 × 1000，两组对数差（处理组 − 对照组），按视频重抽样 bootstrap 95% 区间。下限 &gt; 0 支持 C-WO10-23 的第一部分；上限 &lt; 0 推翻。区间完全落在 ±0.1 内时判为"差别可以忽略"，同样推翻；这一判定要求区间半宽不超过 0.1，单条视频对数评论率的标准差应先用本账号存档里的同类视频估计，没有存档时以 1 作示意值，此时每组约需 770 条（2 ×（1.96 / 0.1）²），每组 30 条时半宽约 0.5，因此每次判定都写出半宽，半宽大于 0.1 且区间跨 0 时记为"未定"，继续累积。负面评论占比之差另给 bootstrap 区间：下限 &gt; 0 支持 C-WO10-23 的第二部分（X-007 中 C-WO10-10 的方向）。同时报告观看数与非粉丝覆盖占比（或 For You 占比）的组间差，用来区分"每次观看评论更多"与"分发变了"。
+</li>
+<li>失效条件：每组少于 30 条不下结论，按每周 3 条约需 20 周；直接用平台显示的评论总数比较，推演 B 显示会把差值抬高数倍，这种比较不进入判定；同一批观众会同时看到两组视频，处理组的回复可能让对照组视频的评论也变多，这种干扰把组间差压向 0，"未检出"不等于回复没有作用；负面编码由知道分组的创作者本人完成时，结果中写明，有第二人时由不知分组的人编码；处理组某条视频在 2 小时内收到不到 5 条评论时照常执行并记录实际回复条数，实际回复少于 5 条的视频单独列出；平台在记录期内改版评论排序或后台时以变更日为界。
+</li></ul>
+</li>
+<li id="S-02"><span class="sid">S-02</span> 置顶讨论规则的按视频随机对照（对应 C-WO10-05、C-WO10-06、C-WO10-20、C-WO10-24，H1）
+<ul>
+<li>做法：在 Instagram 上执行；TikTok 只在应用内当时对该视频提供置顶功能时执行，否则 TikTok 一侧不做。实验开始前写定一条一到两句的规则评论（例如欢迎不同意见，人身攻击与广告会被隐藏），整个实验期间不改字；规则评论不请人评论、不设问。每条新视频发布前抛硬币：处理组发布后立即由创作者账号发出并置顶这条评论；对照组不发。实验期间过滤设置（Instagram 的隐藏词与自动过滤、TikTok 的关键词过滤与创作者关怀模式）保持不变。发布满 7 天时记录：评论总数、被平台过滤进隐藏区的非创作者评论条数、创作者按事先写好的规则手动隐藏或删除的条数、观看数，以及按 S-01 主指标口径的非创作者新评论数。
+</li>
+<li>验证指标：主指标是 7 天内全部非创作者评论中被平台过滤进隐藏区的占比（平台过滤不知道分组，比创作者手动隐藏更客观），两组之差（处理组 − 对照组）的 bootstrap 95% 区间。上限 &lt; 0 支持 C-WO10-24；下限 &gt; 0 推翻。区间完全落在 ±0.02 内判为无作用，同样推翻；按过滤占比约 5%、每条视频约 50 条非创作者评论估计，单条视频占比只来自抽样误差时标准差约 0.03，半宽 0.02 至少需每组约 18 条（2 ×（1.96 × 0.03 / 0.02）²），不同视频的过滤占比差别通常更大，所需条数更多，每次判定写出实际半宽，半宽大于 0.02 且区间跨 0 时记为"未定"。辅助指标：非创作者新评论数的对数差，下限低于 −0.1 时，即使主指标支持，也判为"置顶规则压低了参与，不采用"。
+</li>
+<li>失效条件：每组少于 30 条不下结论；7 天内非创作者评论少于 20 条的视频不进入主指标，两组都记录被排除的条数；本账号过滤进隐藏区的占比在对照组中位数低于 1% 时（几乎没有不友善评论），判定"不适用"；实验期间改动过滤设置或规则评论文字时以改动日为界；手动隐藏条数由知道分组的创作者决定，只作辅助，不进入主判定；平台改变置顶的显示位置或条数时以变更日为界。
+</li></ul>
+</li>
+<li id="S-03"><span class="sid">S-03</span> 过滤与限制工具：只过滤辱骂与垃圾信息，按启用日做前后对比并抽查误伤（对应 C-WO10-04、C-WO10-08、C-WO10-14、C-WO10-16、C-WO10-02）
+<ul>
+<li>做法：在事先写定的日期打开 TikTok 的创作者关怀模式或 Instagram 的扩大自动过滤；自定义关键词列表只放辱骂、骚扰与垃圾信息用语，写入记录表并注明加入日期，不加入针对内容的批评用语（C-WO10-04 的边界条件）。启用前后各取 8 周、每条视频发布满 7 天时按 S-01 主指标口径记录非创作者新评论数。每周打开一次隐藏区，随机抽 20 条被过滤的评论（不足 20 条全取），记录其中属于"对内容的正当批评或正常提问"的条数（误伤）。Instagram 的 Limits 只在单条内容评论突增时打开，写明打开与关闭的日期，不长期打开（它隐藏的是非粉丝与新近关注者，C-WO10-16）。本策略不做"关闭过滤"的对照组。
+</li>
+<li>验证指标：启用后与启用前每千次观看非创作者新评论数的对数比，按视频重抽样 bootstrap 95% 区间；下限 &gt; −0.1 判为"过滤没有压低参与"，下限 &gt; 0 与 C-WO10-04、C-WO10-08 的方向一致（只作方向，不作因果结论）。误伤率 = 累计误伤条数 / 累计抽查条数，超过 10% 时逐条检查关键词列表并删去引起误伤的词，删词日起重新计 8 周。
+</li>
+<li>失效条件：前后对比不能排除题材、季节与平台变化，结果只用于"有没有明显伤害"的判断，不当作过滤作用的大小；任一时段少于 20 条视频只记录不判定；记录期内平台改动过滤模型或后台显示（例如隐藏区的计数方式）时以变更日为界；抽查由创作者本人完成，"正当批评"的判断标准事先写好，事后不改；Limits 打开期间的视频单独列出，不进入前后对比。
+</li></ul>
+</li>
+<li id="S-04"><span class="sid">S-04</span> 评论转私信与"评论指定词"号召：存档回顾，号召不放进面向非粉丝的内容（对应 C-WO10-18、C-WO10-19、C-WO10-25、C-WO03-11，H4）
+<ul>
+<li>做法：取 Instagram 账号近 6 个月的帖子与 Reels，由两人各自独立编码正文或画面里是否号召"评论某个词领取链接或资料"（是或否），同时记录题材；只有一人时由本人编码并在结果中写明。每条取发布满 7 天时的非粉丝覆盖占比（已发布的取后台当前值并记下读取日期）。之后的新内容里：需要发资料时，只对主动在评论里提问或索要的人，用私信回复一次（遵守官方接口的 7 天、一条消息限制，C-WO10-18）；不在面向非粉丝的 Reels 里号召评论指定词。
+</li>
+<li>验证指标：同题材内号召类与其他帖子的非粉丝覆盖占比之差，按帖子重抽样 bootstrap 95% 区间；上限 &lt; 0 支持 C-WO10-25；下限 &gt; 0 推翻。结果只用于决定本账号是否继续在面向非粉丝的内容里使用这类号召。
+</li>
+<li>失效条件：号召类帖子少于 15 条或同题材其他帖子少于 15 条时只记录不判定；两人编码时一致性 kappa &lt; 0.6 只记录不判定；号召类帖子多为推广内容，题材与商业属性不同，同题材内比较只能部分排除；读取时帖子年龄相差超过 30 天的不放进同一比较；第三方自动化工具发出多于一条私信或超过 7 天仍在发送时，说明工具不符合官方接口限制，停用该工具。
+</li></ul>
+</li>
+<li id="S-05"><span class="sid">S-05</span> 评论指标的统一口径：每千次观看的非创作者新评论数，比较时同时报告规模校正（对应 C-WO10-11、C-WO10-21、C-WO10-22，H3）
+<ul>
+<li>做法：每条视频发布满 7 天时记录观看数、点赞数、评论总数、创作者本人回复条数与其回复下的再回复条数。主口径是 S-01 定义的每千次观看非创作者新评论数。账号存档满 50 条后，在本平台内用 log(非创作者新评论数 + 1) 对 log(点赞数 + 1) 回归，得到本账号的弹性；比较两组视频时，同时报告"每千次观看的总作用"与"控制点赞后的系数"。不把评论 / 点赞比在 TikTok 与 Instagram 之间比较，也不在点赞数相差一个数量级以上的视频之间比较。
+</li>
+<li>验证指标：本账号弹性的 95% 区间。区间包含 1 时，本账号的评论 / 点赞比不随规模变化，推翻 H3 在本账号上的适用，可在账号内使用比值；区间上限 &lt; 1 时，任何"评论 / 点赞比提高"的说法都要用控制点赞后的系数复核，两者方向不一致时以控制点赞后的系数与每千次观看口径为准，并写明推演 C 的原因。
+</li>
+<li>失效条件：存档少于 50 条时只用每千次观看口径；控制点赞后的系数把点赞当作控制变量，而点赞本身受处理影响，它估计的是"同样点赞下评论多不多"，不是处理对评论的总作用，两者不能互相替代；平台改变评论计数方式（例如是否计入回复）或隐藏点赞数时以变更日为界；只在同一平台、同一类内容内估计弹性，Knox 的 0.48 与 0.76 来自诗歌类搜索结果，不直接套用。
+</li></ul>
+</li></ul>
+<h3>5. 可溯源文献与出处</h3>
+<ul>
+<li><span class="cite">@donati2026comments</span> Donati, Song（工作论文 2026-04）：Social Media Comments
+</li>
+<li><span class="cite">@anderson2014nasty</span> Anderson 等（Journal of Computer-Mediated Communication 2014）：The "Nasty Effect:" Online Incivility and Risk Perceptions of Emerging Technologies
+</li>
+<li><span class="cite">@shi2014psacomments</span> Shi, Messaris, Cappella（Journal of Computer-Mediated Communication 2014）：Effects of Online Comments on Smokers' Perception of Anti-Smoking Public Service Announcements
+</li>
+<li><span class="cite">@park2026moderation</span> Park, De Freitas（Harvard Business School Working Paper 27-011，2026）：Automated Comment Moderation Enhances Social Media Advertising Performance
+</li>
+<li><span class="cite">@cheng2017troll</span> Cheng 等（CSCW 2017）：Anyone Can Become a Troll: Causes of Trolling Behavior in Online Discussions
+</li>
+<li><span class="cite">@matias2019rules</span> Matias（PNAS 2019）：Preventing harassment and increasing group participation through social norms in 2,190 online science discussions
+</li>
+<li><span class="cite">@katsaros2022prompt</span> Katsaros, Yang, Fratamico（ICWSM 2022）：Reconsidering Tweets: Intervening During Tweet Creation Decreases Offensive Content
+</li>
+<li><span class="cite">@x2022reconsidering</span> Twitter 工程博客（2022-06-09）：Reconsidering Tweets
+</li>
+<li><span class="cite">@smirnov2023toxic</span> Smirnov 等（PNAS Nexus 2023）：Toxic comments are associated with reduced activity of volunteer editors on Wikipedia
+</li>
+<li><span class="cite">@proserpio2017responses</span> Proserpio, Zervas（Marketing Science 2017）：Online Reputation Management（INFORMS 新闻稿）
+</li>
+<li><span class="cite">@chevalier2018channels</span> Chevalier, Dover, Mayzlin（Marketing Science 2018）：Channels of Impact: User Reviews when Quality is Dynamic and Managers Respond
+</li>
+<li><span class="cite">@knox2026ratios</span> Knox（Journalism and Media 2026）：'Running to the Comments': Examining the Cross-Platform Elasticity of Comment-to-Like Ratios Across Instagram and TikTok
+</li>
+<li><span class="cite">@nutakki2026commentsignals</span> Nutakki, Kempermann, Weber（arXiv 2603.21953，2026）：You See It, They Don't（对 Meta Instagram 评论排序的转述）
+</li>
+<li><span class="cite">@techcrunch2022dislike</span> TechCrunch（2022-09-23）：TikTok is releasing its comment dislike button to all users worldwide
+</li>
+<li><span class="cite">@tiktok2021filterall</span> TikTok Newsroom（2021-03-10）：New tools to promote kindness on TikTok
+</li>
+<li><span class="cite">@tiktok2025creatorcare</span> TikTok Newsroom（2025-07-30）：New tools for creators
+</li>
+<li><span class="cite">@tiktok2020videoreply</span> TikTok Newsroom（2020-06-18）：Product tutorial: Reply to comments with video
+</li>
+<li><span class="cite">@ig2019antibullying</span> Instagram 官方博客（2019-07-08）：Our Commitment to Lead the Fight Against Online Bullying
+</li>
+<li><span class="cite">@meta2021limits</span> Meta 新闻室（2021-08-11）：Protecting Our Community from Abuse on Instagram
+</li>
+<li><span class="cite">@tnw2020pinned</span> The Next Web（2020-07-07）：Instagram now lets you pin 3 comments on your posts
+</li>
+<li><span class="cite">@meta_privatereplies</span> Meta 开发者文档：Send a Private Reply to a Commenter
+</li>
+<li><span class="cite">@fastco2026commentdm</span> Fast Company（2026-12-11）：How 'comment' commandeered your Instagram feed
+</li></ul></div>
+</main>
+</body>
+</html>

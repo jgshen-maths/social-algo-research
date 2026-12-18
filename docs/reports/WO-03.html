@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WO-03 互动信号真实杠杆率</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--muted:#5b636b;--line:#dcdfe3;--accent:#2f5fa7;
+--good:#1a7f37;--warn:#9a6700;--bad:#cf222e;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--card:#1e2227;--ink:#e6e8ea;--muted:#a0a7ae;
+--line:#353b42;--accent:#7aa7e8;--good:#4cc26a;--warn:#e0b341;--bad:#ff6b6b;--chip:#2a3036}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}h4,h5{font-size:15px;margin:14px 0 4px}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav.top a{background:var(--chip);padding:3px 10px;
+border-radius:999px;text-decoration:none;font-size:13px}
+.bar{height:14px;background:var(--chip);border-radius:7px;overflow:hidden;margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.stage{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--muted)}.card .v{font-size:26px;font-weight:600;margin:2px 0}
+.card .d{font-size:13px;color:var(--muted)}.red{color:var(--bad)!important}.ok{color:var(--good)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--chip)}
+.lv{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--chip);white-space:nowrap}
+.lv-SPECULATION{color:var(--warn)}.lv-PAPER{color:var(--good)}
+.cid,.sid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent)}
+.cite{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;
+background:var(--card);color:var(--ink)}.filters input{min-width:220px}
+ol.actions li{margin-bottom:8px}details summary{cursor:pointer;color:var(--accent)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--chip);padding:0 3px;border-radius:3px}
+pre{background:var(--chip);padding:10px;overflow-x:auto}
+.report li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← 返回看板</a></p><h1>WO-03 互动信号真实杠杆率</h1><div class="tablewrap"><table class="small"><tr><th>wo_id</th><td>WO-03</td></tr><tr><th>title</th><td>互动信号真实杠杆率</td></tr><tr><th>stage</th><td>stage-1</td></tr><tr><th>date</th><td>2026-12-14</td></tr><tr><th>platforms</th><td>TikTok, Instagram</td></tr><tr><th>segments</th><td></td></tr><tr><th>sims</th><td>sims/wo03_signal_leverage.py</td></tr><tr><th>requires_sim</th><td>True</td></tr></table></div><div class="report"><h3>1. 核心机制与模型拆解</h3>
+<p>本单回答"点赞、评论、分享、完播这些互动信号，各自到底能撬动多少分发"。 本单把一个信号的<strong>杠杆率</strong>定义为干预意义上的边际作用：只改变这个信号、其他条件不变时，后续分发的变化量。 创作者后台能直接算出的是横截面相关（高分享的视频播放也高），它混合了"内容本身好"和"这个信号被排序加权"两件事，不能直接当作杠杆率。 已有论断不重复登记：TikTok 官方说明对多种互动分别打分后合成总分（C-WO01-01），完整看完较长视频这类强兴趣指标权重更高（C-WO01-02）；Instagram Explore 的价值模型对"少看此类"给负权重（C-WO01-13） <span class="cite">@vorotilov2023explore</span>，Reels Chaining 预测观看不足 3 秒、站外分享等行为（C-WO01-14） <span class="cite">@metareelschaining</span>，Mosseri 2025 称观看时长、点赞、发送最重要（C-WO01-18） <span class="cite">@smt2025mosseri</span>。</p>
+<h4>1.1 排序目标的公开或泄露形式</h4>
+<ul>
+<li id="C-WO03-01"><span class="cid">C-WO03-01</span><span class="lv lv-CASE">CASE</span> 据 NYT 2021 年报道、Gizmodo 转述，TikTok 内部文档 "TikTok Algo 101" 把打分写成 Plike×Vlike + Pcomment×Vcomment + Eplaytime×Vplaytime + Pplay×Vplay，即"每种行为的预测概率（或预期播放时长）× 该行为的价值权重"再相加；文档称系统优化的是两个密切相关的指标（留存与使用时长）。 <span class="cite">@gizmodo2021algo101</span>
+<ul>
+<li>与 TikTok 官方"多种互动分别打分后合成总分"的说明（C-WO01-01） <span class="cite">@tiktok_transparency_recsys</span> 形式一致，但官方没有公布权重。
+</li>
+<li>可迁移性假设：这是 2020–2021 年的内部文档，早于 2026 年美国区重训（C-WO01-07）；本单只用它说明"加权求和"的结构，不使用任何权重数值，也不假设 2026 年各项权重不变。
+</li></ul>
+</li>
+<li id="C-WO03-02"><span class="cid">C-WO03-02</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Instagram 2022 年对创作者说明，推荐会看其他人点赞、评论、分享、收藏一条帖子的数量与速度；不符合推荐资格的内容仍可正常分发给粉丝，只是不推荐给非粉丝。 <span class="cite">@ig2022recs</span>
+<ul>
+<li>含义：同样的总互动，来得快慢不同，推荐结果可能不同；与 WO-02 的分批试投（C-WO02-14）一致，早期窗口的互动率比最终总数更接近排序实际使用的量。
+</li>
+<li>可迁移性假设：2022 年文档；Reels 的预测目标以 2025-11 更新的系统卡（C-WO01-14）为准，本条只迁移"速度也计入"这一点。
+</li></ul>
+</li>
+<li id="C-WO03-03"><span class="cid">C-WO03-03</span><span class="lv lv-CASE">CASE</span> Twitter 2023 年开源的首页排序把各种互动的预测概率乘以对应权重后相加；Narayanan 整理的权重表从"作者回复了的回复"的 75 到"举报"的 −369，并指出"不感兴趣"这类负反馈的预测概率权重很高。 <span class="cite">@narayanan2023twitter</span>
+<ul>
+<li>可迁移性假设：Twitter 不是本研究的核心平台，数值完全不迁移。本单只借用一个结构事实：在一个真实部署的加权求和排序里，负反馈的单位权重绝对值可以超过最大的正向权重（举报 −369 对比最大正向 75，约 5 倍；摘录里没有点赞等单项正向权重，本单不推算点赞与负反馈的比值）。TikTok 与 Instagram 都有负反馈项（C-WO01-13、C-WO01-14），但权重未公开。
+</li></ul>
+</li></ul>
+<h4>1.2 为什么横截面相关不能当作杠杆率</h4>
+<ul>
+<li id="C-WO03-04"><span class="cid">C-WO03-04</span><span class="lv lv-PAPER">PAPER</span> Covington 等（YouTube，RecSys 2016）指出，按点击率排序常会推高用户不会看完的欺骗性视频；YouTube 改为以每次曝光的预期观看时长为排序目标，用观看时长加权的逻辑回归训练；最终排序目标根据线上 A/B 测试不断调整。 <span class="cite">@covington2016youtube</span>
+<ul>
+<li>含义：一个可以被单独抬高、但不代表满意度的信号（点击），会被平台改目标降权；排序权重本身随平台实验变化，任何"杠杆率"都有有效期。
+</li>
+<li>可迁移性假设：2016 年的 YouTube 长视频推荐。本单只迁移"可被单独操纵的信号会被换掉或降权"这个结构结论。
+</li></ul>
+</li>
+<li id="C-WO03-05"><span class="cid">C-WO03-05</span><span class="lv lv-PAPER">PAPER</span> Zhao 等（YouTube，RecSys 2019）的多任务排序系统要同时处理多个相互竞争的排序目标，以及用户反馈中的隐性选择偏差，用多门控专家混合（MMoE）共享参数来同时优化多个目标。 <span class="cite">@zhao2019multitask</span>
+<ul>
+<li>含义：用户的互动部分是由"内容被放在哪里、怎样被展示"决定的（选择偏差），所以观测到的互动率本身就是分发的结果，不是独立于分发的原因。
+</li>
+<li>可迁移性假设：同为 YouTube 的方法论文，只迁移"互动数据含选择偏差、多目标相互竞争"这两点。
+</li></ul>
+</li>
+<li id="C-WO03-06"><span class="cid">C-WO03-06</span><span class="lv lv-PAPER">PAPER</span> Zhan 等（快手，2022）指出视频时长是混杂因素，同时影响视频曝光与观看时长预测；用这种不均衡数据训练的模型有偏差放大的风险；他们的去混杂方法已在快手 App 全量上线。 <span class="cite">@zhan2022duration</span>
+<ul>
+<li>含义：完播率与观看时长都不能跨时长直接比较；平台自己也在为时长去偏，创作者用原始指标判断"哪条内容留存好"会被时长误导（C-WO03-16）。
+</li>
+<li>可迁移性假设：快手与 TikTok 同为全屏单列短视频推荐，但这不说明 TikTok 采用了同样的去偏方法；本单只迁移"时长是混杂因素"这一点。
+</li></ul>
+</li>
+<li id="C-WO03-07"><span class="cid">C-WO03-07</span><span class="lv lv-PAPER">PAPER</span> Chen 等（2024）比较快手与长视频平台发现：短视频平台上的视频时长成倍缩短，用户每次观看的互动更少，但头部视频更有效地聚集集体注意力，普通创作者产出爆款的概率更高。 <span class="cite">@chen2024shorter</span>
+<ul>
+<li>含义：每次观看的互动率高度依赖平台与时长，不存在通用的"好互动率"基准；跨平台、跨账号照搬别人的互动率阈值没有依据。
+</li>
+<li>可迁移性假设：只有快手一个短视频平台的数据，结论用于说明"互动率依赖平台与时长"，不迁移任何数值。
+</li></ul>
+</li>
+<li id="C-WO03-08"><span class="cid">C-WO03-08</span><span class="lv lv-PAPER">PAPER</span> Gao 等（快手，CIKM 2022）发布的 KuaiRand 数据集在两周内向推荐流插入了随机曝光的视频，记录 12 种用户反馈信号，使大规模推荐场景下的去偏研究成为可能。 <span class="cite">@gao2022kuairand</span>
+<ul>
+<li>含义：连平台研究者都需要随机曝光才能把"信号的作用"与"分发选择的结果"分开；创作者能做的对应做法是随机分配自己的处理（S-01、S-04、S-05）。
+</li>
+<li>可迁移性假设：KuaiRand 是快手 2022 年的数据集，不说明 TikTok 或 Instagram 内部是否做随机曝光；本单只迁移方法论结论"要分离信号作用与分发选择，需要随机化"，这一点不依赖平台。
+</li>
+<li>证据独立性：C-WO03-06、07、08 都来自快手数据，只能当作同一平台的证据，不能当作三份相互独立的跨平台证据。
+</li></ul>
+</li>
+<li id="C-WO03-09"><span class="cid">C-WO03-09</span><span class="lv lv-PAPER">PAPER</span> Cunningham 等（2024，平台从业者与学者合著）总结：许多平台主要按预测互动排序，有强证据表明这能提高用户留存；但预测互动常与质量评分负相关；问卷等非互动信号能提供互动信号给不了的信息。 <span class="cite">@cunningham2024nonengagement</span>
+<ul>
+<li>含义：平台有动机在互动之外加入质量与满意度信号，所以单靠抬高互动得到的分发有上限，且会随平台加入非互动信号而变化。
+</li>
+<li>可迁移性假设：综述的证据主要来自 Facebook、LinkedIn、Pinterest 等，不是对 TikTok 或 Instagram 当前做法的直接描述。
+</li></ul>
+</li></ul>
+<h4>1.3 平台对"诱导互动"的规则</h4>
+<ul>
+<li id="C-WO03-10"><span class="cid">C-WO03-10</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> TikTok 社区准则规定，试图欺骗或操纵他人以增加粉丝、点赞或播放的内容不进入 For You；"点赞换点赞"承诺与虚假互动激励属于此类。 <span class="cite">@tiktok_integrity</span>
+<ul>
+<li>时效与地区说明：抓取到的版本标注 2023-03 更新，另有 2024-04 发布的版本，未核实哪版为现行；2026-01-23 起美国区的信任与安全决策权归 USDS 合资公司（C-WO01-07），美国区规则可能另有调整。本条按全球版准则理解，用于美国区时以现行美国版为准。
+</li></ul>
+</li>
+<li id="C-WO03-11"><span class="cid">C-WO03-11</span><span class="lv lv-CASE">CASE</span> 据 Social Media Today 2024-06 转引 Instagram 的说明：若平台判断内容明确通过分享、评论、标记等方式索取互动，就不会推荐它；判断标准是目的是否只是把互动数量做大，例如要求用户评论某个指定的词、数字或表情；在评论区和私信里真诚地与受众交流不算诱饵。 <span class="cite">@smt2024ctas</span>
+<ul>
+<li>含义：诱导互动的代价不是"少加一点分"，而是可能整条内容失去推荐资格（与 C-WO03-02 的"只分发给粉丝"一致）。平台没有公开如何识别，本单不讨论任何识别规避方法。
+</li></ul>
+</li></ul>
+<h4>1.4 创作者后台能看到的信号</h4>
+<ul>
+<li id="C-WO03-12"><span class="cid">C-WO03-12</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> TikTok 创作者学院说明，视频数据提供平均观看时长、完整看完比例（看完整条视频的观看者占比）与流量来源（For You、个人主页等）。 <span class="cite">@tiktok_analytics_intro</span>
+</li>
+<li id="C-WO03-13"><span class="cid">C-WO03-13</span><span class="lv lv-CASE">CASE</span> 据 Social Media Today 2025-08 引用 Instagram 公告：Reels 洞察新增留存曲线，并以"跳过率"（前 3 秒内选择跳过的观看占比）替代原来的观看率。 <span class="cite">@smt2025retention</span>
+<ul>
+<li>含义：Instagram 后台的跳过率与 Reels Chaining 系统卡里的"观看不足 3 秒的概率"（C-WO01-14）口径接近，是创作者能看到的最接近排序负向目标的指标；TikTok 后台没有公开的跳过率，只能用完整看完比例与留存曲线的前几秒近似。
+</li></ul>
+</li>
+<li>看不到的信号：两平台都不向创作者显示观看者的"不感兴趣""少看此类"或举报次数，也不显示任何权重。第 4 章凡需要这些量的地方，都改用随机分组后的播放差来间接估计。
+</li></ul>
+<h4>1.5 仿真推演（sims/wo03_signal_leverage.py，参数为示意值）</h4>
+<ul>
+<li id="C-WO03-14"><span class="cid">C-WO03-14</span><span class="lv lv-SPECULATION">SPECULATION</span> 混杂让零权重信号看起来也有杠杆：仿真里四个信号（完播、点赞、评论、分享）都随内容的潜在吸引力变化，价值模型给评论的权重设为 0。1500 条视频上，评论率与 log 播放的单变量相关约 0.82，与有权重信号的 0.79–0.89 几乎无法区分；把四个观测率一起放进多元回归后，评论的标准化系数缩到约 0.07，但不到 0，且多元系数的大小顺序也不等于权重顺序（点赞权重是完播的 4 倍，系数反而更小）。单账号规模（60 条视频，重复 200 次）下，评论系数的 95% 波动范围约为 −0.07 到 0.27，覆盖了有权重信号的系数水平。含义：后台横截面数据既不能说明"评论有用"，也不能说明"评论没用"；要估计杠杆率需要随机分配处理（S-01）。这是机制推演：具体数值由设定决定，有信息量的是"零权重信号在横截面上与有权重信号难以区分"这个形状。
+</li>
+<li id="C-WO03-15"><span class="cid">C-WO03-15</span><span class="lv lv-SPECULATION">SPECULATION</span> 分批试投下的杠杆是局部的（沿用 WO-02 的结构：首批 200、每关扩大 4 倍、5 关、阈值为观测互动率 0.05）：把单次曝光互动概率提高 0.0025 带来的期望曝光增量，在阈值附近最大，在远低于阈值（0.03）与远高于阈值（0.09）处都小一个数量级以上；对 0.02–0.10 区间内的全部内容做线性回归得到的平均斜率，约为阈值附近峰值的四分之一，又是远低于阈值处的约 90 倍。含义：同样一个"提升互动 X%"的做法，对早期指标接近拐点的内容可能很有效，对远低于拐点的内容几乎无效；用全账号线性回归估计的平均效果两头都错（C-WO02-16 的推论）。峰值的形状由分批阶跃设定带出，仿真只说明这一机制足以产生局部杠杆。
+</li>
+<li id="C-WO03-16"><span class="cid">C-WO03-16</span><span class="lv lv-SPECULATION">SPECULATION</span> 时长偏差（时长与吸引力独立分配，四个时长桶 10/30/60/120 秒，每条 300 个观看者）：原始完播率与时长的秩相关约 −0.80，原始平均观看秒数与时长的秩相关约 +0.60；与真实吸引力的秩相关，原始完播率约 0.56、原始平均观看秒数约 0.67，而"同一时长桶内的完播率分位"约 0.97。含义：跨时长直接比较完播率会偏向短视频，比较平均观看时长会偏向长视频；按时长分桶后再比较能基本恢复真实排序（与 C-WO03-06 的去混杂思路一致）。前提是各时长桶内的内容吸引力分布相近；若长视频都是某一类题材，桶内分位也会有偏差。
+</li>
+<li id="C-WO03-17"><span class="cid">C-WO03-17</span><span class="lv lv-SPECULATION">SPECULATION</span> 诱导信号的净杠杆：在加权求和的价值模型里，号召只抬高目标信号 Δ目标、同时抬高负反馈 Δ负反馈时，净变化 = w目标·Δ目标 − w负反馈·Δ负反馈，盈亏平衡点是"每多 1 单位目标信号最多容忍 w目标 / w负反馈 单位负反馈"。若负反馈权重是目标信号权重的 5 倍（C-WO03-03 中举报对最大正向权重的比例），盈亏平衡比就是 0.2，即每多 5 条诱导出的互动，只要多 1 次负反馈就抵消；目标信号是权重较低的普通互动时，这个比例会更低。在分批试投模型里，同样把有效互动概率提高 0.004，基线 0.048（接近阈值）时期望曝光约增加 1.4 万，基线 0.03 时只增加约 60。含义：号召互动的收益同时受负反馈抵消（本条）与阈值位置（C-WO03-15）限制，还可能触发推荐资格规则（C-WO03-10、11）。权重数值为假设，不是平台参数。
+</li></ul>
+<h3>2. TikTok 与 Instagram 差异对比表</h3>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>TikTok</th><th>Instagram</th><th>依据</th></tr></thead><tbody>
+<tr><td>打分的公开形式</td><td>官方：多种互动分别打分后合成总分；泄露文档：预测概率 × 价值权重求和</td><td>官方工程博客：预期价值 = 各行为概率加权和，"少看此类"为负权重</td><td>C-WO01-01, C-WO03-01, C-WO01-13</td></tr>
+<tr><td>官方点名的重要信号</td><td>完整看完较长视频这类强兴趣指标权重更高（2020）</td><td>观看时长、点赞、发送（2025，二手转引）；推荐还看互动的数量与速度（2022）</td><td>C-WO01-02, C-WO01-18, C-WO03-02</td></tr>
+<tr><td>负向信号</td><td>"不感兴趣"、跳过（2026 外部审计确认会被响应），权重未公开</td><td>观看不足 3 秒、少看此类，权重未公开</td><td>C-WO02-10, C-WO01-14, C-WO01-13</td></tr>
+<tr><td>创作者可见的留存指标</td><td>平均观看时长、完整看完比例、留存曲线</td><td>留存曲线、跳过率（前 3 秒，2025 起替代观看率）</td><td>C-WO03-12, C-WO03-13</td></tr>
+<tr><td>流量来源拆分</td><td>后台按 For You、主页、搜索等来源拆分</td><td>洞察拆分粉丝与非粉丝</td><td>C-WO03-12, C-WO02-14</td></tr>
+<tr><td>索取互动的规则</td><td>欺骗或操纵以增加互动、点赞换点赞：不进 For You</td><td>明确索取分享、评论、标记以做大数量：不推荐；真诚交流不算</td><td>C-WO03-10, C-WO03-11</td></tr>
+<tr><td>随机检验的抓手</td><td>没有官方试投工具，只能在自己的发布计划里抛硬币分组</td><td>Trial Reels 先只给非粉丝看，约 24 小时后给出互动指标</td><td>C-WO02-14, S-01</td></tr>
+</tbody></table></div>
+<h3>3. 按细分人群的分化表现</h3>
+<p>SEGMENT_ENUM.yaml 要到 WO-05 才锁定 6 类人群 ID。本章沿用描述性临时分组，WO-05 锁定后重新映射，不在此处创建编号。</p>
+<div class="tablewrap"><table><thead><tr><th>临时分组</th><th>信号杠杆上的分化表现</th><th>依据</th></tr></thead><tbody>
+<tr><td>小样本账号（不足约 60 条可比视频）</td><td>横截面数据分不清有权重与零权重的信号，只能靠随机分组估计杠杆</td><td>C-WO03-14, S-01</td></tr>
+<tr><td>早期指标接近拐点的账号或内容</td><td>同样幅度的信号提升收益最大，适合重剪与小改</td><td>C-WO03-15, S-04</td></tr>
+<tr><td>早期指标远低于拐点的内容</td><td>号召互动或小幅调整几乎不改变分发，应换选题或结构</td><td>C-WO03-15, C-WO03-17</td></tr>
+<tr><td>短时长创作者（15 秒以内为主）</td><td>原始完播率天然偏高，与长视频比较会高估自己的留存</td><td>C-WO03-16, S-02</td></tr>
+<tr><td>长讲解创作者（60 秒以上为主）</td><td>原始完播率偏低、平均观看秒数偏高，应在同时长内比较</td><td>C-WO03-06, C-WO03-16</td></tr>
+<tr><td>讨论型内容的创作者</td><td>评论率高常是内容吸引力的副产品，不能据此认定评论是主要杠杆；索取指定回复会失去推荐资格</td><td>C-WO03-11, C-WO03-14</td></tr>
+<tr><td>实用型内容的创作者（收藏、转发多）</td><td>分享既带来直接流量又是排序信号，两条路径要分开估计</td><td>C-WO01-18, S-03</td></tr>
+</tbody></table></div>
+<h3>4. 可验证实操策略与失效边界</h3>
+<p>以下策略都只用创作者自己能看到的数据，只涉及真实受众的真实互动，不涉及虚假账号、互赞群、刷量或任何规避平台检测的做法。凡后台不直接提供的数据，都写明手动采集方式。凡需要比较做法好坏的，都事先抛硬币随机分组。</p>
+<ul>
+<li id="S-01"><span class="sid">S-01</span> 用随机分组估计单个信号的杠杆率，而不是读横截面相关（H1，C-WO03-08、C-WO03-14）。以评论为例：在已排期的视频里，发布前抛硬币决定结尾是否加入一个与内容相关、真诚征求看法的问题（不要求回复指定的词、数字或表情，见 C-WO03-11）。
+<ul>
+<li>数据获取：TikTok 后台的评论数、播放、For You 来源占比；Instagram 洞察的评论数、非粉丝触达与跳过率。每条视频在发布后 7 天记录一次。
+</li>
+<li>验证指标：每组至少 30 条。主判定看处理本身的效果：两组 log(7 天播放) 均值之差（处理组减对照组）的 bootstrap 95% 区间；下限 &gt; 0 才保留这种结尾提问，上限 &lt; 0 则停用，包含 0 则按 S-05 的护栏决定。辅助判定看杠杆率：先确认处理真的改变了目标信号，评论率之比（处理组 / 对照组）的 bootstrap 95% 区间下限 &gt; 1.5（处理足够强，比值估计才稳定），否则只报告主判定、不计算杠杆率；处理足够强时，杠杆估计 = 两组 log 播放均值之差 ÷ 两组评论率之差，给出 bootstrap 95% 区间；再在对照组内做 log 播放对评论率的横截面回归，若横截面斜率超过杠杆估计区间上限的 2 倍，说明横截面高估了评论的作用（支持 H1），此后不再用横截面相关决定"多做哪种互动"。
+</li>
+<li>失效条件：处理同时改变了其他信号（两组跳过率或完整看完比例之差的 95% 区间不含 0），此时比值混入了其他路径，不能当作评论的杠杆；两组发布时间或题材明显不平衡（随机化被破坏，例如事后改了分组）；任一组少于 30 条；样本跨越平台大改（例如 2026-01-23 美国区重训）而未分段。
+</li></ul>
+</li>
+<li id="S-02"><span class="sid">S-02</span> 留存指标按时长分桶后再比较（H3，C-WO03-06、C-WO03-16）。
+<ul>
+<li>数据获取：TikTok 的平均观看时长与完整看完比例；Instagram 的平均观看时长与跳过率；视频时长自己记录。分为 15 秒以内、16–30 秒、31–60 秒、60 秒以上四桶。在发布后 7 天记录。
+</li>
+<li>验证指标：至少 40 条视频、至少 2 个桶各有 &gt;= 10 条。分别计算"桶内完整看完比例分位"与"原始完整看完比例"和 7 天非粉丝播放（Instagram）或 For You 播放（TikTok）的 Spearman 相关；二者差值的 bootstrap 95% 区间下限 &gt; 0，则复盘时改用桶内分位；区间上限 &lt; 0.05，说明本账号时长偏差不明显，保留原始指标；介于两者之间则继续积累样本。
+</li>
+<li>失效条件：账号几乎只发一种时长；某桶少于 10 条；时长由题材决定（例如长视频全是教程），此时桶内分位也会把题材差异混进来；平台调整推荐的时长上限或资格，跨调整期的数据不可比。
+</li></ul>
+</li>
+<li id="S-03"><span class="sid">S-03</span> 把"分享带来的直接流量"和"分享作为排序信号的作用"分开估计（WO-02 审计提示，C-WO01-18、C-WO03-12）。
+<ul>
+<li>数据获取：TikTok 后台在 24 小时与 7 天各记录一次总播放与 For You 来源占比，算出 For You 来源播放的增量；同时记录 24 小时分享数与完整看完比例。Instagram 记录 24 小时发送（分享）数、完整看完或跳过率，以及 7 天非粉丝触达。
+</li>
+<li>验证指标：至少 40 条视频。以"24 小时到 7 天之间 For You 来源播放的增量"（取对数）为因变量，24 小时每千次播放分享数为自变量，控制 24 小时完整看完比例与 24 小时 For You 播放；分享系数的 95% 区间不含 0 且为正，说明分享至少有一部分是通过推荐路径起作用，选题与结构上保留"值得转发"的设计；区间包含 0 且宽度小于系数标准差的 2 倍（估计足够精确），说明分享主要是直接流量，优化重点放在完播与跳过率上。
+</li>
+<li>失效条件：后台没有写明分享点击带来的播放计入哪个来源（本策略假设它不计入 For You，若该假设不成立，因变量就混入了直接流量）；这是观测数据，结论只能说明"在早期完播相同的视频里，分享多的后续推荐更多"，不能当作杠杆的大小（C-WO03-14），大小要用 S-01 的随机分组估计；账号 Following 来源平均占比超过 30% 时，社交路径不可忽略，结论不适用。
+</li></ul>
+</li>
+<li id="S-04"><span class="sid">S-04</span> 重剪优先给"早期指标接近拐点"的内容（H2，C-WO03-15、C-WO02-16）。
+<ul>
+<li>数据获取：分组变量在每个平台内只用一种。Instagram 用 24 小时"每次观看的互动数"（点赞、评论、分享、收藏之和除以观看数），拐点取 WO-02 S-05 在 Trial Reels 上估计的分段线性拐点；TikTok 没有试投工具，分组变量用 24 小时完整看完比例，近似拐点取账号近 60 天视频 24 小时完整看完比例的中位数。把首周播放低于账号中位数的视频按该变量分成"接近拐点"（与拐点相差 20% 以内）与"远低于拐点"（低于拐点的一半）两组，组内抛硬币决定是否做一次新剪辑重发（换开头、换结构，不是原样重发）。
+</li>
+<li>验证指标：每组重剪与不重剪各至少 15 个选题。比较组内重剪版与对照选题后续 7 天播放的中位数之差（bootstrap 95% 区间）；"接近拐点"组的效果区间下限高于"远低于拐点"组的效果区间上限，支持局部杠杆，重剪精力只投给接近拐点的内容；两组效果区间重叠且差值区间宽度小于对照组中位数的 30%，说明本账号看不到局部杠杆，按题材价值而不是早期指标决定是否重剪。
+</li>
+<li>失效条件：没有可用的拐点估计（WO-02 S-05 未通过，且 TikTok 近似拐点不稳定）；重剪版与原视频过于相似，可能触发 Instagram 原创性规则或被视为重复内容（C-WO01-16）；两组题材差异过大；重发时距原视频超过 30 天，话题已过时。
+</li></ul>
+</li>
+<li id="S-05"><span class="sid">S-05</span> 号召互动的负反馈护栏（H4，C-WO03-10、C-WO03-11、C-WO03-13、C-WO03-17）：任何号召都只能是真诚的提问或邀请讨论，不要求回复指定的词、数字、表情或标记他人，不做任何"互动换互动"的承诺。
+<ul>
+<li>数据获取：直接复用 S-01 的随机分组。Instagram 用跳过率与 7 天非粉丝触达；TikTok 用完整看完比例与留存曲线前 3 秒的保留比例（在后台留存曲线上手动读数）。
+</li>
+<li>验证指标：处理组与对照组跳过率之差的 95% 区间上限 &lt;= 2 个百分点，且非粉丝触达（或 For You 播放）之比的 95% 区间下限 &gt;= 0.9，才保留这种号召；若跳过率之差的区间下限 &gt; 2 个百分点，或触达之比的区间上限 &lt; 1，停用这种号召，即使评论数上升。
+</li>
+<li>失效条件：号召放在视频开头（会直接影响前 3 秒，与本检验的结尾号召不可比）；Instagram 调整跳过率口径；号召措辞被平台认定为诱饵（例如评论区出现大量重复的指定回复），此时整条内容可能失去推荐资格，比较的已不是信号的杠杆而是资格变化；任一组少于 30 条。
+</li></ul>
+</li></ul>
+<h3>5. 可溯源文献与出处</h3>
+<ul>
+<li><span class="cite">@gizmodo2021algo101</span> Gizmodo（转述 NYT Ben Smith 报道）, "Leaked TikTok Doc Reveals Its Obvious Secret to an Addictive Feed", 2021-12-06
+</li>
+<li><span class="cite">@tiktok_transparency_recsys</span> TikTok, "Introduction to the TikTok recommendation system"（透明度中心）
+</li>
+<li><span class="cite">@narayanan2023twitter</span> Arvind Narayanan, "Twitter showed us its algorithm. What does it tell us?", Knight First Amendment Institute, 2023-04-10
+</li>
+<li><span class="cite">@vorotilov2023explore</span> Meta Engineering, "Scaling the Instagram Explore recommendations system", 2023-08-09
+</li>
+<li><span class="cite">@metareelschaining</span> Meta Transparency Center, "Instagram Reels Chaining AI system", 2025-11-11 更新
+</li>
+<li><span class="cite">@smt2025mosseri</span> Social Media Today, "Instagram Shares Algorithm Insights To Inform Strategy", 2025-01-22
+</li>
+<li><span class="cite">@ig2022recs</span> Instagram Creators, "What Creators Need To Know About Instagram Recommendations", 2022-08-30
+</li>
+<li><span class="cite">@covington2016youtube</span> Covington, Adams &amp; Sargin, "Deep Neural Networks for YouTube Recommendations", RecSys 2016
+</li>
+<li><span class="cite">@zhao2019multitask</span> Zhao et al., "Recommending What Video to Watch Next: A Multitask Ranking System", RecSys 2019
+</li>
+<li><span class="cite">@zhan2022duration</span> Zhan et al., "Deconfounding Duration Bias in Watch-time Prediction for Video Recommendation", arXiv:2206.06003, 2022
+</li>
+<li><span class="cite">@gao2022kuairand</span> Gao et al., "KuaiRand: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos", CIKM 2022（arXiv:2208.08696）
+</li>
+<li><span class="cite">@chen2024shorter</span> Chen, Liu, Piao, Xu &amp; Li, "Shorter Is Different: Characterizing the Dynamics of Short-Form Video Platforms", arXiv:2410.16058, 2024
+</li>
+<li><span class="cite">@cunningham2024nonengagement</span> Cunningham et al., "What We Know About Using Non-Engagement Signals in Content Ranking", arXiv:2402.06831, 2024
+</li>
+<li><span class="cite">@tiktok_integrity</span> TikTok Community Guidelines, "Integrity and Authenticity"
+</li>
+<li><span class="cite">@smt2024ctas</span> Social Media Today, "Instagram Clarifies Advice on Single Word CTAs and Longer Reels", 2024-06-05
+</li>
+<li><span class="cite">@tiktok_analytics_intro</span> TikTok Creator Academy, 分析工具介绍（tool-analytics-intro）
+</li>
+<li><span class="cite">@smt2025retention</span> Social Media Today, "Instagram Adds Retention Metrics for Reels", 2025-08-24
+</li>
+<li><span class="cite">@ig2024trialreels</span> Instagram Creators, "Trial reels: Try content with non-followers first to see what performs best", 2024-12-10
+</li></ul></div>
+</main>
+</body>
+</html>
