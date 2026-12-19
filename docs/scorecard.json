@@ -39,52 +39,52 @@
       ]
     },
     "evidence": {
-      "total_claims": 248,
+      "total_claims": 273,
       "counts": {
-        "PAPER": 110,
-        "PLATFORM_DOC": 51,
-        "CASE": 30,
-        "SPECULATION": 57
+        "PAPER": 119,
+        "PLATFORM_DOC": 53,
+        "CASE": 38,
+        "SPECULATION": 63
       },
       "ratios": {
-        "PAPER": 0.4435,
-        "PLATFORM_DOC": 0.2056,
-        "CASE": 0.121,
-        "SPECULATION": 0.2298
+        "PAPER": 0.4359,
+        "PLATFORM_DOC": 0.1941,
+        "CASE": 0.1392,
+        "SPECULATION": 0.2308
       },
-      "speculation_ratio": 0.2298,
+      "speculation_ratio": 0.2308,
       "speculation_limit": 0.3,
       "speculation_flag": false,
       "flagged_reports": [],
       "status_counts": {
-        "active": 246,
+        "active": 271,
         "contested": 1,
         "superseded": 1
       },
-      "report_claims_total": 248,
+      "report_claims_total": 273,
       "ledger_only": [],
       "report_only": []
     },
     "citations": {
-      "entries": 214,
-      "offline_compliant": 214,
+      "entries": 233,
+      "offline_compliant": 233,
       "offline_compliance_rate": 1.0,
-      "keys_used": 213,
-      "keys_used_registered": 213,
+      "keys_used": 232,
+      "keys_used_registered": 232,
       "keys_registered_rate": 1.0,
       "problems": [],
       "online": null,
       "note": "离线核对率只说明登记字段（URL、标题、抓取日期、原文摘录）齐全合规，不等于文献真实存在；真实存在率由 GitHub Actions 的在线验真给出。"
     },
     "strategy_sim": {
-      "strategies": 62,
-      "strategies_complete": 62,
+      "strategies": 67,
+      "strategies_complete": 67,
       "strategy_coverage": 1.0,
-      "strategies_with_claim_refs": 61,
+      "strategies_with_claim_refs": 66,
       "sims_ran": true,
       "sim_error": "",
-      "sim_tests": 151,
-      "sim_passed": 151,
+      "sim_tests": 163,
+      "sim_passed": 163,
       "sim_pass_rate": 1.0,
       "sim_by_wo": {
         "WO-00": {
@@ -164,6 +164,12 @@
           "passed": 9,
           "failed": 0,
           "skipped": 0
+        },
+        "WO-13": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
         }
       },
       "reports_with_sims": [
@@ -178,14 +184,15 @@
         "WO-09",
         "WO-10",
         "WO-11",
-        "WO-12"
+        "WO-12",
+        "WO-13"
       ]
     },
     "conflicts": {
-      "total": 9,
-      "resolved": 9,
+      "total": 10,
+      "resolved": 10,
       "unresolved_entries": 0,
-      "declared_pairs": 9,
+      "declared_pairs": 10,
       "unresolved_pairs": [],
       "unresolved": 0,
       "rulings": [
@@ -268,6 +275,15 @@
             "C-WO08-02"
           ],
           "decided_in": "WO-12",
+          "resolved": true
+        },
+        {
+          "id": "X-010",
+          "claims": [
+            "C-WO13-08",
+            "C-WO13-09"
+          ],
+          "decided_in": "WO-13",
           "resolved": true
         }
       ]
@@ -633,6 +649,36 @@
       },
       "sim_pass_rate": 1.0,
       "citations_used": 15
+    },
+    {
+      "wo": "WO-13",
+      "title": "反向干预与算法玄学证伪",
+      "stage": "stage-4",
+      "date": "2026-12-20",
+      "claims": 25,
+      "levels": {
+        "PAPER": 9,
+        "PLATFORM_DOC": 2,
+        "CASE": 8,
+        "SPECULATION": 6
+      },
+      "speculation_ratio": 0.24,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo13_folk_theories.py"
+      ],
+      "sim_tests": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 19
     }
   ],
   "latest_stage": "stage-4",

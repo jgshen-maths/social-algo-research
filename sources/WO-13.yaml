@@ -1,0 +1,275 @@
+# WO-13 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-19（UTC）经任务会话的网页检索与抓取工具读取，accessed 写 UTC 日期。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 论文摘要多经 Crossref 元数据接口读取（url 写该接口地址），正文未读的写明。
+# 未使用：Planoly、Agorapulse、TokPortal 等"玄学辟谣"博客（无方法、无数据，属 out_of_scope 的经验口号来源）；
+# Later 与 Fanpage Karma 的标签数量统计（本单未抓取正文）。
+sources:
+  # ---------- 用户与创作者怎样形成"算法玄学" ----------
+  - key: eslami2016folk
+    type: PAPER
+    url: https://api.isr.umich.edu/?p=196574
+    title: "First I “like” it, then I hide it: Folk theories of social feeds"
+    published: 2016-05   # CHI 2016，pp. 2371–2382，DOI 10.1145/2858036.2858494（Crossref 元数据核对）
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "In this qualitative laboratory study, researchers interviewed a diverse, non-probability sample of 40 Facebook users."
+    excerpt_2: "Interviews revealed 10 “folk theories” of automated curation, some quite unexpected."
+    excerpt_3: "Users made plans that depended on their theories."
+    note: >-
+      摘录来自密歇根大学社会研究所（ISR）的论文条目页，措辞为第三人称（"researchers interviewed"），可能是条目页的概括而非论文摘要原文；
+      本单只用其中的样本量、理论数与"按理论做计划"三点。Crossref 元数据未含摘要。
+
+  - key: karizat2021folk
+    type: PAPER
+    url: https://api.crossref.org/works/10.1145%2F3476046
+    title: "Algorithmic Folk Theories and Identity: How TikTok Users Co-Produce Knowledge of Identity and Engage in Algorithmic Resistance"
+    published: 2021-10-13   # Proc. ACM HCI 5(CSCW2), Article 305；Karizat, Delmonaco, Eslami, Andalibi
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-09-29
+    excerpt: "Through semi-structured interviews with 15 US-based TikTok users"
+    excerpt_2: "the algorithm actively suppresses content related to marginalized social identities"
+    excerpt_3: "The Identity Strainer Theory-to describe when users believe an algorithm filters out"
+    excerpt_4: "participants changed their behaviors to shape their algorithmic identities"
+    note: excerpt_2 是受访者的看法（摘要语境为 participants believed），不是作者对平台的测量结论。
+
+  - key: bishop2019gossip
+    type: PAPER
+    url: https://api.crossref.org/works/10.1177%2F1461444819854731
+    title: "Managing visibility on YouTube through algorithmic gossip"
+    published: 2019   # New Media & Society 21(11-12)；Sophie Bishop
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "communally and socially informed theories and strategies pertaining to recommender algorithms"
+    excerpt_2: "I draw from an ethnography of beauty vloggers and industry stakeholders"
+    excerpt_3: "Gossip is productive: community communication and talk informs and supports practices such as uploading frequently"
+
+  - key: cotter2019visibility
+    type: PAPER
+    url: https://api.crossref.org/works/10.1177%2F1461444818815684
+    title: "Playing the visibility game: How digital influencers and algorithms negotiate influence on Instagram"
+    published: 2019-04   # New Media & Society 21(4)；Kelley Cotter；2018-12-14 在线发表
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-11-15
+    excerpt: "influencers’ pursuit of influence resembles a game constructed around “rules” encoded in algorithms."
+    excerpt_2: "Through a thematic analysis of online discussions among Instagram influencers"
+    excerpt_3: "preexisting discourses within influencer communities on authenticity and entrepreneurship"
+    note: 摘要未写讨论帖或网红的数量；本单未读正文，不写样本量。
+
+  - key: delmonaco2024shadowban
+    type: PAPER
+    url: https://api.crossref.org/works/10.1145%2F3637431
+    title: "\"What are you doing, TikTok?\": How Marginalized Social Media Users Perceive, Theorize, and \"Prove\" Shadowbanning"
+    published: 2024   # Proc. ACM HCI 8(CSCW1)；Delmonaco, Mayworm, Thach, Guberman, Augusta, Haimson
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-30
+    excerpt: "We use qualitative surveys and interviews to understand how marginalized social media users make sense of shadowbanning."
+    excerpt_2: "marginalized social media users collaboratively develop and test algorithmic folk theories to make sense of their unclear experiences with shadowbanning"
+    excerpt_3: "collaborative algorithm investigation"
+    note: 摘要未写受访人数，也未写具体的"证明"方法；本单未读正文，不写样本量与方法细节。
+
+  - key: kojah2025dialing
+    type: PAPER
+    url: https://par.nsf.gov/servlets/purl/10578773
+    title: "\"Dialing it Back:\" Shadowbanning, Invisible Digital Labor, and how Marginalized Content Creators Attempt to Mitigate the Impacts of Opaque Platform Governance"
+    published: 2025-01   # Proc. ACM HCI 9(1), Article GROUP12，DOI 10.1145/3701191；Kojah, Zhang, Are, Delmonaco, Haimson
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "eight marginalized content creators who are women, pole dancers, plus size, and/or LGBTQIA+"
+    excerpt_2: "we conducted a four-week diary study (n = 7) and then interviews (n = 8)"
+    excerpt_3: "taking 2-4 consecutive days off from posting has helped shorten the duration of the ban."
+    excerpt_4: "I sometimes will cross-post reels every few months to see if my reach is better"
+    excerpt_5: "Do these tactics work or are they just superstitious? I don't really know"
+    excerpt_6: "economic precarity created by algorithmic opacity and ambiguity"
+    excerpt_7: "I do like that I can at least check and confirm on Instagram that I haven't missed a helpful step"
+    excerpt_8: "before Instagram released its aforementioned Account Status feature"
+    note: >-
+      全文 PDF（NSF 公共访问库）。excerpt_3、4、5、7 是受访者的话，不是作者的测量结论。
+      抓取工具称文中另有"使用自定义话题标签核对是否被限流"等做法，本单未登记。全文约 10 万字符，最后 132 字符未读。
+
+  # ---------- 限流（shadowban）的证据 ----------
+  - key: cdt2022shadowban
+    type: CASE
+    url: https://cdt.org/insights/shedding-light-on-shadowbanning/
+    title: "Shedding Light on Shadowbanning"
+    published: 2022-04-26   # Center for Democracy & Technology（CDT）报告页
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "Our survey found that nearly one in ten U.S. social media users believe they have been shadowbanned"
+    excerpt_2: "a representative survey of over 1,000 U.S. social media users"
+    excerpt_3: "The platforms with the largest percentage of their user bases who believed they had been shadowbanned were Facebook (8.1%)"
+    excerpt_4: "Facebook (8.1%), followed by Twitter (4.1%), Instagram (3.8%), and TikTok (3.2%)"
+    excerpt_5: "believe their online posts are covertly being hidden or taken down, otherwise known as"
+    excerpt_6: "Social media companies should provide independent researchers with the data they need to verify the shadowbanning practices"
+    note: >-
+      机构报告，不是同行评审论文，标 CASE。页面未写确切样本量、调查方式与时间；"over 1,000" 是页面原话。
+      分平台比例的分母是各平台的用户（excerpt_3 原句）。
+
+  - key: lemerrer2021shadowban
+    type: PAPER
+    url: https://arxiv.org/abs/2012.05101v2
+    title: "Setting the Record Straighter on Shadow Banning"
+    published: 2021-04-13   # arXiv 2012.05101v2（v1 2020-12-09）；Le Merrer, Morgan, Trédan
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "Shadow banning consists for an online social network in limiting the visibility of some of its users"
+    excerpt_2: "limitations are bugs, as claimed by Twitter"
+    excerpt_3: "We show that hypothesis i) is statistically unlikely with regards to the data we collected."
+    excerpt_4: "crawl more than 2.5 million"
+    excerpt_5: "The percentage of banned users in populations ranges from 0.50% for DEPUTEES, to 2.34% for RANDOM"
+    excerpt_6: "A user having at least one banned neighbor has nearly 4 times more chances of being banned."
+    excerpt_7: "bans appear as clusters in certain areas typically referred to as communities"
+    note: >-
+      excerpt_5 至 7 来自全文 PDF（arxiv.org/pdf/2012.05101，工具副本 2026-11-13）。论文把邻居聚集写成相关与"初步迹象"，不是传染的证明（抓取工具核对结论）。
+      数据链接含 infocom-2021 字样，本单未核对发表会议，按预印本引用。
+
+  - key: ibrahim2026visibility
+    type: PAPER
+    url: https://arxiv.org/abs/2607.17356
+    title: "Auditing Differential Visibility of Political Content on TikTok"
+    published: 2026-07-19   # arXiv 2607.17356v1；Hazem Ibrahim, Tewoflos Girmay
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "We test the claim with a dense hourly panel of 556,946 follower-normalized views across 2,753 videos from 67 accounts"
+    excerpt_2: "Pooling the hourly snapshots, the topic-conditional reach gap reaches p < 10^-140."
+    excerpt_3: "Analyzed at the account level, the independent unit at which we sample and assign stance, the gap disappears."
+    excerpt_4: "We find no evidence of moderate-to-large reach suppression on any topic."
+    excerpt_5: "Oppositional content (anti-Trump, pro-Palestine) earns more engagement per view rather than less reach"
+    excerpt_6: "The first is pseudoreplication, which counts tens of thousands of autocorrelated video-hours"
+    excerpt_7: "the second is confounding, since the side that looks suppressed is larger"
+    excerpt_8: "Over the collection window (3-28 April 2026) the collector completed 604 hourly sweeps"
+    excerpt_9: "We can rule out a reach effect larger than |δ|=0.49 on Trump and |δ|=0.51 on Israel/Palestine at 95% confidence"
+    excerpt_10: "it cannot separate algorithmic demotion from audience behavior; only platform-side logs could"
+    excerpt_11: "Higher engagement does not by itself rule out suppression, but shows the design can detect effects of this magnitude."
+    excerpt_12: "Allegations that TikTok shadow bans political content shape what creators post, what advertisers fund,"
+    excerpt_13: "curated into pro and anti sides of three contested topics (U.S. immigration enforcement, Trump coverage,"
+    note: >-
+      预印本，未经同行评审。excerpt_8 至 10 来自全文 PDF（arxiv.org/pdf/2607.17356，工具副本时间 unknown）。
+      δ 是 Cliff's delta（排序效应量），不是对数观看差。抓取工具称采集用美国默认地区设置，本单未读到原句，不写进论断。
+
+  - key: simmons2011falsepositive
+    type: PAPER
+    url: https://pubmed.ncbi.nlm.nih.gov/22006061/
+    title: "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant"
+    published: 2011-11   # Psychological Science 22(11), 1359–1366，DOI 10.1177/0956797611417632
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "flexibility in data collection, analysis, and reporting dramatically increases actual false-positive rates."
+    excerpt_2: "In many cases, a researcher is more likely to falsely find evidence that an effect exists than to correctly find evidence that it does not."
+    excerpt_3: "We present computer simulations and a pair of actual experiments that demonstrate how unacceptably easy it is to accumulate"
+
+  # ---------- 平台对"限流"与推荐资格的说明 ----------
+  - key: ig2021sheddinglight
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/shedding-more-light-on-how-instagram-works
+    title: "Shedding More Light on How Instagram Works"
+    published: 2021-06-08   # Adam Mosseri；页首注明 2023-05-31 更新，指向更新的说明（即 mosseri2023ranking）
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "People often accuse us of \"shadowbanning\" or silencing them."
+    excerpt_2: "It's a broad term that people use to describe many different experiences they have on Instagram."
+    excerpt_3: "We can't promise you that you'll consistently reach the same amount of people when you post."
+    excerpt_4: "We're developing better in-app notifications so people know in the moment why, for instance, their post was taken down."
+    note: 本单抓取的页面中未见"不推荐违反推荐准则的帖子"的原句；推荐资格的说明用 ig_recs_eligibility。
+
+  - key: ig_recs_eligibility
+    type: PLATFORM_DOC
+    url: https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators
+    title: "What Creators Need To Know About Instagram Recommendations"
+    published: 2022-08-30   # 页面注明 2023-04-25 更新；Instagram 创作者博客
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "You can visit Account Status by tapping into Settings, tapping Account, and then tapping Account Status."
+    excerpt_2: "can still be distributed normally to your followers"
+    excerpt_3: "you can request a re-review in Account Status"
+    excerpt_4: "none of your content will be recommended for a period of time"
+    note: 本单抓取的页面中未见恢复推荐资格所需的时间。
+
+  - key: tc2022accountstatus
+    type: CASE
+    url: https://techcrunch.com/2022/12/07/instagrams-new-transparency-tools-will-tell-you-if-your-content-is-ineligible-to-be-recommended/
+    title: "Instagram's new transparency tools will tell you if your content is ineligible to be recommended"
+    published: 2022-12-07   # TechCrunch，Aisha Malik
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "can see a sample of content or components of your profile that may go against Instagram’s Recommendations Guidelines."
+    excerpt_2: "From there, you can edit or delete posts that go against the company’s guidelines."
+    excerpt_3: "introducing the ability to disagree with our decision so our review team can take another look."
+    excerpt_4: "We're expanding Account Status so professional accounts can understand if their content may be eligible."
+
+  # ---------- 具体的"玄学"：平台负责人的表态与第三方统计 ----------
+  - key: smt2025hashtags
+    type: CASE
+    url: https://www.socialmediatoday.com/news/instagrams-implementing-new-limits-on-hashtag-use/808309/
+    title: "Instagram Implements New Limits on Hashtag Use"   # 按页面 URL 与检索结果整理，未逐字核对 <title>
+    published: 2025-12-18   # Social Media Today，Andrew Hutchinson
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "Instagram will gradually update the number of hashtags that you can include in a caption for a reel or post to five."
+    excerpt_2: "using fewer (up to 5) more targeted hashtags, rather than many generic ones"
+    excerpt_3: "In February this year, in a talk about Instagram, Mosseri said that hashtags \"don't work\" to increase reach."
+    excerpt_4: "a great way to let people know what a post is about and connect posts."
+    excerpt_5: "three hashtags in the most recent experiment."
+    note: >-
+      媒体转述 Instagram 的通知与 Mosseri 的话；excerpt_2 是 Instagram 通知里关于"可改善内容表现与用户体验"的半句（抓取工具转述其后半句为 can improve content performance，
+      本单未读到后半句原文，论断只写"Instagram 称用更少、更有针对性的标签"）。
+
+  - key: hootsuite2022hashtags
+    type: CASE
+    url: https://blog.hootsuite.com/social-media-updates/instagram/hashtags-dont-affect-reach/
+    title: "Instagram executive suggests hashtags don’t affect reach"
+    published: 2022-03-22   # Hootsuite 博客，Leah Golob；转述 Mosseri 在快拍中的回答
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "They do help us to understand what a post is about"
+    excerpt_2: "I wouldn't try to think of hashtags as a way to get more distribution"
+
+  - key: petapixel2025linkinbio
+    type: CASE
+    url: https://petapixel.com/2025/07/25/link-in-bio-rumor-not-true-says-instagram-chief/
+    title: "'Link in Bio' Rumor Not True, Says Instagram Chief"
+    published: 2025-07-25   # PetaPixel，Matt Growcoot；转述 Mosseri 的 Instagram 帖子
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "You're more than welcome to say 'link in bio', it will not affect your reach one way or the other"
+
+  - key: om2026caption
+    type: CASE
+    url: https://onlinemarketing.de/social-media-marketing/instagram-chef-caption-mythos
+    title: "Instagram-Chef räumt mit Caption-Mythos auf"
+    published: 2026-06-16   # OnlineMarketing.de，Niklas Lewanczik；抓取工具称出处是 Mosseri 的广播频道，本单未登记原句
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "There's a myth floating around that editing your caption after you post will tank your reach or reset the algorithm."
+    excerpt_2: "We don't reset anything, so if you spot a typo, just fix it."
+    note: 标题为页面 H1。
+
+  - key: buffer2026besttime
+    type: CASE
+    url: https://buffer.com/resources/best-time-to-post-on-tiktok
+    title: "The Best Time to Post on TikTok in 2026: New Data from 7M Posts"
+    published: 2026-09-14   # Buffer 博客，Kirsti Lang
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "the median engagement rate across 7.1 million posts published through Buffer"
+    excerpt_2: "There isn't one 'magic' best time to post on TikTok for every creator."
+    excerpt_3: "Use our findings as a starting point, then compare them with your own analytics."
+    note: 页面未写帖子的时间范围与互动率的算法；最佳时段的数值只在图片里，本单不登记具体时段。
+
+  - key: buffer2025frequency
+    type: CASE
+    url: https://buffer.com/resources/how-often-should-you-post-on-tiktok/
+    title: "How Often Should You Post on TikTok in 2026? Data From 11 Million+ Posts"
+    published: 2025-10-08   # Buffer 博客，Kirsti Lang；分析者为 Buffer 数据科学家 Julian Winternheimer（抓取工具转述）
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "11.4 million TikTok posts from over 150,000 accounts."
+    excerpt_2: "Julian uncovered this with a fixed-effects regression model, which compares each account to itself over time."
+    excerpt_3: "11+ posts → get up to 34% more views per post"
+    excerpt_4: "the median views per post stay pretty flat no matter how much you post."
+    excerpt_5: "Posting more frequently doesn't necessarily raise the floor, but it does raise the ceiling."
+    excerpt_6: "Posting more helps — but mostly because it increases your chances of getting lucky."
+    note: >-
+      标题取自检索结果（写"2026"）；抓取工具读到的页面标题写"2027"，可能是更新时改了年份。excerpt_5 原文 ceiling 一词为粗体。
+      各频率组的中位数与 90 分位只在表格中，本单未读到表格原文，不登记具体数值。观察性分析，不是随机实验。
