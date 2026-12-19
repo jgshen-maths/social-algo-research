@@ -976,6 +976,8 @@ claims:
   status: active
   sources:
   - weng2014predicting
+  conflicts_with:
+  - C-WO12-01
 - id: C-WO08-03
   wo: WO-08
   statement: "TikTok 官方（2020）称：只按个性化与相关性优化，有让推荐内容越来越同质的风险；用户有时会刷到与其表达过的兴趣看似无关的视频，这是推荐方法中重要且有意的组成部分，用来让用户偶然发现新的内容类别、新的创作者与新的观点。"
@@ -1624,6 +1626,139 @@ claims:
   status: active
   sources:
   - akpinar2017valuable
+- id: C-WO12-01
+  wo: WO-12
+  statement: Szabo 与 Huberman（CACM 2010，Digg 与 YouTube）：早期与后期对数流行度强线性相关，YouTube 约 5 天后相关系数 0.92，Digg 第 5 个 digg hour 0.98、第 12 个 0.993（原文时间单位，非钟表小时）；10% 精度 Digg 约 2 小时、YouTube 约 10 天。只迁移"预测力取决于观察时间占内容寿命的比例"。
+  evidence: PAPER
+  status: active
+  sources:
+  - szabo2010predicting
+  conflicts_with:
+  - C-WO08-02
+- id: C-WO12-02
+  wo: WO-12
+  statement: Martin 等（WWW 2016，2015-02 含链接推文 8.52 亿条、5,100 万用户）：最好的模型只解释级联规模不到一半的方差；加入发布者过往成功 R² 升到 0.42 与 0.48，只用内容特征 R² 远低于 0.05；作者认为高可预测性需要同质系统与完美事前知识，质量估计的小不确定也大幅收紧上限。只迁移"事前预测有上限"。
+  evidence: PAPER
+  status: active
+  sources:
+  - martin2016limits
+- id: C-WO12-03
+  wo: WO-12
+  statement: Salganik、Dodds 与 Watts（Science 2006，14,341 名参与者的人工音乐市场）：社会影响越强，成功的不平等与不可预测性都越高；最好的歌很少很差、最差的很少很好，其他任何结果都可能出现。
+  evidence: PAPER
+  status: active
+  sources:
+  - salganik2006unpredictability
+- id: C-WO12-04
+  wo: WO-12
+  statement: Hofman、Sharma 与 Watts（Science 2017）：评估预测的做法要更标准化；复杂社会系统中预测精度的理论上限要更清楚地刻画以设定预期；预测精度与可解释性互补而非替代。
+  evidence: PAPER
+  status: active
+  sources:
+  - hofman2017prediction
+- id: C-WO12-05
+  wo: WO-12
+  statement: Chen、Nikolov 与 Shah（arXiv 1302.3639）潜在来源模型在 2012-06 Twitter 趋势与非趋势各 500 个的平衡样本上，79% 的情形早于 Twitter 趋势列表发现趋势，平均提前 1 小时 26 分，真阳性率 95%、假阳性率 4%；比率不迁移，真实候选流的精确率按基础比例重算。
+  evidence: PAPER
+  status: active
+  sources:
+  - chen2013latent
+- id: C-WO12-06
+  wo: WO-12
+  statement: Rizoiu 等（WWW 2017，13,000 多条 YouTube 视频）HIP 把外部推广与观看联系起来，能找出高病毒潜力视频与推广几乎没有作用的视频；预测误差比只用流行度历史平均低 28.6%（据抓取工具转述以已知推广计划为前提，未读到原句）。只迁移"同一推广对不同内容作用差别很大"。
+  evidence: PAPER
+  status: active
+  sources:
+  - rizoiu2017hip
+- id: C-WO12-07
+  wo: WO-12
+  statement: Lee 等（arXiv 2507.19863，2025-07，SMP-Video 4,500 名用户 6,000 条 TikTok 视频）：流行度预测存在预测漂移，用历史数据训练的模型很快退化。只迁移"历史校准的预测会随时间失效"，与 C-WO04-19 一致。
+  evidence: PAPER
+  status: active
+  sources:
+  - lee2025drift
+- id: C-WO12-08
+  wo: WO-12
+  statement: TikTok 商务帮助中心（2026-07 更新）：Creative Center 按行业显示热门话题标签，可按行业或时间范围筛选，可看趋势线、相关视频、受众洞察、地区热度与相关话题标签；抓取的两页中未见热度计算方法、更新频率与数据来源。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_trends_help
+  - tiktok_creativecenter_help
+- id: C-WO12-09
+  wo: WO-12
+  statement: TikTok Newsroom（2024-03-13）：Creator Search Insights 显示常被搜索的话题，可筛选"内容缺口"（常被搜索但相关视频不多），有热度分或推荐话题标签，只在部分地区开放；搜索价值也计入创作者奖励计划。抓取页未见创作者自己视频的搜索表现。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024searchinsights
+- id: C-WO12-10
+  wo: WO-12
+  statement: TechCrunch（2023-04-14）报道 Instagram 为 Reels 增加热门音频与话题标签入口，创作者能看到热门歌曲与每段音频的使用次数；排序方法与开放市场未写，本单未检索到官方说明。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2023reelstrends
+- id: C-WO12-11
+  wo: WO-12
+  statement: Meta 开发者文档 Instagram Media Insights：用于计算指标的数据最多延迟 48 小时；指标最多保存 2 年；快拍指标只在 24 小时内可取；只报告自然互动。接口取数做 24 小时预判可能取到不完整的数。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metaig_mediainsights
+- id: C-WO12-12
+  wo: WO-12
+  statement: 第三方工具 Fivetran 文档：TikTok Insights API 视频指标有 24–48 小时延迟，近期变化最多两天才进入接入数据；非 TikTok 官方说明。
+  evidence: CASE
+  status: active
+  sources:
+  - fivetran_tiktok_latency
+- id: C-WO12-13
+  wo: WO-12
+  statement: AdNews（2026-04-15）报道 Publicis Groupe APAC 与 TikTok 白皮书：澳大利亚 TikTok 趋势寿命中位数 3 天，55.9% 在一个工作周内消失；另称 27% 两周后仍有热度（地区范围未写明）。与 C-WO08-18 同一白皮书，证据不独立，方法未公开。
+  evidence: CASE
+  status: active
+  sources:
+  - adnews2026trends
+- id: C-WO12-14
+  wo: WO-12
+  statement: Hootsuite 博客（2025-03-19）单账号两周前后对比：第 2 周加入早期互动动作（私信 5–10 位朋友并在快拍分享），覆盖约为第 1 周的 3 倍（平均 18 增至 60.6），但图片也有调整；只作"前后对比不能证实早期动作"的例子。
+  evidence: CASE
+  status: active
+  sources:
+  - hootsuite2025early
+- id: C-WO12-15
+  wo: WO-12
+  statement: 推演 A（分支过程级联，4 个种子）：前 1、2、6、24、48 小时计数解释最终对数规模的 R² 约 0.16–0.27、0.22–0.33、0.43–0.50、0.81–0.83、0.93–0.94；完全知道扩散系数时事前 R² 约 0.53–0.56，估计噪声 0.05 时 0.49–0.51、0.15 时 0.32–0.40；按 24 小时选前 20% 精确率约 0.73–0.77，按 1 小时约 0.31–0.43；代际延迟 24 小时时 24 小时 R² 约 0.64–0.68。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO12-16
+  wo: WO-12
+  statement: 推演 B：寿命中位数 3 天、累计 10% 时发现，制作延迟 0.5、1、2、3 天后平均剩约 57%、37%–38%、19%、11% 的关注（7 天中位数时约 74%、61%、42%、30%）；真阳性 95%、假阳性 4% 的探测器在趋势占候选 50%、5%、1%、0.1% 时精确率约 0.96、0.56、0.19、0.02（贝叶斯算术）。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO12-17
+  wo: WO-12
+  statement: 推演 C（4 个种子）：24 小时占 7 天比例从 0.50 变为 0.25 时，固定数值门槛召回率从约 0.80–0.82 降到 0.35–0.41，滚动百分位门槛过渡期约 0.54–0.58、换完窗口后约 0.79–0.82；不改版时两者不变。下降幅度由设定决定，只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO12-18
+  wo: WO-12
+  statement: 2026 年两平台上，发布满 24 小时观看数在本账号"本条与之前 59 条"中的百分位，对"7 天观看进入同一窗口前 20%"的 AUC >= 0.75，且高于满 2 小时的百分位。检验路径：S-01（与 C-WO08-22 同一预测目标）。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - szabo2010predicting
+- id: C-WO12-19
+  wo: WO-12
+  statement: TikTok 上按 Creator Search Insights"内容缺口"话题做的视频，比同期自有选题视频的 28 天与 7 天观看之比更高，后台列出搜索来源时搜索占比也更高。检验路径：S-03。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - tiktok2024searchinsights
 conflicts:
 - id: X-001
   claims:
@@ -1681,3 +1816,10 @@ conflicts:
   ruling: C-WO09-02（Tellis 等 2019，YouTube 视频广告两项现场研究）发现品牌名出现得早、时间长、持续出现降低分享；C-WO11-08（Akpinar 与 Berger 2017，Unruly 广告与三项实验）发现品牌作为情节一部分的情绪广告既提高分享又改善品牌结果，让品牌融入情绪诉求不减少分享。两者操作的品牌变量不同：前者是品牌名在画面中的出现时点、时长与连续性（露出方式），后者是品牌在故事里是否扮演角色（编码为品牌融入程度）；一条品牌融入的广告可以出现得晚、时间短、间断出现。Teixeira 等 2014（C-WO11-09）发现品牌之后的娱乐与购买意向正相关，与"品牌和内容连在一起"的方向一致。没有证据表明其中一项的测量有误。三者都是 2013 年前后的长视频广告，都不是 2026 年的短视频推荐流。
   decided_in: WO-11
   outcome: 两条都保留，限定品牌变量：C-WO09-02 只用于品牌名的出现时点、时长与连续性，C-WO11-08 只用于品牌在情节里的角色；不把"融入情节"读成"早出现、长时间出现"，也不把"露出降低分享"读成"品牌融入降低分享"。两平台上的作用按 WO-11 S-03 检验：随机分配"融入情节"与"片尾附加"，并记录标识出现总秒数，两组出现时长相差超过 3 秒时结果归于露出方式。
+- id: X-009
+  claims:
+  - C-WO12-01
+  - C-WO08-02
+  ruling: C-WO12-01（Szabo 与 Huberman 2010，Digg 与 YouTube）发现早期与后期对数流行度强线性相关，Digg 前两小时、YouTube 跟踪 10 天即可较准确预测；C-WO08-02（Weng 等 2014，Twitter 话题标签）发现早期流行度不是好的预测因子，社群结构特征更强。两者的预测目标与观察时点不同：前者是同一条内容在固定时刻之后的计数，观察窗已覆盖内容寿命的相当一部分（Digg 内容很快过时）；后者是在只看到少量早期推文时区分哪个话题会成功，观察到的只是寿命的开头。推演 A（C-WO12-15）给出同一形状：早期计数的 R² 随观察时间占寿命的比例上升，1 小时很低、24 小时较高，代际延迟变长时同样 24 小时的 R² 下降。没有证据表明其中一项的测量有误；两者都不是 2026 年的 TikTok 与 Instagram。
+  decided_in: WO-12
+  outcome: 两条都保留，限定观察时点：C-WO12-01 只用于观察窗已覆盖内容寿命相当一部分时的计数预测（如 24 小时计数预测 7 天），C-WO08-02 只用于只看到最早少量采纳者时的成功分类；不把"早期计数强相关"读成"首小时就能判断"，也不把"早期流行度不是好的预测因子"读成"24 小时计数没有用"。两平台上按 WO-12 S-01 同时记录 2 小时与 24 小时百分位，分别报告区分力。
