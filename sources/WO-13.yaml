@@ -116,7 +116,7 @@ sources:
     excerpt: "Shadow banning consists for an online social network in limiting the visibility of some of its users"
     excerpt_2: "limitations are bugs, as claimed by Twitter"
     excerpt_3: "We show that hypothesis i) is statistically unlikely with regards to the data we collected."
-    excerpt_4: "crawl more than 2.5 million"
+    excerpt_4: "gathering occurrences of visibility limitations on user profiles (we crawl more than 2.5 million of them"
     excerpt_5: "The percentage of banned users in populations ranges from 0.50% for DEPUTEES, to 2.34% for RANDOM"
     excerpt_6: "A user having at least one banned neighbor has nearly 4 times more chances of being banned."
     excerpt_7: "bans appear as clusters in certain areas typically referred to as communities"
@@ -270,6 +270,7 @@ sources:
     excerpt_4: "the median views per post stay pretty flat no matter how much you post."
     excerpt_5: "Posting more frequently doesn't necessarily raise the floor, but it does raise the ceiling."
     excerpt_6: "Posting more helps — but mostly because it increases your chances of getting lucky."
+    excerpt_7: "Compared to just posting once per week, TikTokers who post:"
     note: >-
       标题取自检索结果（写"2026"）；抓取工具读到的页面标题写"2027"，可能是更新时改了年份。excerpt_5 原文 ceiling 一词为粗体。
-      各频率组的中位数与 90 分位只在表格中，本单未读到表格原文，不登记具体数值。观察性分析，不是随机实验。
+      各频率组的中位数与 90 分位只在表格中，本单未读到表格原文，不登记具体数值；表格首列表头为 Weekly Posts（抓取工具核对）。观察性分析，不是随机实验。
