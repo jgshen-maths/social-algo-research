@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WO-11 公域爆款到长期心智转化</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--muted:#5b636b;--line:#dcdfe3;--accent:#2f5fa7;
+--good:#1a7f37;--warn:#9a6700;--bad:#cf222e;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--card:#1e2227;--ink:#e6e8ea;--muted:#a0a7ae;
+--line:#353b42;--accent:#7aa7e8;--good:#4cc26a;--warn:#e0b341;--bad:#ff6b6b;--chip:#2a3036}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}h4,h5{font-size:15px;margin:14px 0 4px}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav.top a{background:var(--chip);padding:3px 10px;
+border-radius:999px;text-decoration:none;font-size:13px}
+.bar{height:14px;background:var(--chip);border-radius:7px;overflow:hidden;margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.stage{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--muted)}.card .v{font-size:26px;font-weight:600;margin:2px 0}
+.card .d{font-size:13px;color:var(--muted)}.red{color:var(--bad)!important}.ok{color:var(--good)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--chip)}
+.lv{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--chip);white-space:nowrap}
+.lv-SPECULATION{color:var(--warn)}.lv-PAPER{color:var(--good)}
+.cid,.sid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent)}
+.cite{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;
+background:var(--card);color:var(--ink)}.filters input{min-width:220px}
+ol.actions li{margin-bottom:8px}details summary{cursor:pointer;color:var(--accent)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--chip);padding:0 3px;border-radius:3px}
+pre{background:var(--chip);padding:10px;overflow-x:auto}
+.report li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← 返回看板</a></p><h1>WO-11 公域爆款到长期心智转化</h1><div class="tablewrap"><table class="small"><tr><th>wo_id</th><td>WO-11</td></tr><tr><th>title</th><td>公域爆款到长期心智转化</td></tr><tr><th>stage</th><td>stage-3</td></tr><tr><th>date</th><td>2026-12-19</td></tr><tr><th>platforms</th><td>TikTok, Instagram</td></tr><tr><th>segments</th><td>SEG-CREATOR, SEG-CONVERSER, SEG-SHARER, SEG-SEEKER, SEG-LOYALIST, SEG-DRIFTER</td></tr><tr><th>sims</th><td>sims/wo11_mindshare.py</td></tr><tr><th>requires_sim</th><td>True</td></tr></table></div><div class="report"><h3>1. 核心机制与模型拆解</h3>
+<p>本单回答一个问题：推荐流里的一次爆发，能不能变成长期留在观看者心里的东西。"心智"在本单只指能测量的结果：关注之后的持续观看与主页访问、对品牌或系列的回忆、对品牌的评价与后续行为。分四层看：</p>
+<ul>
+<li><strong>爆发层</strong>：一次爆款会不会给账号留下持续的观看增量，增量持续多久；
+</li>
+<li><strong>关系层</strong>：爆款带来的关注值多少，"关注"本身会不会改变态度与行为；
+</li>
+<li><strong>内容层</strong>：什么样的内容既被分享、又留下品牌或系列的记忆；
+</li>
+<li><strong>测量层</strong>：重复接触怎样排布、怎样测量心智才不被选择偏差骗。
+</li></ul>
+<p><strong>伦理边界</strong>：SCOPE_CONTRACT 的 out_of_scope 列有"空泛运营鸡汤：无机制、无指标、无失效条件的经验口号"与"黑产刷量教程：虚假账号、机器流量、买粉买赞、规避平台风控或反作弊的具体操作"。本单不写诱导关注的话术、互关或买粉；"关注我看下集"一类的号召可能落在 TikTok 的欺骗或操纵互动规则（C-WO03-10）与 Instagram 的互动诱饵规则（C-WO03-11、C-WO09-16）内，第 4 章的连载只用题材延续与合集，不在文案里请人关注。回忆问卷只问创作者自己的粉丝，写明是调查，不收集个人信息。</p>
+<p>已有论断按编号引用，不重复登记：TikTok 推荐流观看中约一成来自已关注账号（C-WO02-11）；TikTok 称粉丝数与过往爆款不是推荐的直接因素（C-WO01-02、C-WO07-15）；Instagram Reels 多数内容来自未关注账号（C-WO08-05），Reels 同时给粉丝与非粉丝（C-WO07-16）；爆款之后的衰减与回归均值（C-WO04-08、C-WO04-17）；品牌出现方式与分享（C-WO09-02）；后台可见指标（C-WO03-12、C-WO05-12、C-WO05-13）；付费合作标签（C-WO09-17）。</p>
+<h4>1.1 爆款之后：增量多为一过性</h4>
+<ul>
+<li id="C-WO11-01"><span class="cid">C-WO11-01</span><span class="lv lv-PAPER">PAPER</span> Sangiorgio 等（arXiv 2407.13549，2024）用贝叶斯结构时间序列模型分析 2018 至 2023 年四种欧洲语言、一千多家新闻媒体在 Facebook 与 YouTube 上的内容：多数爆发没有显著提高之后的互动，也很少带来持续增长；爆发的作用通常取决于爆发前的互动走势，并常把走势反转过来：在持续增长之后出现的爆发是这段增长的最后一次冲高，之后注意力下降，突发新闻引起的爆发则会重新激活关注；作用出现得越快，消退得越快，约 50% 的情形里作用在第一周内消失或根本没有出现。 <span class="cite">@sangiorgio2024viral</span>
+<ul>
+<li>可迁移性假设：对象是新闻媒体账号，平台是 Facebook 与 YouTube，不是 2026 年 TikTok 与 Instagram 上的创作者。只迁移两个方向："爆发多为一过性"与"爆发前的走势决定爆发后看起来是升还是降"；后者正是第 4 章 S-01 要用对称窗口与安慰剂比较的原因（推演 A，C-WO11-18）。
+</li></ul>
+</li>
+<li id="C-WO11-02"><span class="cid">C-WO11-02</span><span class="lv lv-PAPER">PAPER</span> Schafer 等（PACM HCI 2025-05）用 TikTok 痕迹数据与访谈，研究参与"回顾自己哪条视频爆过"这一趋势的创作者：大规模的注意力暴涨对创作者有显著、多样且持久的影响，包括短期内观看增加、更多发布相似内容与回应他人内容的视频，以及创作者对自己、平台与受众的看法改变。 <span class="cite">@schafer2025blowup</span>
+<ul>
+<li>限定：摘要说的"持久影响"是创作者自身的行为与认知，观看增量摘要写的是"短期"；样本量与观察期本单未读到（全文抓取失败）。
+</li></ul>
+</li>
+<li id="C-WO11-03"><span class="cid">C-WO11-03</span><span class="lv lv-PAPER">PAPER</span> Guinaudeau、Munger 与 Votta（Computational Communication Research 2022）抓取截至 2020-10-06 的 11,546 个账号的 1,998,642 条 TikTok 视频：TikTok 上前 20% 的视频拿走 75.76% 的观看；作者的假设 H2 是"粉丝数与平均观看的关系在 TikTok 上弱于 YouTube"，但这一差别对样本重组不稳健。 <span class="cite">@guinaudeau2022fifteen</span>
+<ul>
+<li>可迁移性假设：2020 年的政治类账号截面数据，不测量同一账号观看的时间延续。只迁移"账号内观看高度集中在少数视频"：对单个账号，爆款是常态分布的尾部，不是基线的变化。
+</li></ul>
+</li></ul>
+<h4>1.2 关注不等于心智</h4>
+<ul>
+<li id="C-WO11-04"><span class="cid">C-WO11-04</span><span class="lv lv-PAPER">PAPER</span> John、Emrich、Gupta 与 Norton（Journal of Marketing Research 2017）用五项实验（合计 N &gt; 14,000）检验"在 Facebook 上点赞一个品牌主页，会不会让人更喜欢这个品牌"：品牌态度与购买由消费者对品牌原有的喜爱预测，无论消费者何时、是否点赞都一样；只是点赞这个动作对态度与购买没有正向的一阶作用，点赞更像是原有喜爱的结果；作者同时指出，让一个人点赞品牌可能提高其朋友尝试这个品牌的意愿（实验 3 是与化妆品品牌 Grace Choi 合作的现场实验）。 <span class="cite">@john2017liking</span>
+<ul>
+<li>可迁移性假设：2010 年代 Facebook 品牌主页的"赞"，不是 2026 年短视频平台的"关注"。只迁移"关注是好感的结果而不是原因，关注本身不改变态度"的方向。
+</li></ul>
+</li>
+<li id="C-WO11-05"><span class="cid">C-WO11-05</span><span class="lv lv-PAPER">PAPER</span> Mochon、Johnson、Schwartz 与 Ariely（Journal of Marketing Research 2017，据杜兰大学 2017-03-02 新闻稿）与健康计划 Discovery Vitality 合作：随机邀请一部分新客户点赞其 Facebook 主页，四个月内两组的健康积分没有差别；之后付费向点赞组每周展示两条帖子、持续两个月，这一组的积分比对照组多 8%；作者推测是付费帖子更可能真正到达客户。 <span class="cite">@mochon2017likes</span>
+<ul>
+<li>可迁移性假设：结果变量是健康行为积分，不是购买或品牌回忆；平台是 Facebook。只迁移"关注本身不改变行为，真正起作用的是关注之后的持续接触，而关注并不保证接触"的方向。在 TikTok 上推荐流观看约一成来自关注（C-WO02-11），"关注之后持续接触"需要单独测量（第 4 章 S-02、S-05）。
+</li></ul>
+</li>
+<li id="C-WO11-06"><span class="cid">C-WO11-06</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Meta 开发者文档"Instagram Media Insights"写明 follows 是"关注你专业账号的 Instagram 用户数"，profile_visits 是主页被访问的次数，profile_activity 是看了帖子后在主页上的操作数；指标表把这三项的适用媒体列为帖子与快拍，reach、views、shares 另列 Reels。TikTok Creator Academy 的分析说明页写明可在 7 天与 28 天之间切换查看主页访问，粉丝页显示粉丝活跃时段与相对上一周期的粉丝增长。 <span class="cite">@metaig_mediainsights</span> <span class="cite">@tiktok_analytics_intro</span>
+<ul>
+<li>含义：本单抓取的页面中未见 Instagram 接口里 Reels 的 follows 与 profile_visits，也未见 TikTok 按单条视频的新增粉丝与新老观看者（与 C-WO05-13 一致）。"一条爆款带来多少关注"在 Reels 与 TikTok 上只能用账号层粉丝净变化手动记录（第 4 章 S-05），应用内洞察是否另有显示未核对。
+</li></ul>
+</li>
+<li id="C-WO11-07"><span class="cid">C-WO11-07</span><span class="lv lv-CASE">CASE</span> t3n（2026-06-30）报道 Mosseri 在 Threads 上发布的关于 Instagram 洞察的视频，引述他的话"你们最该关注的不是帖子的覆盖"；文章作者概括关键在于人们是否分享、收藏或转发这些短视频，并把"未连接覆盖"解释为现有粉丝之外的覆盖。 <span class="cite">@t3n2026mosseri</span>
+<ul>
+<li>限定：只有第一句是 Mosseri 的话，且是德文转述；后两句是媒体概括。含义：Instagram 负责人本人不把覆盖当作成功的主指标，与 C-WO11-01 的方向一致。
+</li></ul>
+</li></ul>
+<h4>1.3 内容怎样留下品牌与记忆</h4>
+<ul>
+<li id="C-WO11-08"><span class="cid">C-WO11-08</span><span class="lv lv-PAPER">PAPER</span> Akpinar 与 Berger（Journal of Marketing Research 2017）用病毒广告追踪平台 Unruly 上的数百条广告与三项实验发现：情绪诉求（剧情、氛围、音乐等）更容易被分享，信息诉求则提高品牌评价与购买；品牌作为情节一部分出现的情绪广告（"品牌融入"）既提高分享，又改善品牌相关结果；让品牌成为情绪诉求的一部分并不减少分享。 <span class="cite">@akpinar2017valuable</span> {conflicts: C-WO09-02}
+<ul>
+<li>可迁移性假设：2013 年前后的长视频广告，品牌方投放。只迁移"品牌在情节里扮演角色，比单纯露出，更能兼顾分享与品牌结果"的方向。与 C-WO09-02（Tellis 等：品牌名出现得早、时间长、持续出现降低分享）的分歧见裁决 X-008：前者的变量是品牌在故事里的角色，后者是品牌名在画面里的出现时点与时长。
+</li></ul>
+</li>
+<li id="C-WO11-09"><span class="cid">C-WO11-09</span><span class="lv lv-PAPER">PAPER</span> Teixeira、Picard 与 el Kaliouby（Marketing Science 2014）在 82 条广告的大规模网络面部表情追踪现场研究中，把观看兴趣作为内生变量估计娱乐程度对购买的作用：娱乐程度与购买意向呈倒 U 形关系；把娱乐分成品牌出现之前与之后两部分时，品牌之后的娱乐与购买意向正相关，品牌之前的娱乐则不相关。 <span class="cite">@teixeira2014entertain</span>
+<ul>
+<li>可迁移性假设：结果变量是自评购买意向，广告是传统视频广告。只迁移"娱乐越多不一定越好，娱乐要和品牌连在一起才对品牌有用"的方向；短视频前几秒的留人钩子如果与品牌或系列无关，按这一方向对品牌没有帮助。
+</li></ul>
+</li>
+<li id="C-WO11-10"><span class="cid">C-WO11-10</span><span class="lv lv-PAPER">PAPER</span> Chiossi 等（CHI 2023）做了一项 60 人的组间实验：在执行一项需要记住待办意图的任务时，中途刷 TikTok 的条件显著降低了完成表现，刷 Twitter、YouTube 与不做任何事的条件没有类似作用。 <span class="cite">@chiossi2023shortform</span>
+<ul>
+<li>可迁移性假设：实验室里的前瞻记忆任务，样本小。只迁移"刷短视频流之后，记住'稍后要去做某事'的能力下降"的方向：视频里的"稍后去搜某某"之类号召，对刷完一长串视频的观看者可能记不住；本单不据此给出量级。
+</li></ul>
+</li></ul>
+<h4>1.4 重复、间隔与遗忘</h4>
+<ul>
+<li id="C-WO11-11"><span class="cid">C-WO11-11</span><span class="lv lv-PAPER">PAPER</span> Sahni（Quantitative Marketing and Economics 2015）用线上现场实验构造曝光次数与间隔都有外生变化的个体数据：广告显著提高从广告主处购买的可能性，且这一提高延续到之后的购买时机；存在间隔效应：同一产品的广告分散开比集中在一起更能提高购买可能性，即使分散意味着把部分广告挪离购买时机；传统的商誉存量模型被拒绝，作者提出基于记忆的广告模型。 <span class="cite">@sahni2015spacing</span>
+<ul>
+<li>可迁移性假设：线上广告的现场实验，不是短视频推荐流里的自然内容。只迁移"同样次数的接触，间隔开比集中更利于后续行为"的方向；推演 B（C-WO11-19）只用这一方向。
+</li></ul>
+</li>
+<li id="C-WO11-12"><span class="cid">C-WO11-12</span><span class="lv lv-PAPER">PAPER</span> Murre 与 Dros（PLOS ONE 2015）用节省法复现了 Ebbinghaus 1880 年的遗忘曲线：一名被试花 70 小时学习词表，并在 20 分钟、1 小时、9 小时、1 天、2 天或 31 天后重新学习，结果与原始数据相似；曲线并不完全平滑，在 24 小时处很可能有一次向上的跳动。 <span class="cite">@murre2015ebbinghaus</span>
+<ul>
+<li>可迁移性假设：单一被试、无意义音节的记忆，不是品牌或内容记忆。只迁移"遗忘先快后慢"的形状，作为推演 B 用单调衰减模型的依据。
+</li></ul>
+</li>
+<li id="C-WO11-13"><span class="cid">C-WO11-13</span><span class="lv lv-PAPER">PAPER</span> Sethuraman、Tellis 与 Briesch（Journal of Marketing Research 2011）对 1960 至 2008 年 56 项研究中 751 个短期与 402 个长期品牌广告弹性做元分析：短期广告弹性平均为 0.12，长期为 0.24，都明显低于早先元分析的估计；广告弹性随时间下降；耐用品高于非耐用品，产品生命周期早期高于成熟期。 <span class="cite">@sethuraman2011elasticity</span>
+<ul>
+<li>可迁移性假设：传统媒体广告对销量的弹性，不是短视频内容对心智的作用。只迁移量级背景："长期作用大约是短期的两倍，但两者都小"，不把 0.24 用作任何短视频策略的预期值。
+</li></ul>
+</li></ul>
+<h4>1.5 测量：心智的作用只能靠随机留出</h4>
+<ul>
+<li id="C-WO11-14"><span class="cid">C-WO11-14</span><span class="lv lv-PAPER">PAPER</span> Gordon、Zettelmeyer、Bhargava 与 Chapsky（Marketing Science 2019）用 Facebook 上 15 项美国广告实验（5 亿个用户—实验观测、16 亿次广告展示）比较观察性方法与随机对照：观察性方法常常得不到与随机实验相同的结果，总体上高估广告作用，有时也明显低估；一半的研究里，观察性方法估计的购买提升百分比与实验结果相差三倍。 <span class="cite">@gordon2019comparison</span>
+<ul>
+<li>可迁移性假设：2015 年前后的 Facebook 广告与购买转化。只迁移"按是否看过来比较会严重偏离真实作用，且多数偏高"的方向，不迁移三倍这一倍数；推演 C（C-WO11-20）给出偏差来自"推荐与投放更常送给原本就亲近的人"的形状。
+</li></ul>
+</li>
+<li id="C-WO11-15"><span class="cid">C-WO11-15</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> TikTok 广告帮助中心"About TikTok Brand Lift Studies"（页面标注 2026-09 更新）写明：TikTok 从广告系列的部分目标受众中建立两个随机组，曝光组看到推广内容、控制组看不到；用问卷与统计方法衡量认知度与广告回忆等指标；Brand Lift 研究只能由客户经理设置，建议向客户经理提供近期广告系列编号，以确保控制组没有看过推广内容。 <span class="cite">@tiktok_brandlift</span>
+<ul>
+<li>限定：本单抓取的页面中未见最低预算、最低覆盖与问卷时点。含义：TikTok 的随机留出只对付费推广开放，且要经客户经理，自然内容与小账号用不上。
+</li></ul>
+</li>
+<li id="C-WO11-16"><span class="cid">C-WO11-16</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Meta 开发者文档"Lift Study"写明：Facebook 把广告受众随机分配到测试组或控制组，控制组按设定的留出比例不看到广告；研究结束后计算测试组与控制组的差别。 <span class="cite">@meta_liftstudies</span>
+<ul>
+<li>限定：抓取工具报告该页称 Conversion Lift 目前访问受限、需联系 Meta 代表，且该页未提到 Brand Lift；本单未检索到 Meta 关于 Instagram 品牌回忆研究的可抓取官方说明。
+</li></ul>
+</li></ul>
+<h4>1.6 连载工具</h4>
+<ul>
+<li id="C-WO11-17"><span class="cid">C-WO11-17</span><span class="lv lv-CASE">CASE</span> Social Media Today（2021-03-29）报道 TikTok 推出合集（Playlists）功能：用户可以把视频按主题归入合集，合集显示在主页上供访客查看；TikTok 确认当时在企业与创作者账号中测试；每条视频同一时间只能放进一个合集。 <span class="cite">@smt2021playlists</span>
+<ul>
+<li>限定：文章没有 TikTok 关于功能目的的说明，也没有合集对观看或关注作用的数据；本单抓取的页面中未见 Instagram 的同类合集说明。
+</li></ul>
+</li></ul>
+<h4>1.7 推演与待检验的机制（SPECULATION）</h4>
+<ul>
+<li id="C-WO11-18"><span class="cid">C-WO11-18</span><span class="lv lv-SPECULATION">SPECULATION</span> 账号的观看有延续几条视频的"高位时段"时，拿爆款后的观看与远期基线比，会把"本来就在高位"当作"爆款抬升了基线"（仿真 sims/wo11_mindshare.py 推演 A，每个账号 4,000 条视频，潜在状态 AR(1) 延续系数 0.7，爆款为对数观看 99 分位以上，每个种子 30 个账号，4 个随机种子）：爆款没有任何因果作用时，"爆款后 10 条 − 爆款前第 11 至 40 条"的对数差约 0.24–0.25，"爆款后 10 条 − 爆款前紧邻 10 条"约 −0.02 至 0.02；延续系数为 0 时两者都接近 0；爆款每次观看带来 0.003 个关注、每条新视频送达 10% 粉丝、新粉丝观看意愿为老粉丝一半时，粉丝通道使之后每条观看的对数只提高约 0.003。把爆款门槛改为 95 分位（S-01 的取值）时，远期基线差约 0.13–0.19，对称窗口约 0.01–0.05（2 个种子，每个种子 10 个账号），形状不变。只报告形状：粉丝通道的大小是设定的算术结果，它与"推荐流中来自关注的观看占比"同向（C-WO02-11 约一成），不是发现。
+<ul>
+<li>与 C-WO04-17 的关系：C-WO04-17 推演的是"爆款后的观看相对爆款本身的回落"（回归均值），本条推演的是"爆款后的观看相对爆款前的基线"在潜在状态有延续时的估计口径；两条合起来的形状是：爆款后变低是正常回落，爆款后比很久以前高也可能只是高位时段。
+</li></ul>
+</li>
+<li id="C-WO11-19"><span class="cid">C-WO11-19</span><span class="lv lv-SPECULATION">SPECULATION</span> 记忆巩固的幅度取决于接触时已经忘了多少时，同样 3 次接触，间隔排布（第 0、7、14 天）在相同"距末次接触天数"下的回忆高于集中排布（第 0、0.1、0.2 天），且间隔越长差别越大（推演 B，指数遗忘，初始稳定度 4 天，间隔收益参数 1.0）：距末次接触 1、7、28 天的可提取度，集中约 0.79、0.19、0.001，间隔约 0.92、0.55、0.09；间隔收益参数为 0 时两者相同。只报告形状：间隔是否有收益由参数设定决定，仿真只说明"比较间隔与集中时要在相同距末次接触天数下测"，否则间隔组"最后一次接触更近"会混进来。本单不设计账号内的间隔实验（每组 30 个话题、每个话题 3 条，按每周 3 条需一年以上），C-WO11-11 是这一方向唯一的实证依据。
+</li>
+<li id="C-WO11-20"><span class="cid">C-WO11-20</span><span class="lv lv-SPECULATION">SPECULATION</span> 推荐与投放更常把内容送给原本就亲近的人时，"看过的人 vs 没看过的人"的回忆差远大于真实作用，随机留出不受这一偏差影响（推演 C，每个种子 10 万名用户，亲近度对曝光的作用 1.5、对回忆的作用 1.2，曝光的真实作用为对数几率 0.3，留出比例 30%，4 个随机种子）：看过与没看过的回忆率差约 26.2–26.8 个百分点，对被送达者的真实作用约 6.0 个百分点，随机留出的差除以送达率（约 0.33）约 4.9–6.2 个百分点；亲近度不影响曝光时，前者约 4.2–4.7，与真实作用约 4.6 一致。只报告形状：偏差的大小由亲近度的两个作用参数决定，不是对两平台的估计。
+</li>
+<li id="C-WO11-21"><span class="cid">C-WO11-21</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 2026 年的 TikTok 与 Instagram 上，紧接着发布与上一条同题材的连载（标注集数，TikTok 一侧放入同一合集，文案不请人关注），比发布事先排好的不同题材，下一条视频的粉丝侧观看占比更高（Instagram：粉丝覆盖占比 C-WO05-12；TikTok：流量来源中主页与关注页两类之和的占比 C-WO03-12）（C-WO11-05"持续接触才起作用"与 C-WO11-17 合集工具的方向）。检验路径：S-02。 <span class="cite">@mochon2017likes</span>
+</li>
+<li id="C-WO11-22"><span class="cid">C-WO11-22</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 2026 年的 TikTok 与 Instagram 上，品牌或固定系列标识作为情节的一部分出现，比只在片尾附加，不降低每千次观看分享数，并提高 7 天后粉丝的回忆（C-WO11-08 的方向迁移到短视频；与 C-WO09-02 的分歧按 X-008 限定为"控制出现时长后比较角色"）。检验路径：S-03。 <span class="cite">@akpinar2017valuable</span>
+</li></ul>
+<h3>2. TikTok 与 Instagram 差异对比表</h3>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>TikTok</th><th>Instagram</th><th>依据</th></tr></thead><tbody>
+<tr><td>关注在分发中的分量</td><td>推荐流观看约一成来自已关注账号；粉丝数不是推荐的直接因素</td><td>Reels 多数内容来自未关注账号；Reels 同时给粉丝与非粉丝，Trial Reels 先只给非粉丝</td><td>C-WO02-11, C-WO07-15, C-WO08-05, C-WO07-16</td></tr>
+<tr><td>账号内观看集中度</td><td>前 20% 的视频拿走约 76% 的观看（2020 年政治类账号）</td><td>本单未检索到同类测量</td><td>C-WO11-03</td></tr>
+<tr><td>关注与主页访问指标</td><td>主页访问可看 7 天与 28 天汇总；粉丝增长相对上一周期；说明页未见按单条视频的新增粉丝</td><td>接口里 follows、profile_visits 只列帖子与快拍，Reels 未见；覆盖可按粉丝与非粉丝拆分</td><td>C-WO11-06, C-WO05-12, C-WO05-13</td></tr>
+<tr><td>连载工具</td><td>合集（Playlists）显示在主页，每条视频只能进一个合集</td><td>本单抓取的页面中未见同类合集说明</td><td>C-WO11-17</td></tr>
+<tr><td>平台负责人对覆盖的说法</td><td>本单未检索到</td><td>Mosseri：最该关注的不是覆盖</td><td>C-WO11-07</td></tr>
+<tr><td>品牌回忆的随机留出</td><td>Brand Lift：随机曝光组与控制组，问卷测认知与回忆，只能由客户经理设置</td><td>Lift Study：随机测试组与留出组；Conversion Lift 访问受限，Brand Lift 本单未检索到官方说明</td><td>C-WO11-15, C-WO11-16</td></tr>
+<tr><td>诱导关注的规则边界</td><td>欺骗或操纵以增加粉丝的内容不进入 For You</td><td>明确索取互动的内容不推荐；互动诱饵降权</td><td>C-WO03-10, C-WO03-11, C-WO09-16</td></tr>
+</tbody></table></div>
+<h3>3. 按细分人群的分化表现</h3>
+<p>人群 ID 为 SEGMENT_ENUM.yaml version 1 锁定的 6 类（门槛为设计取值，未校准）。本单不引用 SEG-DRIFTER 的占比。"数据层"一栏注明来自个体层（自愿捐赠数据）、创作者汇总代理还是手动记录。本单的证据都不是按这 6 类人群测量的，表中的对应是机制上的预期；SEG-LOYALIST 的锁定定义是个体层的"28 天内来自已关注账号的观看占比 &gt;= 30%"，创作者后台只能看到粉丝侧覆盖或非 For You 来源的汇总。</p>
+<div class="tablewrap"><table><thead><tr><th>人群</th><th>在"爆款到心智"中的角色</th><th>对应论断</th><th>创作者能看到的信号</th><th>数据层</th></tr></thead><tbody>
+<tr><td>SEG-DRIFTER 推荐流漫游者</td><td>爆款观看的主体；看过不等于记住，刷流后的待办记忆更弱；关注后多数观看仍来自推荐流</td><td>C-WO11-01, C-WO11-10, C-WO02-11</td><td>非粉丝覆盖占比（Instagram）、For You 占比（TikTok）</td><td>汇总代理</td></tr>
+<tr><td>SEG-LOYALIST 关注圈层者</td><td>"心智"最可能留存的一类；连载与持续接触的直接对象；也是快拍回忆问卷的主要回答者，结果偏向这一类</td><td>C-WO11-05, C-WO11-21, C-WO11-22</td><td>粉丝覆盖占比（Instagram）、主页与关注页来源占比（TikTok）、快拍问卷回答</td><td>汇总代理加手动记录</td></tr>
+<tr><td>SEG-SHARER 私域转发者</td><td>情绪与品牌融入的内容同时被分享与记住时，分享把内容带给认识的人；本单没有按这一类测量回忆的证据</td><td>C-WO11-08, C-WO09-02</td><td>每千次观看分享数</td><td>汇总代理</td></tr>
+<tr><td>SEG-SEEKER 搜索求知者</td><td>锁定定义是站内搜索；"记住后去搜"是心智的一种表现，但本单没有搜索量随内容变化的证据，未测量</td><td>C-WO11-10（方向）</td><td>未测量</td><td>未测量</td></tr>
+<tr><td>SEG-CONVERSER 评论对话者</td><td>爆款评论区的写作者；本单没有证据说明评论者比只看的人留下更多回忆，未测量</td><td>C-WO11-02（方向）</td><td>未测量</td><td>未测量</td></tr>
+<tr><td>SEG-CREATOR 创作发布者</td><td>爆发后更多发布相似内容与回应内容；连载、品牌融入与留出测量的执行者</td><td>C-WO11-02, C-WO11-17</td><td>自己的发布记录与随机分组表</td><td>手动记录</td></tr>
+</tbody></table></div>
+<h3>4. 可验证实操策略与失效边界</h3>
+<ul>
+<li id="S-01"><span class="sid">S-01</span> 爆款前后的对称窗口与安慰剂比较（对应 C-WO11-01、C-WO11-03、C-WO11-18，H1）
+<ul>
+<li>做法：事先写定爆款的定义：一条视频发布满 7 天时的观看数，超过本账号此前 50 条视频 7 天观看数的 95 分位（只用这条视频之前的数据计算）。每条视频都在发布满 7 天时记录一次观看数（固定这一时刻）。每出现一次爆款，记录爆款前紧邻 10 条与爆款后紧邻 10 条的 7 天观看数；记录爆款发布当天与第 7 天同一时刻的账号粉丝数（手动）；Instagram 另记两段各 10 条的粉丝覆盖占比，TikTok 另记流量来源中主页与关注页两类之和的占比（S-02 的口径）。不把爆款后的观看与"很久以前的基线"比较。
+</li>
+<li>验证指标：对称差 D = 爆款后 10 条对数观看的中位数 − 爆款前 10 条对数观看的中位数。安慰剂分布：对本账号每一条非爆款视频（前后各 10 条都存在且窗口里没有爆款），按同样方法算 D_j。判定：至少 3 次爆款的 D 都高于安慰剂分布的 95 分位，判为"爆款抬升了之后的基线"，推翻 H1 在本账号的适用；D 落在安慰剂 5 至 95 分位之间，与"没有持续增量"一致；其余情形记为"未定"。粉丝侧占比按同样的前后差与安慰剂比较，单独报告。
+</li>
+<li>失效条件：按 95 分位的定义，平均约每 20 条视频出现一次爆款，凑齐 3 次按每周 3 条约需 20 周，达不到的账号只记录、不判定；存档少于 50 条时不定义爆款；非爆款视频少于 100 条时安慰剂分布不稳定，不下结论；两次爆款相隔不足 20 条时这两次都不进入判定；爆款前后发布频率或题材改变时记录改变日期，这次爆款单独列出；平台在窗口内改版推荐或后台时以变更日为界；推演 A 显示，拿爆款后与远期基线比在账号有高位时段时会显示约 0.24 的假性抬升，这种比较一律不进入判定。
+</li></ul>
+</li>
+<li id="S-02"><span class="sid">S-02</span> 下一条是否连载的按视频随机对照（对应 C-WO11-05、C-WO11-17、C-WO11-21，H2）
+<ul>
+<li>做法：实验开始前写好一张"不同题材"清单。每条视频发布后、下一条发布前抛硬币决定下一条：处理组发同题材的连载（标题标注集数；TikTok 一侧把两条放入同一合集）；对照组从清单里按顺序取下一个不同题材。连载的标题与文案不请人关注，不说"关注看下集"（C-WO03-10、C-WO03-11）。下一条发布满 7 天时记录：Instagram 的粉丝覆盖与总覆盖、TikTok 的流量来源各类占比、7 天观看数；TikTok 另记账号层 7 天主页访问。
+</li>
+<li>验证指标：主指标是下一条视频的粉丝侧占比（Instagram：粉丝覆盖 / 总覆盖；TikTok：流量来源中主页与关注页两类之和的占比，搜索、声音等其他来源不计入，后台没有单列关注页时只用主页，并在结果中写明），两组之差（处理组 − 对照组）按视频重抽样 bootstrap 95% 区间。下限 &gt; 0 支持 C-WO11-21；上限 &lt; 0 推翻；区间完全落在 ±0.03 内同样推翻（无差别）。这一判定要求半宽不超过 0.03：单条视频粉丝侧占比的标准差应先用本账号存档估计，没有存档时以 0.1 作示意值，此时每组约需 85 条（2 ×（1.96 × 0.1 / 0.03）²），每组 30 条时半宽约 0.05，因此每次判定都写出半宽，半宽大于 0.03 且区间跨 0 时记为"未定"。辅助指标：7 天观看数的对数差，下限低于 −0.2 时，即使主指标支持，也判为"连载用覆盖换了粉丝侧占比"，结果中写明，由创作者权衡。
+</li>
+<li>失效条件：每组少于 30 条不下结论，按每周 3 条约需 20 周；对照题材不是事先写好的清单而是临时挑选时，结果作废；相邻两条视频的分组会互相影响（上一条是连载时下一条的粉丝侧占比可能也偏高），按"上一条是否连载"分层报告；TikTok 的流量来源分类在记录期内改变时以变更日为界；本策略检验的是"连载对下一条"的短期作用，不说明 30 天后的回访或回忆。
+</li></ul>
+</li>
+<li id="S-03"><span class="sid">S-03</span> 品牌或系列标识"融入情节"与"片尾附加"的按视频随机对照（对应 C-WO11-08、C-WO11-09、C-WO11-22、C-WO09-02、X-008，H5）
+<ul>
+<li>做法：适用于有品牌合作或固定系列名称的账号；品牌合作内容两组都按平台要求加付费合作标签（C-WO09-17）。每条含该标识的视频在拍摄前抛硬币：处理组让标识成为情节的一部分（例如产品在第一个场景里被使用、系列名称在开场画面出现并在过程中被说到一次）；对照组情节里不出现，只在片尾附加 2 秒标识卡。两组时长差不超过 2 秒，选题不因分组改变；每条记录标识在画面中出现的总秒数与首次出现的秒数。主指标在两平台都记：发布满 7 天时的分享数与观看数。回忆只在 Instagram 测：发布后第 7 天发一条快拍问卷"上周这条视频里出现的是哪个品牌（系列）？"，4 个选项（1 个正确、3 个同类干扰）加"没看过"；用快拍里当时提供的测验或投票贴纸（本单未核对 Instagram 关于这类贴纸的官方说明），没有可用贴纸时改用问题框收集文字回答，按事先写好的规则判对错。
+</li>
+<li>验证指标：每千次观看分享数的对数差（处理组 − 对照组）bootstrap 95% 区间：下限 &gt; −0.1 支持"融入不降低分享"；上限 &lt; −0.1 推翻。回忆率 = 答对人数 /（回答人数 − 选"没看过"人数），两组之差的 bootstrap 区间：下限 &gt; 0 支持 C-WO11-22 的第二部分；上限 &lt; 0 推翻；随机猜测的基准是 25%，对照组回忆率不高于 30% 时说明问卷本身区分不了，判"不适用"。
+</li>
+<li>失效条件：每组少于 30 条不下结论；单条问卷有效回答少于 50 个时这条不进入回忆指标；两组标识出现总秒数的中位数相差超过 3 秒时，结果归于"出现时长"而不是"情节角色"（这是 C-WO09-02 的变量，X-008）；快拍问卷的回答者是自愿作答的粉丝，结果只代表这类人（偏向 SEG-LOYALIST），回答前回看视频会使回忆率偏高，两组同样偏高；本单未核对 TikTok 一侧的同类问卷工具，TikTok 只检验分享。
+</li></ul>
+</li>
+<li id="S-04"><span class="sid">S-04</span> 心智的作用只用随机留出估计（对应 C-WO11-14、C-WO11-15、C-WO11-16、C-WO11-20，H4）
+<ul>
+<li>做法：付费推广或品牌合作投放需要说明"提高了回忆、认知或评价"时，只用平台的随机分组研究：TikTok 由客户经理设置 Brand Lift，并按页面建议提供近期广告系列编号；Meta 一侧的 Conversion Lift 访问受限，需联系 Meta 代表。不用"看过的人与没看过的人"的问卷或后台对比来给出作用大小；已有这种对比的，只作描述，并标注"偏差方向多为向上"。做不了随机留出的小账号，不报告心智作用的大小，只报告 S-03 的组间差。
+</li>
+<li>验证指标：报告随机研究的点估计与 95% 区间，并同时报告控制组的基线回忆率；区间下限 &gt; 0 才写"提高了回忆"，区间跨 0 写"未定"。同一次投放若同时有观察性对比，记录"观察性估计 / 随机估计"的比值；累计至少 3 次投放时，比值中位数 &gt; 1.5 支持 H4，比值中位数落在 0.67 至 1.5 之间则推翻 H4 在本账号投放上的适用。
+</li>
+<li>失效条件：控制组在研究期间看到同一品牌的其他投放或自然内容时，差值偏小，结果中写明；预算或覆盖太小使区间半宽超过点估计时记为"未定"；问卷测的是投放期内的短期回忆，不等于长期心智，长期作用的量级只能参照 C-WO11-13 的背景，不作推断；平台研究的方法细节不公开，结果只作这一次投放的估计。
+</li></ul>
+</li>
+<li id="S-05"><span class="sid">S-05</span> 关注转化的统一口径（对应 C-WO11-04、C-WO11-05、C-WO11-06、C-WO11-18）
+<ul>
+<li>做法：每条内容按平台能取到的口径记录。Instagram 帖子与快拍：接口的 follows 与 profile_visits，以及非粉丝覆盖；Reels：接口说明里未见 follows，改为发布前与发布满 24 小时同一时刻的账号粉丝数之差（手动），注明是账号层。TikTok：发布前与发布满 24 小时的账号粉丝数之差（手动）与 7 天主页访问汇总。统一换算成"每千次非粉丝覆盖（TikTok 用每千次 For You 观看）带来的新增关注"。
+</li>
+<li>验证指标：对 S-01 定义的每次爆款，算它的每千次关注率与本账号此前 50 条非爆款视频每千次关注率中位数的对数比，按爆款重抽样 bootstrap 95% 区间：至少 5 次爆款且区间上限 &lt; 0，判为"爆款每次覆盖带来的关注更少"，与推演 A 设定的"新粉丝匹配度更低"同向；下限 &gt; 0 则相反，推演 A 的这一设定在本账号不成立；其余记为"未定"。
+</li>
+<li>失效条件：账号层粉丝净变化包含同一 24 小时内其他内容带来的关注与取关，24 小时内发了两条以上内容时这一天不记录；粉丝数显示经过取整（例如 1.2 万）时改用后台的精确数，没有精确数的账号不适用；关注率高不等于留下心智（C-WO11-04、C-WO11-05），这一指标只用于比较不同内容的转化效率，不作为心智的结果；平台改变关注计数或接口字段时以变更日为界。
+</li></ul>
+</li></ul>
+<h3>5. 可溯源文献与出处</h3>
+<ul>
+<li><span class="cite">@sangiorgio2024viral</span> Sangiorgio 等（arXiv 2407.13549，2024）：Evaluating the effect of viral news on social media engagement
+</li>
+<li><span class="cite">@schafer2025blowup</span> Schafer 等（PACM HCI 2025）：'I Blow Up': Understanding TikTok Users' Reactions to Sudden Social Media Attention
+</li>
+<li><span class="cite">@guinaudeau2022fifteen</span> Guinaudeau, Munger, Votta（Computational Communication Research 2022）：Fifteen Seconds of Fame: TikTok and the Supply Side of Social Video
+</li>
+<li><span class="cite">@john2017liking</span> John, Emrich, Gupta, Norton（Journal of Marketing Research 2017）：Does "Liking" Lead to Loving? The Impact of Joining a Brand's Social Network on Marketing Outcomes
+</li>
+<li><span class="cite">@mochon2017likes</span> Mochon, Johnson, Schwartz, Ariely（Journal of Marketing Research 2017）：What Are Likes Worth? A Facebook Page Field Experiment（杜兰大学新闻稿）
+</li>
+<li><span class="cite">@metaig_mediainsights</span> Meta 开发者文档：Instagram Media Insights
+</li>
+<li><span class="cite">@tiktok_analytics_intro</span> TikTok Creator Academy：分析工具介绍
+</li>
+<li><span class="cite">@t3n2026mosseri</span> t3n（2026-06-30）：Du bewertest deine Reels falsch: Was Instagram-Chef Mosseri wirklich wichtig findet
+</li>
+<li><span class="cite">@akpinar2017valuable</span> Akpinar, Berger（Journal of Marketing Research 2017）：Valuable Virality
+</li>
+<li><span class="cite">@teixeira2014entertain</span> Teixeira, Picard, el Kaliouby（Marketing Science 2014）：Why, When, and How Much to Entertain Consumers in Advertisements? A Web-Based Facial Tracking Field Study
+</li>
+<li><span class="cite">@chiossi2023shortform</span> Chiossi 等（CHI 2023）：Short-Form Videos Degrade Our Capacity to Retain Intentions
+</li>
+<li><span class="cite">@sahni2015spacing</span> Sahni（Quantitative Marketing and Economics 2015）：Effect of temporal spacing between advertising exposures
+</li>
+<li><span class="cite">@murre2015ebbinghaus</span> Murre, Dros（PLOS ONE 2015）：Replication and Analysis of Ebbinghaus' Forgetting Curve
+</li>
+<li><span class="cite">@sethuraman2011elasticity</span> Sethuraman, Tellis, Briesch（Journal of Marketing Research 2011）：How Well Does Advertising Work?
+</li>
+<li><span class="cite">@gordon2019comparison</span> Gordon, Zettelmeyer, Bhargava, Chapsky（Marketing Science 2019）：A Comparison of Approaches to Advertising Measurement
+</li>
+<li><span class="cite">@tiktok_brandlift</span> TikTok 广告帮助中心（2026-09 更新）：About TikTok Brand Lift Studies
+</li>
+<li><span class="cite">@meta_liftstudies</span> Meta 开发者文档：Lift Study
+</li>
+<li><span class="cite">@smt2021playlists</span> Social Media Today（2021-03-29）：TikTok Launches New 'Playlists' Feature to Group Clips into Themed Collections
+</li></ul></div>
+</main>
+</body>
+</html>

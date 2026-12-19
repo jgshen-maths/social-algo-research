@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-19",
   "repo_head_note": "评分基于生成时工作区的文件；看板与评分随每轮 PR 重跑刷新。",
   "metrics": {
     "progress": {
-      "done": 12,
+      "done": 13,
       "total": 17,
-      "ratio": 0.7059,
+      "ratio": 0.7647,
       "doing": [],
       "blocked": [],
-      "next_todo": "WO-11",
+      "next_todo": "WO-12",
       "by_stage": [
         {
           "stage": "阶段 0：工程基建",
@@ -28,7 +28,7 @@
         },
         {
           "stage": "阶段 3：影响策略与高粘性互动工程",
-          "done": 3,
+          "done": 4,
           "total": 4
         },
         {
@@ -39,17 +39,17 @@
       ]
     },
     "evidence": {
-      "total_claims": 207,
+      "total_claims": 229,
       "counts": {
-        "PAPER": 91,
-        "PLATFORM_DOC": 45,
-        "CASE": 24,
-        "SPECULATION": 47
+        "PAPER": 103,
+        "PLATFORM_DOC": 48,
+        "CASE": 26,
+        "SPECULATION": 52
       },
       "ratios": {
-        "PAPER": 0.4396,
-        "PLATFORM_DOC": 0.2174,
-        "CASE": 0.1159,
+        "PAPER": 0.4498,
+        "PLATFORM_DOC": 0.2096,
+        "CASE": 0.1135,
         "SPECULATION": 0.2271
       },
       "speculation_ratio": 0.2271,
@@ -57,34 +57,34 @@
       "speculation_flag": false,
       "flagged_reports": [],
       "status_counts": {
-        "active": 205,
+        "active": 227,
         "contested": 1,
         "superseded": 1
       },
-      "report_claims_total": 207,
+      "report_claims_total": 229,
       "ledger_only": [],
       "report_only": []
     },
     "citations": {
-      "entries": 181,
-      "offline_compliant": 181,
+      "entries": 199,
+      "offline_compliant": 199,
       "offline_compliance_rate": 1.0,
-      "keys_used": 180,
-      "keys_used_registered": 180,
+      "keys_used": 198,
+      "keys_used_registered": 198,
       "keys_registered_rate": 1.0,
       "problems": [],
       "online": null,
       "note": "离线核对率只说明登记字段（URL、标题、抓取日期、原文摘录）齐全合规，不等于文献真实存在；真实存在率由 GitHub Actions 的在线验真给出。"
     },
     "strategy_sim": {
-      "strategies": 52,
-      "strategies_complete": 52,
+      "strategies": 57,
+      "strategies_complete": 57,
       "strategy_coverage": 1.0,
-      "strategies_with_claim_refs": 51,
+      "strategies_with_claim_refs": 56,
       "sims_ran": true,
       "sim_error": "",
-      "sim_tests": 135,
-      "sim_passed": 135,
+      "sim_tests": 142,
+      "sim_passed": 142,
       "sim_pass_rate": 1.0,
       "sim_by_wo": {
         "WO-00": {
@@ -152,6 +152,12 @@
           "passed": 9,
           "failed": 0,
           "skipped": 0
+        },
+        "WO-11": {
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
         }
       },
       "reports_with_sims": [
@@ -164,14 +170,15 @@
         "WO-07",
         "WO-08",
         "WO-09",
-        "WO-10"
+        "WO-10",
+        "WO-11"
       ]
     },
     "conflicts": {
-      "total": 7,
-      "resolved": 7,
+      "total": 8,
+      "resolved": 8,
       "unresolved_entries": 0,
-      "declared_pairs": 7,
+      "declared_pairs": 8,
       "unresolved_pairs": [],
       "unresolved": 0,
       "rulings": [
@@ -236,6 +243,15 @@
             "C-WO10-10"
           ],
           "decided_in": "WO-10",
+          "resolved": true
+        },
+        {
+          "id": "X-008",
+          "claims": [
+            "C-WO11-08",
+            "C-WO09-02"
+          ],
+          "decided_in": "WO-11",
           "resolved": true
         }
       ]
@@ -541,6 +557,36 @@
       },
       "sim_pass_rate": 1.0,
       "citations_used": 22
+    },
+    {
+      "wo": "WO-11",
+      "title": "公域爆款到长期心智转化",
+      "stage": "stage-3",
+      "date": "2026-12-19",
+      "claims": 22,
+      "levels": {
+        "PAPER": 12,
+        "PLATFORM_DOC": 3,
+        "CASE": 2,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.2273,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo11_mindshare.py"
+      ],
+      "sim_tests": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 18
     }
   ],
   "latest_stage": "stage-3",
@@ -604,6 +650,36 @@
       "sid": "S-05",
       "headline": "评论指标的统一口径：每千次观看的非创作者新评论数，比较时同时报告规模校正（对应 C-WO10-11、C-WO10-21、C-WO10-22，H3）",
       "practice": "每条视频发布满 7 天时记录观看数、点赞数、评论总数、创作者本人回复条数与其回复下的再回复条数。主口径是 S-01 定义的每千次观看非创作者新评论数。账号存档满 50 条后，在本平台内用 log(非创作者新评论数 + 1) 对 log(点赞数 + 1) 回归，得到本账号的弹性；比较两组视频时，同时报告\"每千次观看的总作用\"与\"控制点赞后的系数\"。不把评论 / 点赞比在 TikTok 与 Instagram 之间比较，也不在点赞数相差一个数量级以上的视频之间比较。"
+    },
+    {
+      "wo": "WO-11",
+      "sid": "S-01",
+      "headline": "爆款前后的对称窗口与安慰剂比较（对应 C-WO11-01、C-WO11-03、C-WO11-18，H1）",
+      "practice": "事先写定爆款的定义：一条视频发布满 7 天时的观看数，超过本账号此前 50 条视频 7 天观看数的 95 分位（只用这条视频之前的数据计算）。每条视频都在发布满 7 天时记录一次观看数（固定这一时刻）。每出现一次爆款，记录爆款前紧邻 10 条与爆款后紧邻 10 条的 7 天观看数；记录爆款发布当天与第 7 天同一时刻的账号粉丝数（手动）；Instagram 另记两段各 10 条的粉丝覆盖占比，TikTok 另记流量来源中主页与关注页两类之和的占比（S-02 的口径）。不把爆款后的观看与\"很久以前的基线\"比较。"
+    },
+    {
+      "wo": "WO-11",
+      "sid": "S-02",
+      "headline": "下一条是否连载的按视频随机对照（对应 C-WO11-05、C-WO11-17、C-WO11-21，H2）",
+      "practice": "实验开始前写好一张\"不同题材\"清单。每条视频发布后、下一条发布前抛硬币决定下一条：处理组发同题材的连载（标题标注集数；TikTok 一侧把两条放入同一合集）；对照组从清单里按顺序取下一个不同题材。连载的标题与文案不请人关注，不说\"关注看下集\"（C-WO03-10、C-WO03-11）。下一条发布满 7 天时记录：Instagram 的粉丝覆盖与总覆盖、TikTok 的流量来源各类占比、7 天观看数；TikTok 另记账号层 7 天主页访问。"
+    },
+    {
+      "wo": "WO-11",
+      "sid": "S-03",
+      "headline": "品牌或系列标识\"融入情节\"与\"片尾附加\"的按视频随机对照（对应 C-WO11-08、C-WO11-09、C-WO11-22、C-WO09-02、X-008，H5）",
+      "practice": "适用于有品牌合作或固定系列名称的账号；品牌合作内容两组都按平台要求加付费合作标签（C-WO09-17）。每条含该标识的视频在拍摄前抛硬币：处理组让标识成为情节的一部分（例如产品在第一个场景里被使用、系列名称在开场画面出现并在过程中被说到一次）；对照组情节里不出现，只在片尾附加 2 秒标识卡。两组时长差不超过 2 秒，选题不因分组改变；每条记录标识在画面中出现的总秒数与首次出现的秒数。主指标在两平台都记：发布满 7 天时的分享数与观看数。回忆只在 Instagram 测：发布后第 7 天发一条快拍问卷\"上周这条视频里出现的是哪个品牌（系列）？\"，4 个选项（1 个正确、3 个同类干扰）加\"没看过\"；用快拍里当时提供的测验或投票贴纸（本单未核对 Instagram 关于这类贴纸的官方说明），没有可用贴纸时改用问题框收集文字回答，按事先写好的规则判对错。"
+    },
+    {
+      "wo": "WO-11",
+      "sid": "S-04",
+      "headline": "心智的作用只用随机留出估计（对应 C-WO11-14、C-WO11-15、C-WO11-16、C-WO11-20，H4）",
+      "practice": "付费推广或品牌合作投放需要说明\"提高了回忆、认知或评价\"时，只用平台的随机分组研究：TikTok 由客户经理设置 Brand Lift，并按页面建议提供近期广告系列编号；Meta 一侧的 Conversion Lift 访问受限，需联系 Meta 代表。不用\"看过的人与没看过的人\"的问卷或后台对比来给出作用大小；已有这种对比的，只作描述，并标注\"偏差方向多为向上\"。做不了随机留出的小账号，不报告心智作用的大小，只报告 S-03 的组间差。"
+    },
+    {
+      "wo": "WO-11",
+      "sid": "S-05",
+      "headline": "关注转化的统一口径（对应 C-WO11-04、C-WO11-05、C-WO11-06、C-WO11-18）",
+      "practice": "每条内容按平台能取到的口径记录。Instagram 帖子与快拍：接口的 follows 与 profile_visits，以及非粉丝覆盖；Reels：接口说明里未见 follows，改为发布前与发布满 24 小时同一时刻的账号粉丝数之差（手动），注明是账号层。TikTok：发布前与发布满 24 小时的账号粉丝数之差（手动）与 7 天主页访问汇总。统一换算成\"每千次非粉丝覆盖（TikTok 用每千次 For You 观看）带来的新增关注\"。"
     }
   ],
   "gates": {
@@ -698,7 +774,7 @@
     },
     {
       "wo": "WO-11",
-      "status": "TODO",
+      "status": "DONE",
       "title": "公域爆款到长期心智转化 · 阶段末跨单账本复核 [STAGE_TAG: stage-3]",
       "stage_heading": "阶段 3：影响策略与高粘性互动工程"
     },
