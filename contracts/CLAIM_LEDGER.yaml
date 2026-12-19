@@ -1759,6 +1759,185 @@ claims:
   status: active
   sources:
   - tiktok2024searchinsights
+- id: C-WO13-01
+  wo: WO-13
+  statement: Eslami 等（CHI 2016，40 名 Facebook 用户实验室访谈）归纳出 10 种动态消息筛选的民间理论，用户按自己的理论制定做法。只迁移"没有官方解释时用户自己形成理论并改做法"。
+  evidence: PAPER
+  status: active
+  sources:
+  - eslami2016folk
+- id: C-WO13-02
+  wo: WO-13
+  statement: Karizat 等（CSCW 2021，15 名美国 TikTok 用户访谈）：受访者认为算法主动压制与边缘化身份相关的内容，作者提出身份过滤器理论；受访者改变行为来塑造算法里的身份。是受访者看法，不是对平台的测量。
+  evidence: PAPER
+  status: active
+  sources:
+  - karizat2021folk
+- id: C-WO13-03
+  wo: WO-13
+  statement: Bishop（NMS 2019，美妆 vlogger 民族志）把算法八卦定义为社群形成的关于推荐算法的理论与策略；八卦有生产性，推动"频繁上传"之类做法。只迁移"做法口耳相传、未经检验即被采用"。
+  evidence: PAPER
+  status: active
+  sources:
+  - bishop2019gossip
+- id: C-WO13-04
+  wo: WO-13
+  statement: Cotter（NMS 2019，Instagram 网红线上讨论主题分析）：网红追求影响力像一场围绕算法"规则"的游戏，理解借用了社群中关于真实性与创业的说法。
+  evidence: PAPER
+  status: active
+  sources:
+  - cotter2019visibility
+- id: C-WO13-05
+  wo: WO-13
+  statement: Delmonaco 等（CSCW 2024，质性问卷与访谈）：边缘化群体用户集体形成并检验关于限流的民间理论，作者称为协作式算法调查；摘要未写样本量与具体方法。
+  evidence: PAPER
+  status: active
+  sources:
+  - delmonaco2024shadowban
+- id: C-WO13-06
+  wo: WO-13
+  statement: Kojah 等（PACM HCI GROUP 2025，8 名边缘化群体创作者，日记研究 7 人、访谈 8 人）：受访者用停更 2–4 天、每隔几个月交叉发布 Reels 等办法应对限流，也有人说不知道这些办法有用还是迷信；作者认为算法不透明与模糊造成经济不稳定。办法是受访者说法，不是测量。
+  evidence: PAPER
+  status: active
+  sources:
+  - kojah2025dialing
+- id: C-WO13-07
+  wo: WO-13
+  statement: CDT 2022-04-26 报告：对 1,000 多名美国社交媒体用户的代表性调查中近十分之一认为自己被限流过；按各平台用户计 Facebook 8.1%、Twitter 4.1%、Instagram 3.8%、TikTok 3.2%；测的是相信，不是发生。
+  evidence: CASE
+  status: active
+  sources:
+  - cdt2022shadowban
+- id: C-WO13-08
+  wo: WO-13
+  statement: Le Merrer 等（arXiv 2012.05101v2，Twitter，爬取 250 多万个账号主页）：Twitter 所说"限制是程序错误"在统计上不太可能；各人群被限流比例 0.50%（DEPUTEES）至 2.34%（RANDOM）；有被限流邻居的用户被限流的机会高近 4 倍，成簇出现（相关，非传染证明）。只迁移"限流在某些平台上可测且非均匀随机"。
+  evidence: PAPER
+  status: active
+  sources:
+  - lemerrer2021shadowban
+  conflicts_with:
+  - C-WO13-09
+- id: C-WO13-09
+  wo: WO-13
+  statement: Ibrahim 与 Girmay（arXiv 2607.17356，2026-04-03 至 28，67 个账号、2,753 条 TikTok 视频、556,946 个小时观测，三个政治话题）：汇总小时快照时覆盖差距 p < 10^-140，按账号分析后消失，未发现中等以上压制，可排除 |δ| > 0.49 与 0.51（Cliff's delta）；反对立场每次观看互动更多；表面差距来自伪重复与混杂；方法不能区分算法降权与受众行为。预印本。
+  evidence: PAPER
+  status: active
+  sources:
+  - ibrahim2026visibility
+  conflicts_with:
+  - C-WO13-08
+- id: C-WO13-10
+  wo: WO-13
+  statement: Instagram 官方博客（Mosseri，2021-06-08，2023-05-31 更新）：人们常指责 Instagram 限流，这是描述许多不同经历的宽泛说法；Instagram 不能保证每次发帖触达同样多的人；在开发应用内通知说明帖子为何被删除。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2021sheddinglight
+- id: C-WO13-11
+  wo: WO-13
+  statement: Instagram 创作者博客（2022-08-30，2023-04-25 更新）：设置 → 账号 → Account Status 可查推荐资格；违反推荐准则的内容仍正常分发给粉丝，只是尽量不推荐给非粉丝；可在 Account Status 申请复审；反复违规时一段时间内所有内容都不被推荐。入口见 C-WO04-06，本条只登记粉丝侧正常与复审两点。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig_recs_eligibility
+- id: C-WO13-12
+  wo: WO-13
+  statement: TechCrunch 2022-12-07：Instagram 扩展 Account Status，内容不符合推荐资格时创作者能看到可能违反推荐准则的内容样本或主页组成部分，可编辑或删除，并可提出异议请审核团队复查。
+  evidence: CASE
+  status: active
+  sources:
+  - tc2022accountstatus
+- id: C-WO13-13
+  wo: WO-13
+  statement: Social Media Today 2025-12-18：Instagram 逐步把每条 Reels 或帖子文案可用的话题标签改为 5 个（最近一次实验为 3 个），称用更少、更有针对性的标签；转述 Mosseri 当年 2 月称标签对增加覆盖"不起作用"，另一次称标签是说明帖子内容、联系帖子的好办法。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2025hashtags
+- id: C-WO13-14
+  wo: WO-13
+  statement: Hootsuite 2022-03-22 转述 Mosseri：标签帮助平台理解帖子讲什么，但不应把标签当作获得更多分发的办法。
+  evidence: CASE
+  status: active
+  sources:
+  - hootsuite2022hashtags
+- id: C-WO13-15
+  wo: WO-13
+  statement: PetaPixel 2025-07-25 转述 Mosseri：在文案里写"link in bio"对覆盖没有任何影响。
+  evidence: CASE
+  status: active
+  sources:
+  - petapixel2025linkinbio
+- id: C-WO13-16
+  wo: WO-13
+  statement: OnlineMarketing.de 2026-06-16 转引 Mosseri：发布后修改文案会让覆盖暴跌或算法重置是一种流传的说法，平台不会重置任何东西。
+  evidence: CASE
+  status: active
+  sources:
+  - om2026caption
+- id: C-WO13-17
+  wo: WO-13
+  statement: Buffer 2026-09-14 按经 Buffer 发布的 710 万条帖子的互动率中位数给出 TikTok 发布时段建议，同时写明没有对每个创作者都适用的最佳时间，建议与自己的数据比较；跨账号比较不是因果。
+  evidence: CASE
+  status: active
+  sources:
+  - buffer2026besttime
+- id: C-WO13-18
+  wo: WO-13
+  statement: Buffer 2025-10-08（15 万多个账号、1,140 万条 TikTok 帖子，固定效应回归）：与每周 1 条相比，每周 11 条以上时每条平均观看最多高 34%，但每条观看中位数几乎不随频率变化；作者称多发抬高上限、不一定抬高下限，主要是增加碰上好运的机会。观察性分析。
+  evidence: CASE
+  status: active
+  sources:
+  - buffer2025frequency
+- id: C-WO13-19
+  wo: WO-13
+  statement: Simmons、Nelson 与 Simonsohn（Psychological Science 2011，仿真加两项实验）：数据收集、分析与报告的灵活性大幅提高实际假阳性率，研究者错误找到效应的证据常比正确找到无效应的证据更容易。只迁移机制。
+  evidence: PAPER
+  status: active
+  sources:
+  - simmons2011falsepositive
+- id: C-WO13-20
+  wo: WO-13
+  statement: 扑街后补救推演（sims/wo13_folk_theories.py A，单条对数标准差 1，扑街为 60 条窗口低于 20 分位，4 个种子）：补救无作用时扑街那条平均百分位约 9.1–9.3、下一条约 47.3–47.6，下一条更好的比例约 0.87–0.88；随机对照两组差约 −2.5 至 1.3 个百分位点；真实作用 0.3 时约 6.8–8.5。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - kojah2025dialing
+- id: C-WO13-21
+  wo: WO-13
+  statement: 限流报警推演（B，4 个种子）：只看总观看的规则无变化时每 100 条误报约 3.3–3.6 次，受众整体下降时 10 条内报警约 0.80–0.93；只拆分粉丝与非粉丝误报约 3.9–4.4、整体下降约 0.18–0.33；拆分加本账号 2% 分位校准误报约 0.67–0.79、整体下降约 0.03–0.07，对真实推荐受限的发现约 0.65–0.77（未校准约 0.93–1.00）。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - ig_recs_eligibility
+- id: C-WO13-22
+  wo: WO-13
+  statement: 伪重复推演（C，两边各 10 个账号、每号 40 条视频、每条 24 次快照，4 个种子）：零假设下汇总快照 z 检验拒绝率约 0.92–0.94，按账号 t 检验约 0.03–0.04；真实差 1 时按账号约 0.70–0.74。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - ibrahim2026visibility
+- id: C-WO13-23
+  wo: WO-13
+  statement: 多重检验推演（D，5 条无作用做法、每组 30 条，4 个种子）：只检验一次时每条假阳性约 0.047–0.051、至少一条"有效"约 0.22–0.23；每 5 条看一次显著即停时每条约 0.15–0.16、至少一条约 0.56–0.58；Holm 校正后至少一条约 0.04–0.06。多重比较算术，不是发现。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - simmons2011falsepositive
+- id: C-WO13-24
+  wo: WO-13
+  statement: 2026 年 Instagram 上按条随机用 3–5 个相关标签或不用标签，7 天非粉丝覆盖的对数差小于 0.5。检验路径：S-03。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - smt2025hashtags
+- id: C-WO13-25
+  wo: WO-13
+  statement: 两平台扑街后的常见补救（删了重发、改标题、换封面、停更几天）在按扑街事件随机的对照中，下一条百分位之差的 95% 区间包含 0。检验路径：S-01。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - kojah2025dialing
 conflicts:
 - id: X-001
   claims:
@@ -1823,3 +2002,10 @@ conflicts:
   ruling: C-WO12-01（Szabo 与 Huberman 2010，Digg 与 YouTube）发现早期与后期对数流行度强线性相关，Digg 前两小时、YouTube 跟踪 10 天即可较准确预测；C-WO08-02（Weng 等 2014，Twitter 话题标签）发现早期流行度不是好的预测因子，社群结构特征更强。两者的预测目标与观察时点不同：前者是同一条内容在固定时刻之后的计数，观察窗已覆盖内容寿命的相当一部分（Digg 内容很快过时）；后者是在只看到少量早期推文时区分哪个话题会成功，观察到的只是寿命的开头。推演 A（C-WO12-15）给出同一形状：早期计数的 R² 随观察时间占寿命的比例上升，1 小时很低、24 小时较高，代际延迟变长时同样 24 小时的 R² 下降。没有证据表明其中一项的测量有误；两者都不是 2026 年的 TikTok 与 Instagram。
   decided_in: WO-12
   outcome: 两条都保留，限定观察时点：C-WO12-01 只用于观察窗已覆盖内容寿命相当一部分时的计数预测（如 24 小时计数预测 7 天），C-WO08-02 只用于只看到最早少量采纳者时的成功分类；不把"早期计数强相关"读成"首小时就能判断"，也不把"早期流行度不是好的预测因子"读成"24 小时计数没有用"。两平台上按 WO-12 S-01 同时记录 2 小时与 24 小时百分位，分别报告区分力。
+- id: X-010
+  claims:
+  - C-WO13-08
+  - C-WO13-09
+  ruling: C-WO13-08（Le Merrer 等，2020 年前后 Twitter，250 多万个账号主页）发现限流不是均匀随机、"程序错误"的解释在统计上不太可能；C-WO13-09（Ibrahim 与 Girmay，2026-04 TikTok，67 个账号）按账号分析未发现政治话题有中等以上的覆盖压制。两者看起来一个说"限流存在"、一个说"没有限流"，但测的不是同一件事：前者用外部工具探测 Twitter 上可直接核对的显式限流类型，后者测的是推荐分发下按粉丝数标准化的观看量，只能给出"排除了多大的作用"，且作者写明不能区分算法降权与受众行为；平台、年份、测量对象都不同。没有证据表明任一项的测量有误。
+  decided_in: WO-13
+  outcome: 两条都保留，限定适用：C-WO13-08 只用于"某些平台上限流可被外部测量、且分布不均匀"，不用于推断 2026 年 TikTok 或 Instagram 在限流；C-WO13-09 只用于"三个政治话题、67 个账号上排除了 |δ| 约 0.5 以上的覆盖差"，不读成"TikTok 不限流"。创作者自查按 WO-13 S-02 只下"有提示 / 推荐侧下降原因未定 / 受众整体下降"三类结论。

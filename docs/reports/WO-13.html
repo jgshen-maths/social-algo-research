@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WO-13 反向干预与算法玄学证伪</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--muted:#5b636b;--line:#dcdfe3;--accent:#2f5fa7;
+--good:#1a7f37;--warn:#9a6700;--bad:#cf222e;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--card:#1e2227;--ink:#e6e8ea;--muted:#a0a7ae;
+--line:#353b42;--accent:#7aa7e8;--good:#4cc26a;--warn:#e0b341;--bad:#ff6b6b;--chip:#2a3036}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}h4,h5{font-size:15px;margin:14px 0 4px}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav.top a{background:var(--chip);padding:3px 10px;
+border-radius:999px;text-decoration:none;font-size:13px}
+.bar{height:14px;background:var(--chip);border-radius:7px;overflow:hidden;margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.stage{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--muted)}.card .v{font-size:26px;font-weight:600;margin:2px 0}
+.card .d{font-size:13px;color:var(--muted)}.red{color:var(--bad)!important}.ok{color:var(--good)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--chip)}
+.lv{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--chip);white-space:nowrap}
+.lv-SPECULATION{color:var(--warn)}.lv-PAPER{color:var(--good)}
+.cid,.sid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent)}
+.cite{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.filters select,.filters input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;
+background:var(--card);color:var(--ink)}.filters input{min-width:220px}
+ol.actions li{margin-bottom:8px}details summary{cursor:pointer;color:var(--accent)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--chip);padding:0 3px;border-radius:3px}
+pre{background:var(--chip);padding:10px;overflow-x:auto}
+.report li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← 返回看板</a></p><h1>WO-13 反向干预与算法玄学证伪</h1><div class="tablewrap"><table class="small"><tr><th>wo_id</th><td>WO-13</td></tr><tr><th>title</th><td>反向干预与算法玄学证伪</td></tr><tr><th>stage</th><td>stage-4</td></tr><tr><th>date</th><td>2026-12-20</td></tr><tr><th>platforms</th><td>TikTok, Instagram</td></tr><tr><th>segments</th><td>SEG-CREATOR, SEG-CONVERSER, SEG-SHARER, SEG-SEEKER, SEG-LOYALIST, SEG-DRIFTER</td></tr><tr><th>sims</th><td>sims/wo13_folk_theories.py</td></tr><tr><th>requires_sim</th><td>True</td></tr></table></div><div class="report"><h3>1. 核心机制与模型拆解</h3>
+<p>本单回答三个问题：创作者觉得"被限流了""这招有用"的时候，这些判断是怎么来的；平台和外部审计对限流与常见说法给了什么证据；一个创作者怎样用自己的数据证实或证伪一条说法。"反向干预"在本单指创作者在怀疑被压制或某条表现差时采取的纠正动作（申诉、修改、删了重发、停更几天、换标签、换发布时段），本单问哪些有依据、怎样检验。分四层看：</p>
+<ul>
+<li><strong>形成层</strong>：用户与创作者怎样形成并传播关于算法的理论（民间理论、算法八卦）；
+</li>
+<li><strong>证据层</strong>：限流（shadowban）有多少人相信，外部测量能证实什么、不能证实什么；
+</li>
+<li><strong>平台层</strong>：两平台对推荐资格、标签、改标题、发布时间与频率给过什么说明；
+</li>
+<li><strong>推演层</strong>：为什么单个账号上的"补救有效""我被限流了""这招有效"大多是统计假象（回归均值、只看总观看、伪重复、多重检验），以及怎样设计检查才不被骗。
+</li></ul>
+<p><strong>伦理边界</strong>：SCOPE_CONTRACT 的 out_of_scope 列有"黑产刷量教程：虚假账号、机器流量、买粉买赞、规避平台风控或反作弊的具体操作"与"无实证玄学：无法证伪、无数据或文献支撑的'算法玄学'断言（作为证伪对象讨论除外）"。本单讨论的"玄学"都作为证伪对象；限流自查只用于弄清发生了什么，确认违反推荐准则时走平台的修改、删除或申诉渠道（C-WO13-11、C-WO13-12），不写改写违规词、换号、绕开审核之类规避平台风控的做法；所有检验只用创作者自己的发布决定（抛硬币选做法），不写互赞群、买量或任何人为制造互动的做法（C-WO03-10、C-WO03-11）。</p>
+<p>已有论断按编号引用，不重复登记：Account Status 与 Account Check 两个推荐资格自查入口（C-WO04-06）；TikTok 账号级不进入 For You（C-WO01-10）；Instagram 反复违规可使整个账号失去推荐资格（C-WO06-11）；账号流量衰减的四种成因（C-WO04-08）；爆款后的回归均值（C-WO04-17）；审计功效由账号数主导（C-WO04-18）；Instagram 接口覆盖可按粉丝与非粉丝拆分（C-WO05-12），接口数据最多延迟 48 小时（C-WO12-11）；TikTok 后台有流量来源（C-WO03-12），本单之前抓取的说明页未见粉丝与非粉丝拆分（C-WO05-13）；Instagram 把发布时间列为 Feed 信号（C-WO04-05）；早期动作只能用按视频随机对照判断（WO-12 S-05）；用户侧的"不感兴趣"与重置推荐（C-WO06-01 至 C-WO06-09）。</p>
+<h4>1.1 民间理论与算法八卦是怎样形成的</h4>
+<ul>
+<li id="C-WO13-01"><span class="cid">C-WO13-01</span><span class="lv lv-PAPER">PAPER</span> Eslami 等（CHI 2016）在实验室访谈了 40 名 Facebook 用户（非概率样本），归纳出 10 种关于动态消息自动筛选的"民间理论"，其中一些出人意料；用户按自己的理论制定做法。 <span class="cite">@eslami2016folk</span>
+<ul>
+<li>限定：摘录来自密歇根大学社会研究所的论文条目页，措辞是第三人称，可能是条目页的概括，本单未核对论文摘要原文；只用样本量、理论数与"按理论做计划"三点。
+</li>
+<li>可迁移性假设：2016 年的 Facebook 动态消息，不是 2026 年的推荐流。只迁移"没有官方解释时，用户会自己形成理论并按理论改变做法"的方向。
+</li></ul>
+</li>
+<li id="C-WO13-02"><span class="cid">C-WO13-02</span><span class="lv lv-PAPER">PAPER</span> Karizat 等（CSCW 2021）对 15 名美国 TikTok 用户做半结构化访谈：受访者认为算法会主动压制与边缘化社会身份相关的内容；作者提出"身份过滤器理论"（Identity Strainer Theory）描述用户认为算法会把某些内容过滤掉的情形，受访者会改变自己的行为来塑造自己在算法里的身份。 <span class="cite">@karizat2021folk</span>
+<ul>
+<li>限定：这是受访者的看法，论文没有测量平台是否真的压制。可迁移性假设：2021 年前后的 TikTok 美国用户，访谈样本小。只迁移"相信被压制会改变发布与观看行为"的方向。
+</li></ul>
+</li>
+<li id="C-WO13-03"><span class="cid">C-WO13-03</span><span class="lv lv-PAPER">PAPER</span> Bishop（New Media &amp; Society 2019）基于对美妆 vlogger 与行业相关人员的民族志，把"算法八卦"定义为社群与社交中形成的、关于推荐算法的理论与策略；八卦是有生产性的，社群里的交流会推动"频繁上传"之类的做法。 <span class="cite">@bishop2019gossip</span>
+<ul>
+<li>可迁移性假设：YouTube 美妆创作者社群。只迁移"做法会在创作者之间口耳相传，未经检验就被采用"的方向。
+</li></ul>
+</li>
+<li id="C-WO13-04"><span class="cid">C-WO13-04</span><span class="lv lv-PAPER">PAPER</span> Cotter（New Media &amp; Society 2019）对 Instagram 网红线上讨论做主题分析：网红追求影响力的过程像一场围绕算法里"规则"的游戏，他们对这些规则的理解借用了社群里已有的关于真实性与创业的说法。 <span class="cite">@cotter2019visibility</span>
+<ul>
+<li>可迁移性假设：2018 年前后的 Instagram 网红讨论，摘要未写样本量。只迁移"创作者把算法当作有规则可破解的游戏"的方向。
+</li></ul>
+</li>
+<li id="C-WO13-05"><span class="cid">C-WO13-05</span><span class="lv lv-PAPER">PAPER</span> Delmonaco 等（CSCW 2024）用质性问卷与访谈研究边缘化群体用户怎样理解限流：他们集体形成并检验关于算法的民间理论，以理解自己不清楚的限流经历，作者称之为"协作式算法调查"。 <span class="cite">@delmonaco2024shadowban</span>
+<ul>
+<li>限定：摘要未写样本量与具体的"证明"方法，本单未读正文。含义：创作者确实在"检验"，问题是检验的方法（本单推演 A 至 D）。
+</li></ul>
+</li>
+<li id="C-WO13-06"><span class="cid">C-WO13-06</span><span class="lv lv-PAPER">PAPER</span> Kojah 等（PACM HCI GROUP 2025）对 8 名边缘化群体内容创作者（女性、钢管舞者、大码、LGBTQIA+）先做 4 周日记研究（7 人）再做访谈（8 人）：受访者用各种办法应对限流，例如"连续停更 2–4 天有助于缩短限流时间"、"每隔几个月交叉发布 Reels 看覆盖是否好转"；也有受访者说"这些办法到底有用还是只是迷信，我真的不知道"；作者认为算法的不透明与模糊造成了经济上的不稳定；有受访者说至少能在 Instagram 上核对确认自己没漏掉有用的步骤；方法部分的原文提到"在 Instagram 推出 Account Status 功能之前"。 <span class="cite">@kojah2025dialing</span>
+<ul>
+<li>限定：停更、交叉发布是受访者的说法，不是作者的测量。含义：这些都是"扑街后补救"类的反向干预，单账号的前后对比正好落在回归均值的陷阱里（推演 A，C-WO13-20），S-01 给出检验办法。
+</li></ul>
+</li></ul>
+<h4>1.2 限流的证据：多少人相信、外部测量能说明什么</h4>
+<ul>
+<li id="C-WO13-07"><span class="cid">C-WO13-07</span><span class="lv lv-CASE">CASE</span> Center for Democracy &amp; Technology（CDT，2022-04-26 报告）对 1,000 多名美国社交媒体用户的代表性调查发现：近十分之一认为自己被限流过（报告的定义是认为自己的帖子被暗中隐藏或删除）；按各平台用户计，认为在该平台被限流过的比例 Facebook 8.1%、Twitter 4.1%、Instagram 3.8%、TikTok 3.2%；报告建议平台向独立研究者提供核实限流做法所需的数据。 <span class="cite">@cdt2022shadowban</span>
+<ul>
+<li>限定：机构报告，页面未写确切样本量、调查方式与时间；测的是"相信"，不是"发生"。可迁移性假设：2022 年的美国用户。只作量级背景：相信被限流的人不在少数，S-02 的自查流程针对的就是这种判断。
+</li></ul>
+</li>
+<li id="C-WO13-08"><span class="cid">C-WO13-08</span><span class="lv lv-PAPER">PAPER</span> Le Merrer、Morgan 与 Trédan（arXiv 2012.05101，2021-04 第 2 版）把限流定义为社交网络限制部分用户的可见度，收集账号主页上可见度受限的情形（爬取 250 多万个账号主页），检验 Twitter 所说的"限制是程序错误"：数据显示这一假设在统计上不太可能；各人群中被限流账号的比例从 0.50%（原文人群名 DEPUTEES）到 2.34%（随机样本 RANDOM）；至少有一个被限流邻居的用户被限流的机会高近 4 倍，限流在社群中成簇出现。 <span class="cite">@lemerrer2021shadowban</span> {conflicts: C-WO13-09}
+<ul>
+<li>限定：论文把成簇写成相关与初步迹象，不是传染的证明。可迁移性假设：2020 年前后 Twitter 上可由外部工具探测的显式限流，不是 2026 年两平台的推荐分发。只迁移"限流在某些平台上可测且不是均匀随机的"；与 C-WO13-09 的分歧见裁决 X-010。
+</li></ul>
+</li>
+<li id="C-WO13-09"><span class="cid">C-WO13-09</span><span class="lv lv-PAPER">PAPER</span> Ibrahim 与 Girmay（arXiv 2607.17356，2026-07）用 2026-04-03 至 28 的逐小时面板（67 个账号、2,753 条 TikTok 视频、556,946 个按粉丝数标准化的观看观测）检验 TikTok 是否限流政治话题：把小时快照汇总时，话题间的覆盖差距 p &lt; 10^-140；按账号（抽样与分配立场的独立单位）分析时差距消失，没有发现任何话题有中等以上的覆盖压制，可在 95% 置信度排除特朗普话题 |δ| &gt; 0.49、以巴话题 |δ| &gt; 0.51 的覆盖差（δ 为 Cliff's delta）；同一设计在另一个结果上发现明显差别：反对立场的内容每次观看的互动更多。作者把表面的差距归于两点：伪重复（把数万个自相关的视频小时当作独立观测）与混杂（看起来被压的一方体量更大）；并写明这一方法不能把算法降权与受众行为分开，只有平台侧日志可以。 <span class="cite">@ibrahim2026visibility</span> {conflicts: C-WO13-08}
+<ul>
+<li>限定：预印本，未经同行评审；只覆盖三个政治话题、67 个账号、不到一个月。含义：这是本单唯一一项 2026 年 TikTok 上的外部测量，直接说明"汇总的统计显著"不等于限流（推演 C，C-WO13-22），也说明没有平台日志时"没发现限流"只能写成"排除了多大的作用"。
+</li></ul>
+</li></ul>
+<h4>1.3 平台对限流与推荐资格的说明</h4>
+<ul>
+<li id="C-WO13-10"><span class="cid">C-WO13-10</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Instagram 负责人 Mosseri 在 2021-06-08 的官方博客（页首注明 2023-05-31 更新、指向新版说明）写道：人们经常指责 Instagram"限流"或让他们噤声；这是一个宽泛的说法，用来描述人们在 Instagram 上的许多不同经历；Instagram 不能保证每次发帖都触达同样多的人；平台在开发更好的应用内通知，让人们当时就知道帖子为什么被删除。 <span class="cite">@ig2021sheddinglight</span>
+<ul>
+<li>含义："不能保证触达同样多的人"是平台自己承认的单条波动，这正是推演 A、B 里误判的来源。
+</li></ul>
+</li>
+<li id="C-WO13-11"><span class="cid">C-WO13-11</span><span class="lv lv-PLATFORM_DOC">PLATFORM_DOC</span> Instagram 创作者博客（2022-08-30，2023-04-25 更新）写明：可在设置 → 账号 → Account Status 查看推荐资格（入口另见 C-WO04-06）；违反推荐准则的内容仍可正常分发给粉丝，平台只是尽量不推荐给非粉丝；认为内容被误删时可在 Account Status 申请复审；反复违规时一段时间内账号的所有内容都不会被推荐（C-WO06-11）。 <span class="cite">@ig_recs_eligibility</span>
+<ul>
+<li>限定：本单抓取的页面中未见恢复推荐资格所需的时间。含义："粉丝侧正常、只有非粉丝侧掉"是推荐受限在数据上应有的样子，S-02 用它把推荐受限与受众整体下降分开。
+</li></ul>
+</li>
+<li id="C-WO13-12"><span class="cid">C-WO13-12</span><span class="lv lv-CASE">CASE</span> TechCrunch（2022-12-07）报道并引用 Mosseri 的帖子称 Instagram 扩展 Account Status：内容不符合推荐资格时，创作者能看到可能违反推荐准则的内容样本或主页组成部分，可以编辑或删除这些帖子，并可对决定提出异议、请审核团队复查。 <span class="cite">@tc2022accountstatus</span>
+<ul>
+<li>含义：平台给了一条可核对的路径。TikTok 一侧有 Account Check（C-WO04-06）与账号级不进入 For You 的通知与申诉（C-WO01-10）。
+</li></ul>
+</li></ul>
+<h4>1.4 具体说法：平台负责人的表态与第三方统计</h4>
+<ul>
+<li id="C-WO13-13"><span class="cid">C-WO13-13</span><span class="lv lv-CASE">CASE</span> Social Media Today（2025-12-18）报道 Instagram 将逐步把一条 Reels 或帖子文案中可用的话题标签数改为 5 个，此前最近一次实验中限为 3 个；Instagram 的说法是用更少（最多 5 个）、更有针对性的标签，而不是很多泛泛的标签；同文转述 Mosseri 在当年 2 月的一次讲话中说话题标签对增加覆盖"不起作用"，另一次又说标签是让人知道帖子内容、把帖子联系起来的好办法。 <span class="cite">@smt2025hashtags</span>
+<ul>
+<li>限定：媒体转述，Instagram 通知中"更少标签能改善什么"的后半句本单未读到原文。
+</li></ul>
+</li>
+<li id="C-WO13-14"><span class="cid">C-WO13-14</span><span class="lv lv-CASE">CASE</span> Hootsuite 博客（2022-03-22）转述 Mosseri 的回答：标签确实帮助平台理解帖子讲什么，但他不会把标签当作获得更多分发的办法。 <span class="cite">@hootsuite2022hashtags</span>
+<ul>
+<li>含义：与 C-WO13-13 同向，两次表态相隔三年。"多打标签涨覆盖"是平台负责人公开否认的说法；按标签数做随机对照（S-03）只能发现很大的作用。
+</li></ul>
+</li>
+<li id="C-WO13-15"><span class="cid">C-WO13-15</span><span class="lv lv-CASE">CASE</span> PetaPixel（2025-07-25）转述 Mosseri 的话：欢迎在文案里写"link in bio"（链接在简介），这对覆盖没有任何影响。 <span class="cite">@petapixel2025linkinbio</span>
+</li>
+<li id="C-WO13-16"><span class="cid">C-WO13-16</span><span class="lv lv-CASE">CASE</span> OnlineMarketing.de（2026-06-16）转引 Mosseri 的话：有一种说法称发布后修改文案会让覆盖暴跌或让算法重置；平台不会重置任何东西，发现错字直接改。 <span class="cite">@om2026caption</span>
+<ul>
+<li>含义：C-WO13-15、C-WO13-16 是平台负责人对两条具体说法的否认。平台的说法也是要检验的对象，但对"改一个错字"这类成本很低的动作，没有必要花几个月做实验（S-05 的优先级规则）。本单未检索到 TikTok 官方对这两条说法的说明。
+</li></ul>
+</li>
+<li id="C-WO13-17"><span class="cid">C-WO13-17</span><span class="lv lv-CASE">CASE</span> Buffer 博客（2026-09-14）按经 Buffer 发布的 710 万条帖子的互动率中位数给出 TikTok 的发布时段建议，同时写明：没有一个对每个创作者都适用的"神奇"最佳时间，建议把结论当作起点，再和自己的数据比较。 <span class="cite">@buffer2026besttime</span>
+<ul>
+<li>限定：页面未写帖子的时间范围与互动率算法；跨账号的时段比较混有"什么样的账号在什么时候发"，不是因果。含义：全站最佳时间表只能作候选，S-04 用本账号按条随机的时段比较。
+</li></ul>
+</li>
+<li id="C-WO13-18"><span class="cid">C-WO13-18</span><span class="lv lv-CASE">CASE</span> Buffer 博客（2025-10-08）分析 15 万多个账号的 1,140 万条 TikTok 帖子，用固定效应回归（每个账号和自己比）：与每周只发 1 条相比，每周发 11 条以上时每条平均观看最多高 34%；但每条观看的中位数几乎不随发布频率变化；作者的解释是多发不一定抬高下限，但抬高上限，主要是增加了碰上好运的机会。 <span class="cite">@buffer2025frequency</span>
+<ul>
+<li>限定：观察性分析，账号改变频率的时机可能与其他变化同时发生；不是随机实验。含义："发太多会被限流"在这份数据里没有出现，"多发涨均值"主要来自尾部；S-04 规定频率改变用中位数与"超过固定基线门槛的条数"两种口径评估。
+</li></ul>
+</li>
+<li id="C-WO13-19"><span class="cid">C-WO13-19</span><span class="lv lv-PAPER">PAPER</span> Simmons、Nelson 与 Simonsohn（Psychological Science 2011）用计算机仿真和两项实验说明：数据收集、分析与报告上的灵活性会大幅提高实际的假阳性率；在很多情况下，研究者错误地找到"效应存在"的证据，比正确地找到"效应不存在"的证据还容易。 <span class="cite">@simmons2011falsepositive</span>
+<ul>
+<li>可迁移性假设：心理学实验的分析习惯。只迁移"边做边看、同时试很多做法、事后选指标会制造假发现"的机制；创作者试玄学时这些条件全都具备（推演 D，C-WO13-23）。
+</li></ul>
+</li></ul>
+<h4>1.5 推演与待检验的机制（SPECULATION）</h4>
+<ul>
+<li id="C-WO13-20"><span class="cid">C-WO13-20</span><span class="lv lv-SPECULATION">SPECULATION</span> "扑街后补救"在单账号前后对比里几乎总是"有效"，即使补救毫无作用（仿真 sims/wo13_folk_theories.py 推演 A：每个种子 40 个账号、每个账号 600 条视频，单条对数观看标准差 1，账号水平缓慢漂移；扑街定义为在"本条与之前 59 条"中低于 20 分位，4 个随机种子）：补救的真实作用为 0 时，扑街那条的平均百分位约 9.1–9.3，下一条约 47.3–47.6，下一条比扑街那条好的比例约 0.87–0.88（去掉账号漂移后约 0.89，2 个种子）；按扑街事件抛硬币的随机对照中，两组下一条百分位之差约 −2.5 至 1.3 个百分位点（每组每个种子约 1,760–1,830 次事件）；补救的真实作用为 0.3（对数观看）时，差值约 6.8–8.5 个百分位点。只报告形状：回弹来自回归均值，比例由单条噪声与漂移设定决定，不是发现。含义：Kojah 等受访者说的停更、交叉发布（C-WO13-06）以及删了重发、改标题、换标签，只要是在扑街之后做、拿下一条比，都会"看起来有效"；与 C-WO04-17（爆款后的回归均值）是同一机制的另一端。
+</li>
+<li id="C-WO13-21"><span class="cid">C-WO13-21</span><span class="lv lv-SPECULATION">SPECULATION</span> 只看总观看的"限流报警"在什么都没发生时也会频繁报警，并把受众整体下降误当作限流；按粉丝与非粉丝拆分并用本账号历史校准门槛后误报明显减少，代价是对真实受限的发现变慢（推演 B：每个种子 60 个账号、每个账号 400 条视频，前 200 条作历史与校准；粉丝观看对数标准差 0.4、非粉丝 1.1、共有冲击 0.3；推荐受限设为非粉丝观看变为 0.2 倍、持续 20 条，受众整体下降设为两侧都变为 0.45 倍；4 个随机种子）。报警规则"最近 5 条总观看中位数低于之前 30 条的一半"：没有任何变化时每 100 条视频误报约 3.3–3.6 次，推荐受限开始后 10 条内报警的比例约 0.93–1.00，受众整体下降时约 0.80–0.93。只拆分（非粉丝掉一半且粉丝不低于之前的 0.8 倍）：误报约 3.9–4.4 次，受限 0.95–1.00，整体下降 0.18–0.33。拆分加校准（"一半"换成本账号历史上同一比值的 2% 分位与 0.5 中的较小者）：误报约 0.67–0.79 次，受限 0.65–0.77，整体下降 0.03–0.07。只报告形状：只拆分不减少误报（非粉丝侧本身噪声更大），但能区分两种情形；数值由各标准差、倍数与校准分位的设定决定。
+</li>
+<li id="C-WO13-22"><span class="cid">C-WO13-22</span><span class="lv lv-SPECULATION">SPECULATION</span> 把"视频 × 小时"快照当作独立样本，会在两边毫无差别时大多"发现差距"；按账号分析的拒绝率接近名义水平（推演 C：两边各 10 个账号，账号效应标准差 0.8，每个账号 40 条视频、视频效应标准差 1，每条 24 次小时快照、快照噪声标准差 0.05，每个种子重复 200 次，4 个随机种子）：零假设下 5% 水平的拒绝率，汇总快照的 z 检验约 0.92–0.94，按账号的 t 检验约 0.03–0.04；两边真实差为 1（对数）时按账号检验的拒绝率约 0.70–0.74（2 个种子）。只报告形状：与 C-WO13-09 汇总后 p &lt; 10^-140、按账号后消失的方向一致；拒绝率由账号效应与快照数的设定决定。
+</li>
+<li id="C-WO13-23"><span class="cid">C-WO13-23</span><span class="lv lv-SPECULATION">SPECULATION</span> 同时试几条毫无作用的做法、边做边看，至少一条被"证明有效"的机会很大（推演 D：依次检验 5 条无作用的做法，每条按视频随机分组、每组 30 条，单条对数观看标准差 1，双侧 5% 水平，每个种子重复 2,000 次，4 个随机种子）：每条只在凑齐样本后检验一次时，假阳性率约 0.047–0.051，5 条中至少一条"有效"约 0.22–0.23（与 1 − 0.95^5 ≈ 0.226 一致）；每组每多 5 条就看一次、显著就停时，每条假阳性率约 0.15–0.16，至少一条"有效"约 0.56–0.58；凑齐后检验并做 Holm 校正时至少一条"有效"约 0.04–0.06。这是多重比较的算术，不是发现。含义：C-WO13-19 的机制在创作者的"试玄学"里同样成立。
+</li>
+<li id="C-WO13-24"><span class="cid">C-WO13-24</span><span class="lv lv-SPECULATION">SPECULATION</span> 在 2026 年的 Instagram 上，按条随机地用 3–5 个与内容相关的话题标签或不用标签，7 天非粉丝覆盖的对数差小于 0.5（约 65%），即不存在平台负责人所否认的大作用（C-WO13-13、C-WO13-14 的方向）。检验路径：S-03。 <span class="cite">@smt2025hashtags</span>
+</li>
+<li id="C-WO13-25"><span class="cid">C-WO13-25</span><span class="lv lv-SPECULATION">SPECULATION</span> 在两平台上，扑街后的常见补救（删了重发、改标题、换封面、停更几天）对下一条的作用远小于扑街后回弹本身：按扑街事件随机的对照中，补救组与不补救组下一条百分位之差的 95% 区间包含 0（C-WO13-06、C-WO13-20 的方向）。检验路径：S-01。 <span class="cite">@kojah2025dialing</span>
+</li></ul>
+<h3>2. TikTok 与 Instagram 差异对比表</h3>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>TikTok</th><th>Instagram</th><th>依据</th></tr></thead><tbody>
+<tr><td>平台对"限流"的公开说法</td><td>本单未检索到 TikTok 官方使用这一词的说明；有账号级不进入 For You 并通知、可申诉</td><td>负责人称这是宽泛的说法，并称不能保证每次触达同样多的人</td><td>C-WO01-10, C-WO13-10</td></tr>
+<tr><td>推荐资格自查</td><td>Account Check 检查账号与最近 30 条帖子</td><td>Account Status 显示可能违反推荐准则的内容样本，可编辑、删除或申请复审</td><td>C-WO04-06, C-WO13-11, C-WO13-12</td></tr>
+<tr><td>推荐受限在数据上的样子</td><td>本单未检索到官方说明；可看 For You 来源占比</td><td>违反推荐准则的内容仍正常分发给粉丝，只是尽量不推荐给非粉丝</td><td>C-WO13-11, C-WO03-12</td></tr>
+<tr><td>能用来拆分的后台数据</td><td>流量来源（For You、主页等）；本单之前抓取的说明页未见粉丝与非粉丝拆分</td><td>接口覆盖可按粉丝与非粉丝拆分，接口数据最多延迟 48 小时</td><td>C-WO03-12, C-WO05-13, C-WO05-12, C-WO12-11</td></tr>
+<tr><td>2026 年外部测量</td><td>三个政治话题按账号分析未发现中等以上的覆盖压制（预印本）</td><td>本单未检索到同类测量</td><td>C-WO13-09</td></tr>
+<tr><td>话题标签</td><td>本单未检索到官方说明</td><td>每条最多 5 个；负责人称标签不能用来增加覆盖</td><td>C-WO13-13, C-WO13-14</td></tr>
+<tr><td>改文案、写"link in bio"</td><td>本单未检索到官方说明</td><td>负责人称改文案不会重置、写"link in bio"不影响覆盖</td><td>C-WO13-15, C-WO13-16</td></tr>
+<tr><td>发布时段与频率</td><td>第三方：跨账号最佳时段只作起点；固定效应分析中多发主要抬高上限、中位数几乎不变</td><td>本单未检索到同类统计；发布时间是 Feed 信号</td><td>C-WO13-17, C-WO13-18, C-WO04-05</td></tr>
+</tbody></table></div>
+<h3>3. 按细分人群的分化表现</h3>
+<p>人群 ID 为 SEGMENT_ENUM.yaml version 1 锁定的 6 类（门槛为设计取值，未校准）。本单不引用 SEG-DRIFTER 的占比。"数据层"一栏注明来自个体层（自愿捐赠数据）、创作者汇总代理还是手动记录。本单的证据都不是按这 6 类人群测量的，表中的对应是机制上的预期。</p>
+<div class="tablewrap"><table><thead><tr><th>人群</th><th>与"限流"和玄学检验的关系</th><th>对应论断</th><th>创作者能看到的信号</th><th>数据层</th></tr></thead><tbody>
+<tr><td>SEG-DRIFTER 推荐流漫游者</td><td>推荐受限时首先消失的一批观看者；非粉丝观看的大部分波动来自这类人刷到与否</td><td>C-WO13-11, C-WO13-21</td><td>非粉丝覆盖（Instagram 接口）、For You 来源占比（TikTok）</td><td>汇总代理</td></tr>
+<tr><td>SEG-LOYALIST 关注圈层者</td><td>推荐受限时仍能看到内容的一批；粉丝侧观看稳定是区分推荐受限与整体下降的依据</td><td>C-WO13-11, C-WO13-21</td><td>粉丝覆盖（Instagram 接口）、主页与关注来源占比（TikTok）</td><td>汇总代理</td></tr>
+<tr><td>SEG-SEEKER 搜索求知者</td><td>锁定定义是站内搜索；标签与文案关键词主要影响这类人的入口，本单没有证据说明标签数会改变其观看</td><td>C-WO13-14, C-WO13-24</td><td>后台列出时的搜索来源占比（本单未核对官方说明）</td><td>汇总代理</td></tr>
+<tr><td>SEG-SHARER 私域转发者</td><td>与限流判断无直接关系；转发带来的观看会让总观看波动更大，增加只看总观看时的误报</td><td>C-WO13-21</td><td>每千次观看分享数</td><td>汇总代理</td></tr>
+<tr><td>SEG-CONVERSER 评论对话者</td><td>在评论区传播"被限流了"的说法；本单没有证据说明评论区讨论会改变分发，未测量</td><td>C-WO13-05</td><td>未测量</td><td>未测量</td></tr>
+<tr><td>SEG-CREATOR 创作发布者</td><td>民间理论的形成者与使用者；S-01 至 S-05 的执行者</td><td>C-WO13-01 至 06, C-WO13-23</td><td>自己的记录表、玄学登记表与随机分组表</td><td>手动记录</td></tr>
+</tbody></table></div>
+<h3>4. 可验证实操策略与失效边界</h3>
+<ul>
+<li id="S-01"><span class="sid">S-01</span> 扑街后补救：先比"什么都不做"的回弹，再按扑街事件随机（对应 C-WO13-06、C-WO13-20、C-WO13-25、C-WO04-17，H1）
+<ul>
+<li>做法：沿用 WO-12 S-01 的记录（每条发布满 7 天的观看数，算它在"本条与之前 59 条"中的百分位），低于 20 分位记为扑街。第一步只用历史记录：找出过去所有扑街后"什么都没做"的情形，算下一条比扑街那条好的比例与下一条的平均百分位，这是本账号的回弹基线（推演 A 中约 0.87 与约 47）。第二步在每次扑街后发下一条之前抛硬币：正面做事先写定的一种补救（删了重发、改标题与封面、停更 3 天，任选一种并固定），反面照常发。补救不得是改标签数或改发布时段（避免与 S-03、S-04 混在一起）。
+</li>
+<li>验证指标：主指标是两组下一条 7 天百分位之差（补救 − 不补救）的 bootstrap 95% 区间：下限 &gt; 0 推翻 C-WO13-25（补救有超出回弹的作用）；区间包含 0 时与 C-WO13-25 一致。百分位近似均匀分布、标准差约 29 个百分位点，每组 30 次事件时区间半宽约 15 个百分位点（1.96 × 29 × √(2/30)），推演 A 中真实作用 0.3 只带来约 7 个百分位点，因此每组 30 次只能发现约 15 个百分位点以上的作用；要以 80% 把握发现 7.5 个百分位点，每组约需 230 次。第一步的历史基线只作描述：补救后的下一条若没有超过基线，不把功劳记给补救。H1 的检验：历史上"什么都没做"的扑街后，下一条平均百分位的 95% 区间上限 ≤ 25（即没有回弹）时推翻 H1。
+</li>
+<li>失效条件：扑街约占视频的六分之一（推演 A 中约 17%），每组 30 次事件约需 360 条视频，按每周 3 条约需 2 年多，达不到时只报告历史基线与已有事件，不下结论；删了重发会让原帖的观看计数中断，重发的那条按新视频记录，原帖的 7 天观看按删除前最后一次记录；停更类补救会改变发布间隔，S-04 的频率评估要把这些日期标出；平台改变分发节奏时以 WO-12 S-02 的漂移检查为准，前后分开报告；Instagram 对转载内容有原创性规则（C-WO01-16、C-WO08-15），重发自己的内容是否被当作重复内容本单未检索到官方说明，若 Account Status 出现提示，立即停止这一补救。
+</li></ul>
+</li>
+<li id="S-02"><span class="sid">S-02</span> 限流自查三步：先查官方入口，再拆粉丝与非粉丝，再用本账号历史校准门槛（对应 C-WO13-07 至 C-WO13-12、C-WO13-21、C-WO04-06、C-WO04-08，H2）
+<ul>
+<li>做法：每条视频在发布满 7 天时记录粉丝与非粉丝两侧的数（Instagram 用接口或后台的粉丝与非粉丝覆盖，7 天时接口延迟已过，C-WO12-11；TikTok 用流量来源，把 For You 来源观看记为推荐侧、主页与关注来源记为粉丝侧，C-WO03-12）。每发一条就检查一次：最近 5 条推荐侧观看的中位数低于之前 30 条的 q 倍，且最近 5 条粉丝侧中位数不低于之前 30 条的 0.8 倍时报警；q 取 0.5 与本账号安慰剂分布 2% 分位中的较小者，安慰剂分布是在没有已知平台变化与 Account Status 提示的历史记录上，按同样的"最近 5 条对之前 30 条"逐位置算出的比值；历史记录不足 120 条时 q 只用 0.5，并在结果中写明门槛未经本账号校准（推演 B 中未校准规则约每 100 条误报 4 次）。历史从哪里来：Instagram 接口的指标数据最多保存 2 年（C-WO12-11），可以补取过去两年各条的粉丝与非粉丝覆盖；TikTok 旧视频的流量来源能否在后台逐条查到本单未核对，查不到时从开始记录起积累，期间只用 0.5。报警后第一步查 Account Status（Instagram）或 Account Check（TikTok），有提示时按平台渠道修改、删除或申请复审（C-WO13-11、C-WO13-12）；没有提示时记为"推荐侧下降、原因未定"，按 C-WO04-08 的四种成因依次排查。只有粉丝侧与推荐侧同时下降时，记为"受众整体下降"，不记为限流。
+</li>
+<li>验证指标：每 100 条视频的报警次数，与推演 B 的形状比较（校准后约 0.7 次只作参考，不作判定门槛）；每次报警记录官方入口是否有提示，累计报警至少 10 次后报告"有提示的报警 / 全部报警"的比例及精确二项区间（10 次时区间半宽约 0.3）。H2 的检验：在 Account Status 或 Account Check 一直没有提示的至少 100 条视频上，同时计算"只看总观看"规则与本规则的报警次数；只看总观看的规则报警次数不多于本规则时推翻 H2 在本账号的适用。
+</li>
+<li>失效条件：TikTok 的流量来源不是粉丝与非粉丝拆分，关注页之外的粉丝观看也可能计入 For You，拆分只是近似；官方入口只覆盖违反推荐准则的情形，Meta 还会降低点击诱饵等低质量内容的分发（C-WO09-16），入口没有提示不等于没有任何降权；没有平台日志时，推荐侧下降与受众兴趣变化分不开（C-WO13-09 的作者原话），自查的结论只能是"有提示 / 推荐侧下降原因未定 / 受众整体下降"三类，不写"确认被限流"；推演 B 中校准后对真实受限的发现率约 0.65–0.77，受限很短时可能完全错过；每周少于 2 条的账号，5 条的窗口跨度超过两周，期间的季节变化会混进来，窗口改为"最近 5 条对之前 30 条"不变但在结果中写明跨度。
+</li></ul>
+</li>
+<li id="S-03"><span class="sid">S-03</span> 话题标签数按条随机（只在 Instagram）（对应 C-WO13-13、C-WO13-14、C-WO13-24，H3）
+<ul>
+<li>做法：每条 Reels 或帖子发布前抛硬币：正面用 3–5 个与内容直接相关的话题标签，反面不用标签；两组文案的其余部分按同样的写法，不在文案里请人互动（C-WO03-11）。每条在发布满 7 天时记录非粉丝覆盖与观看数（C-WO05-12）。同时在做 S-04 的账号，两个硬币各自独立，分析时把对方的分组作为协变量一并报告，两条策略不互相排除；S-01 的补救不含改标签。
+</li>
+<li>验证指标：主指标是 7 天非粉丝覆盖的对数差（有标签 − 无标签）的 bootstrap 95% 区间：下限 &gt; 0 或上限 &lt; 0 时推翻 C-WO13-24（每组 30 条时，若单条对数标准差约为 1，区间半宽约 0.51，区间不含 0 意味着点估计约超过 0.5）；区间包含 0 时与 C-WO13-24 一致，但只说明没有约 0.5 以上的差别，不说明"标签毫无作用"（判定无作用需要半宽不超过 0.1，每组约需 770 条）。辅助指标：后台列出搜索来源时的搜索来源占比之差，同样给区间。
+</li>
+<li>失效条件：每组少于 30 条不下结论，按每周 3 条约需 20 周；Instagram 逐步上线每条最多 5 个的限制（C-WO13-13），上线前后若平台对标签的处理改变，以上线日为界分开报告；标签对搜索入口的作用可能在 7 天以后才出现（与 WO-12 S-03 同理），7 天指标会低估这一部分，可另记 28 天观看作辅助；标签与内容无关时可能被当作低质量信号，本策略只用相关标签，结果不推广到"堆无关标签"。
+</li></ul>
+</li>
+<li id="S-04"><span class="sid">S-04</span> 发布时段按条随机；改变发布频率时用中位数与"超过固定门槛的条数"评估（对应 C-WO13-17、C-WO13-18，H5）
+<ul>
+<li>做法：时段：选两个候选时段（创作者习惯的时段与第三方最佳时间表里的一个时段），每条发布前抛硬币决定用哪个，记录实际发布时刻，允许前后 30 分钟。频率：若要改变每周发布条数，先固定改变日期，改变前后各至少 8 周；门槛固定为改变前 60 条 7 天观看的 80 分位（不用滚动百分位，否则每段都会有约 20% 超过门槛）。
+</li>
+<li>验证指标：时段：两组 7 天对数观看之差的 bootstrap 95% 区间：下限 &gt; 0 或上限 &lt; 0 判为"本账号有时段差别"，区间包含 0 时记为"未发现约 0.5 以上的时段差别"（每组 30 条时半宽约 0.51）。H5 的检验：本账号时段差的区间下限 &gt; 0.5 时推翻 H5（账号内的时段差并不小）。频率：分别报告改变前后每条 7 天观看的中位数、"每 4 周超过固定门槛的条数"与"超过固定门槛的条数占发布条数的比例"（多发会机械地增加条数，比例才说明单条的命中率）；中位数下降超过 0.3（对数）而每 4 周超过门槛的条数上升时，写明"多发抬高上限、拉低典型单条"，由创作者按自己的目标取舍；比例也下降时写明"多出来的命中只来自多发的条数"。
+</li>
+<li>失效条件：每组少于 30 条不下结论；时段的作用可能因星期几不同，样本不足时不按星期细分；频率改变是前后比较，不是随机分配，同期的选题、季节与平台变化都会混进来，结论只说明本账号这次改变的总作用；Buffer 的结论来自经 Buffer 发布的账号（C-WO13-17、C-WO13-18），这些账号的受众与本账号可能不同；停更（S-01 的补救）所在的周不计入频率评估。
+</li></ul>
+</li>
+<li id="S-05"><span class="sid">S-05</span> 玄学登记表：一次只认真检验少数几条，事先写定，凑齐再看，按视频或账号分析（对应 C-WO13-09、C-WO13-19、C-WO13-22、C-WO13-23，H4）
+<ul>
+<li>做法：任何"这招有用""这样会被限流"的说法，在改变做法之前先写进登记表：说法原文、来源、检验方式（按视频抛硬币）、唯一的主指标（7 天对数观看或非粉丝覆盖）、每组条数（至少 30）与查看时点（只在凑齐后看一次）。同一时期并行检验的说法不超过 3 条，S-01、S-03、S-04 正在进行的检验都计入这 3 条，并行时对它们的主指标一起做 Holm 校正（WO-12 S-05 的早期动作检验若同时在做也计入）。优先级：平台负责人已公开否认、且做起来几乎没有成本的动作（改错字、写"link in bio"，C-WO13-15、C-WO13-16）不排进检验，照常做；成本高或可能违反平台规则的动作（大量重发、改写违规词）不检验，直接不做。分析单位：单账号内按视频，比较几个账号或话题时按账号，不把小时快照或视频小时当作独立样本（C-WO13-09、C-WO13-22）。检验通过的说法要在新的一组至少 30 / 30 条上重复一次再采用。登记表保留所有检验过的说法，包括没有通过的。
+</li>
+<li>验证指标：登记表本身可核对：每条说法有事先写定的主指标、条数与查看时点，事后不改。判定：第一次检验 Holm 校正后显著且重复检验的区间下限 &gt; 0 时记为"本账号有效"；第一次显著而重复不显著时记为"未重复"，不采用；其余记为"未发现约 0.5 以上的作用"。H4 的检验：若有其他账号愿意共享数据比较两组账号，同时报告按账号与汇总快照两种分析；推演 C 中汇总快照的拒绝率约 0.92–0.94，pytest 复核这一形状。
+</li>
+<li>失效条件：每组 30 条只能发现约 0.5 以上的作用（推演 D 与 S-03 同口径），"未发现"不等于"无作用"；按每周 3 条，并行 3 条说法各 30 / 30 条再重复一次约需 40 周以上，账号小的创作者只能检验 1 条最在意的说法；会改变平台分配本身的做法（如 Trial Reels 先只给非粉丝，C-WO01-19）不能用单差判断，要按 WO-07 的教训用差中差；登记表靠创作者自觉，事后改指标或中途停下都会让推演 D 的假阳性回来。
+</li></ul>
+</li></ul>
+<h3>5. 可溯源文献与出处</h3>
+<ul>
+<li><span class="cite">@eslami2016folk</span> Eslami, M., Karahalios, K., Sandvig, C., Vaccaro, K., Rickman, A., Hamilton, K., &amp; Kirlik, A. (2016). First I "like" it, then I hide it: Folk theories of social feeds. CHI 2016, 2371–2382.
+</li>
+<li><span class="cite">@karizat2021folk</span> Karizat, N., Delmonaco, D., Eslami, M., &amp; Andalibi, N. (2021). Algorithmic folk theories and identity: How TikTok users co-produce knowledge of identity and engage in algorithmic resistance. Proc. ACM HCI, 5(CSCW2), 305.
+</li>
+<li><span class="cite">@bishop2019gossip</span> Bishop, S. (2019). Managing visibility on YouTube through algorithmic gossip. New Media &amp; Society, 21(11–12).
+</li>
+<li><span class="cite">@cotter2019visibility</span> Cotter, K. (2019). Playing the visibility game: How digital influencers and algorithms negotiate influence on Instagram. New Media &amp; Society, 21(4).
+</li>
+<li><span class="cite">@delmonaco2024shadowban</span> Delmonaco, D., Mayworm, S., Thach, H., Guberman, J., Augusta, A., &amp; Haimson, O. L. (2024). "What are you doing, TikTok?": How marginalized social media users perceive, theorize, and "prove" shadowbanning. Proc. ACM HCI, 8(CSCW1).
+</li>
+<li><span class="cite">@kojah2025dialing</span> Kojah, S. A., Zhang, B. Z., Are, C., Delmonaco, D., &amp; Haimson, O. L. (2025). "Dialing it back:" Shadowbanning, invisible digital labor, and how marginalized content creators attempt to mitigate the impacts of opaque platform governance. Proc. ACM HCI, 9(1), GROUP12.
+</li>
+<li><span class="cite">@cdt2022shadowban</span> Center for Democracy &amp; Technology (2022-04-26). Shedding Light on Shadowbanning.
+</li>
+<li><span class="cite">@lemerrer2021shadowban</span> Le Merrer, E., Morgan, B., &amp; Trédan, G. (2021). Setting the record straighter on shadow banning. arXiv 2012.05101v2.
+</li>
+<li><span class="cite">@ibrahim2026visibility</span> Ibrahim, H., &amp; Girmay, T. (2026). Auditing differential visibility of political content on TikTok. arXiv 2607.17356.
+</li>
+<li><span class="cite">@simmons2011falsepositive</span> Simmons, J. P., Nelson, L. D., &amp; Simonsohn, U. (2011). False-positive psychology. Psychological Science, 22(11), 1359–1366.
+</li>
+<li><span class="cite">@ig2021sheddinglight</span> Instagram: Shedding More Light on How Instagram Works（Adam Mosseri，2021-06-08，2023-05-31 更新）。
+</li>
+<li><span class="cite">@ig_recs_eligibility</span> Instagram Creators: What Creators Need To Know About Instagram Recommendations（2022-08-30，2023-04-25 更新）。
+</li>
+<li><span class="cite">@tc2022accountstatus</span> TechCrunch: Instagram's new transparency tools will tell you if your content is ineligible to be recommended（2022-12-07）。
+</li>
+<li><span class="cite">@smt2025hashtags</span> Social Media Today: Instagram 话题标签数量限制（2025-12-18）。
+</li>
+<li><span class="cite">@hootsuite2022hashtags</span> Hootsuite 博客：Instagram executive suggests hashtags don't affect reach（2022-03-22）。
+</li>
+<li><span class="cite">@petapixel2025linkinbio</span> PetaPixel: 'Link in Bio' Rumor Not True, Says Instagram Chief（2025-07-25）。
+</li>
+<li><span class="cite">@om2026caption</span> OnlineMarketing.de: Instagram-Chef räumt mit Caption-Mythos auf（2026-06-16）。
+</li>
+<li><span class="cite">@buffer2026besttime</span> Buffer: The Best Time to Post on TikTok in 2026（2026-09-14）。
+</li>
+<li><span class="cite">@buffer2025frequency</span> Buffer: How Often Should You Post on TikTok（2025-10-08）。
+</li></ul></div>
+</main>
+</body>
+</html>
