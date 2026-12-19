@@ -1,0 +1,240 @@
+# WO-12 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-19（NZDT 晚间，UTC 为 2026-12-19 上午）经任务会话的网页检索与抓取工具读取，
+# accessed 写 UTC 日期 2026-12-19。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 未使用：TikTok 支持中心的分析说明页被 robots 规则拒绝抓取；Search Engine Land 的 TikTok SEO 文章两次被抓取服务限流，未读到；
+# Campaign Asia 的 Publicis 文章正文仍未抓到，只沿用 WO-08 已登记的标题（campaignasia2026trends，本单不重复登记）。
+sources:
+  # ---------- 预测的上限 ----------
+  - key: szabo2010predicting
+    type: PAPER
+    url: https://arxiv.org/pdf/0811.0405
+    title: "Predicting the popularity of online content"
+    published: 2010-08   # Communications of the ACM 53(8)；Szabo, Huberman（HP Labs）；arXiv 0811.0405
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-11
+    excerpt: "A strong linear correlation was found between the logarithmically transformed popularities at early and later times."
+    excerpt_2: "The PCC is 0.92 after about 5 days."
+    excerpt_3: "It is already 0.98 after the 5th digg hour, and it is as strong as 0.993 after the 12th."
+    excerpt_4: "measuring access to given stories during the first two hours allows us to forecast"
+    excerpt_5: "downloads of Youtube videos need to be followed for 10 days"
+    excerpt_6: "10% accuracy is reached within about 2 hours on Digg vs. 10 days on Youtube"
+    note: >-
+      抓取工具转述：摘要说 Digg 的内容很快过时，所以比 YouTube 更早可预测；这一解释未见原文摘录，只写进 note。
+      YouTube 的预测目标是第 30 天的观看数（抓取工具转述，未见原句）。
+
+  - key: martin2016limits
+    type: PAPER
+    url: https://arxiv.org/pdf/1602.01013
+    title: "Exploring limits to prediction in complex social systems"
+    published: 2016-02-02   # arXiv 1602.01013v1；WWW 2016；Martin, Hofman, Sharma, Anderson, Watts
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-12
+    excerpt: "How predictable is success in complex social systems?"
+    excerpt_2: "our best performing models can explain less than half of the variance in cascade sizes"
+    excerpt_3: "predictive performance would be bounded well below deterministic accuracy"
+    excerpt_4: "such performance requires a homogeneous system and perfect ex-ante knowledge of it"
+    excerpt_5: "even a small degree of uncertainty in estimating product quality"
+    excerpt_6: "leads to substantially more restrictive bounds on predictability"
+    excerpt_7: "adding a user's past success leads to a large bump in model performance: R2 increases to 0.42 on the unrestricted dataset"
+    excerpt_8: "up to 0.48 on the restricted dataset"
+    excerpt_9: "Even after including past success of tweets, R2 stays well below 0.05."
+    excerpt_10: "the dataset contains 852M tweets by 51M users"
+    excerpt_11: "all tweets from the month of February 2015 containing URLs"
+    note: >-
+      excerpt_7 原文的 R² 在 PDF 中渲染为"R 2"并换行；excerpt_9 指只用内容特征（含链接过往成功）的模型。
+      抓取工具转述：只用基本用户特征时 R² 接近 0.2；本单未登记这一数字，不承载论断。论文未使用"首小时"之类的早期计数特征（抓取工具核对结论）。
+
+  - key: salganik2006unpredictability
+    type: PAPER
+    url: https://pdodds.w3.uvm.edu/research/papers/years/2006/salganik2006a.pdf
+    title: "Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market"
+    published: 2006-02-10   # Science 311: 854–856；Salganik, Dodds, Watts
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "Increasing the strength of social influence increased both inequality and unpredictability of success."
+    excerpt_2: "The best songs rarely did poorly, and the worst rarely did well, but any other result was possible."
+    excerpt_3: "14,341"
+    note: excerpt_3 是参与人数，原文出现在实验设计部分（抓取工具读出，句子未完整引用）。
+
+  - key: hofman2017prediction
+    type: PAPER
+    url: https://www.microsoft.com/en-us/research/publication/prediction-explanation-social-systems
+    title: "Prediction and explanation in social systems"
+    published: 2017-02-03   # Science 355(6324): 486–488；Hofman, Sharma, Watts；DOI 10.1126/science.aal3856
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-11-22
+    excerpt: "First, current practices for evaluating predictions must be better standardized."
+    excerpt_2: "Second, theoretical limits to predictive accuracy in complex social systems must be better characterized,"
+    excerpt_3: "thereby setting expectations for what can be predicted or explained."
+    excerpt_4: "Third, predictive accuracy and interpretability must be recognized as complements, not substitutes,"
+
+  # ---------- 早期探测与推广响应 ----------
+  - key: chen2013latent
+    type: PAPER
+    url: https://arxiv.org/pdf/1302.3639
+    title: "A Latent Source Model for Nonparametric Time Series Classification"
+    published: 2013   # arXiv 1302.3639；Chen（MIT）, Nikolov（Twitter）, Shah（MIT）
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "we propose a latent source model for time series"
+    excerpt_2: "in advance of Twitter 79% of the time, with a mean early advantage of 1 hour and 26 minutes"
+    excerpt_3: "a true positive rate of 95%, and a false positive rate of 4%"
+    excerpt_4: "We sampled 500 examples of trends at random from a list of June 2012 news trends"
+    excerpt_5: "We also sampled 500 examples of non-trends at random from a list of n-grams"
+    note: >-
+      抓取工具报告两类样本数量被刻意设为相等（平衡样本）；这是本单推演 B 计算精确率的前提，正文按原文的 500 与 500 写。
+      麻省理工新闻稿（2012-11-01）写训练集为趋势与非趋势各 200 个，与论文的抽样数口径不同，本单只用论文。抓取页未写明会议名称。
+
+  - key: rizoiu2017hip
+    type: PAPER
+    url: https://www.arxiv.org/pdf/1602.06033
+    title: "Expecting to be HIP: Hawkes Intensity Processes for Social Media Popularity"
+    published: 2017-04   # WWW 2017（Perth）；Rizoiu, Xie, Sanner, Cebrian, Yu, Van Hentenryck；arXiv 1602.06033
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-05
+    excerpt: "This work supplies the missing link between exogenous inputs from public social media platforms"
+    excerpt_2: "we can identify videos that have a high potential to become viral"
+    excerpt_3: "as well as those for which promotions will have hardly any effect"
+    excerpt_4: "lower the average error by 28.6% from approaches based on popularity history"
+    excerpt_5: "a collection of 13K+ most actively discussed YouTube videos"
+    excerpt_6: "WWW 2017, April 3–7, 2017, Perth, Australia."
+    note: 抓取工具转述：预测假定计划中的推广是已知的；论文把推广收益很低的视频称为"不可推广"。后者未读到原句，不承载论断。
+
+  - key: lee2025drift
+    type: PAPER
+    url: https://arxiv.org/abs/2507.19863
+    title: "Anchoring Trends: Mitigating Social Media Popularity Prediction Drift via Feature Clustering and Expansion"
+    published: 2025-07-26   # arXiv 2507.19863v1；Lee, Wu, Qiu, Chen, Kang, Lin, Chou, Hsu；未见正式发表
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "prediction drift, where models trained on historical data rapidly degrade"
+    excerpt_2: "To address this temporal distribution shift"
+    excerpt_3: "SMP-Video dataset containing 6K TikTok short-form videos from 4.5K users"
+    excerpt_4: "Experiments demonstrate that AMCFG significantly enhances both predictive accuracy and temporal robustness"
+    note: excerpt_3 出自 PDF 第 5.1 节（https://arxiv.org/pdf/2507.19863，抓取副本时间未给出）；摘要本身未写平台与数据集。
+
+  # ---------- 平台的趋势与早期信号工具 ----------
+  - key: tiktok_trends_help
+    type: PLATFORM_DOC
+    url: https://ads.tiktok.com/help/article/how-to-use-trends
+    title: "How to use Trends"
+    published: 2026-07   # 页面标注 Last updated: July 2026
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-09
+    excerpt: "displays trending hashtags by industry in the Creative Center"
+    excerpt_2: "Search or filter by industry or time frame"
+    excerpt_3: "learn more about its trendline, related videos, audience insights, regional popularity, and related hashtags"
+    excerpt_4: "Last updated: July 2026"
+    note: >-
+      抓取工具核对结论：页面未写热度或趋势线的计算方法、数据更新频率，也未写数据来自广告、自然内容还是两者；
+      页面标题与元描述提到歌曲、创作者与视频，正文只说明话题标签。同站 Creative Center 说明页（下一条）也只说明话题标签。
+
+  - key: tiktok_creativecenter_help
+    type: PLATFORM_DOC
+    url: https://ads.tiktok.com/help/article/creative-center
+    title: "About Creative Center"
+    published: 2026-07   # 页面标注 Last updated: July 2026
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "a collection of high-performing creatives from the TikTok platform"
+    excerpt_2: "Last updated: July 2026"
+    note: excerpt 是该页对 Top Ads 的描述；抓取工具核对结论：页面未写趋势数据的来源或方法，只在链接参数里出现 period=30 与 region=US。
+
+  - key: tiktok2024searchinsights
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/creator-search-insights
+    title: "Creator Search Insights"
+    published: 2024-03-13
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "Creator Search Insights will surface topics that are searched for often."
+    excerpt_2: "These topics are searched for often, but aren't featured in a large number of videos on TikTok."
+    excerpt_3: "Creators can also filter for content gap topics."
+    excerpt_4: "Creators can see which topics are most popular based on a popularity score or the Recommended Topic label"
+    excerpt_5: "available in select regions, that gives creators insight into topics people are searching for"
+    excerpt_6: "Search value will also factor into the Creator Rewards Program"
+    excerpt_7: "Creators can start tapping into these insights by typing \"Creator Search Insights\" in the search bar."
+    note: >-
+      带 ?lang=en 参数的地址第一次抓取报服务器错误，换本地址读到。抓取工具核对结论：页面没有说创作者能看到自己视频的搜索表现或带来观看的搜索词，
+      也没有列出开放地区。标题用新闻稿栏目名，页面实际标题未读出。
+
+  - key: tc2023reelstrends
+    type: CASE
+    url: https://techcrunch.com/2023/04/14/instagram-reels-creator-focused-updates-dedicated-trending-section
+    title: "Instagram rolls out new creator-focused updates for Reels, including a dedicated trending section"
+    published: 2023-04-14   # 作者 Aisha Malik
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-12
+    excerpt: "adding a dedicated destination for trending audio and hashtags on Reels"
+    excerpt_2: "creators will be able to see the top trending songs on Reels"
+    excerpt_3: "They will be able to see how many times the audio has been used"
+    note: >-
+      抓取工具转述：入口是专业面板里的"Check today's Reels Trends"；文章没有说明排序方法与开放市场（文中的国家列表属于礼物功能）。
+      标题为按 URL 推断的文章标题，抓取结果未给出页面标题。
+
+  # ---------- 数据延迟 ----------
+  - key: metaig_mediainsights
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/
+    title: "Instagram Media Insights"
+    published: null
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-26
+    excerpt: "Data used to calculate metrics can be delayed up to 48 hours."
+    excerpt_2: "Metrics data is stored for up to 2 years."
+    excerpt_3: "Story media metrics are only available for 24 hours."
+    excerpt_4: "report organic interaction metrics only; interactions on ads containing a media object are not counted."
+    excerpt_5: "Total number of times IG Media has been played on Instagram."
+    note: >-
+      与 WO-11 登记的同一文档；本单读取的是 developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights.md 版本。
+      excerpt_5 是 views 的定义，原页标注 Metric in development。页面未出现 real time 字样（抓取工具核对结论）。
+
+  - key: fivetran_tiktok_latency
+    type: CASE
+    url: https://fivetran.com/docs/connectors/applications/tiktok-organic/troubleshooting/video-metrics-not-matching-tiktok-website
+    title: "Why Don't Video Metrics in My Destination Match TikTok?"
+    published: null
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "The TikTok Insights API has a 24-48 hour data latency for the following video metric fields:"
+    excerpt_2: "As a result, recent updates and user activity shown in TikTok may take up to two days to appear in your destination."
+    note: 第三方数据接入工具的文档，不是 TikTok 官方说明；抓取工具转述受影响字段包括观看、点赞、评论、分享、覆盖与观看时长等。
+
+  # ---------- 趋势寿命与早期动作的案例 ----------
+  - key: adnews2026trends
+    type: CASE
+    url: https://www.adnews.com.au/news/tiktok-trends-in-australia-last-just-three-days-on-average
+    title: "TikTok trends in Australia last just three days on average"
+    published: 2026-04-15
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "a Publicis Groupe APAC and TikTok whitepaper released today"
+    excerpt_2: "analysed through Publicis Groupe ANZ's Cultural Fluency intelligence engine"
+    excerpt_3: "The median TikTok trend lifespan in Australia is just three days"
+    excerpt_4: "with 55.9% of trends vanishing within a work week"
+    excerpt_5: "the 27% of trends that sustain relevance beyond two weeks"
+    excerpt_6: "more than double the US benchmark of 29 days"
+    excerpt_7: "lifestyle and vlog content holds for a median 74 days"
+    note: >-
+      与 WO-08 的 mi2026trends、campaignasia2026trends 是同一份 Publicis 与 TikTok 白皮书的不同报道，证据不独立。
+      抓取工具核对结论：文章未写趋势如何识别、样本量与时间段。excerpt_6 与 excerpt_7 据抓取工具说是新西兰内容的比较，原文片段未写地名，本单不使用这两段。
+
+  - key: hootsuite2025early
+    type: CASE
+    url: https://blog.hootsuite.com/experiment-instagram-early-engagement/
+    title: "Does early engagement on Instagram boost reach? We tested it"
+    published: 2025-03-19
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "we ran a two-week experiment with a single Instagram account"
+    excerpt_2: "Sending DMs to 5-10 friends"
+    excerpt_3: "Sharing the carousel in Stories"
+    excerpt_4: "Week 2 posts reached nearly 3x more people than Week 1 posts."
+    excerpt_5: "our average reach more than tripled (18 → 60.6)"
+    excerpt_6: "isolate early engagement as the variable"
+    excerpt_7: "slight visual tweaks"
+    note: >-
+      抓取工具转述：每周 3 条轮播帖，第 2 周保持发布时间与文案，加入首小时互动动作；文章没有局限性一节。
+      标题为按 URL 推断的文章标题，抓取结果未给出页面标题。
