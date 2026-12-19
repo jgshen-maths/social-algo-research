@@ -1,0 +1,284 @@
+# WO-11 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-19（NZDT 下午，UTC 为 2026-12-19 凌晨）经任务会话的网页检索与抓取工具读取，
+# accessed 写 UTC 日期 2026-12-19。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 未使用：Montoya 等（Psychological Bulletin 2017）单纯曝光效应元分析的 PubMed 页返回浏览器验证页，未读到摘要；
+# ACM 数字图书馆的 Schafer 等全文 PDF 抓取失败，改用 CrossRef 元数据中的摘要；
+# Meta 商业帮助中心未检索到可抓取的 Brand Lift 说明页，改用开发者文档的 Lift Study 页（该页未提到 Brand Lift）。
+sources:
+  # ---------- 爆款之后 ----------
+  - key: sangiorgio2024viral
+    type: PAPER
+    url: https://arxiv.org/abs/2407.13549
+    title: "Evaluating the effect of viral news on social media engagement"
+    published: 2024-07-18   # arXiv 2407.13549v1；Sangiorgio, Di Marco, Etta, Cinelli, Cerqueti, Quattrociocchi；未见正式发表
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "This study examines Facebook and YouTube content from over a thousand news outlets in four European languages"
+    excerpt_2: "from 2018 to 2023, using a Bayesian structural time-series model to evaluate the impact of viral posts."
+    excerpt_3: "Our results show that most viral events do not significantly increase engagement and rarely lead to sustained growth."
+    excerpt_4: "The virality effect usually depends on the engagement trend preceding the viral post, typically reversing it."
+    excerpt_5: "When news emerges unexpectedly, viral events enhances users' engagement, reactivating the collective response process."
+    excerpt_6: "it represents the final burst of that growth process, followed by a decline in attention."
+    excerpt_9: "In contrast, when virality manifests after a sustained growth phase,"
+    excerpt_7: "Moreover, quick viral effects fade faster, while slower processes lead to more persistent growth."
+    excerpt_8: "in about 50% of cases, the impact either fades out within the first week"
+    note: >-
+      excerpt_8 出自 HTML 全文 4.2 节（抓取工具副本时间未给出）。抓取工具转述：Facebook 数据为 1,126 个页面、约 4,335 万条帖子，
+      YouTube 为 758 个频道、769,795 条视频，"爆发"按 z 分数大于 3（Facebook）与 2.5（YouTube）定义；这些数字未见原文摘录，不承载论断。
+
+  - key: schafer2025blowup
+    type: PAPER
+    url: https://api.crossref.org/works/10.1145%2F3711001
+    title: "'I Blow Up': Understanding TikTok Users' Reactions to Sudden Social Media Attention"
+    published: 2025-05-02   # Proceedings of the ACM on Human-Computer Interaction；Schafer, Denton, Seelhoff, Vo, Garcia, Madan, Mudbhary, Tang, Starbird；DOI 10.1145/3711001
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-06
+    excerpt: "In this study, we seek to better understand the experiences of creators who received a burst of attention,"
+    excerpt_2: "as identified by their participation in a trend highlighting an earlier video that had ''blown up.''"
+    excerpt_3: "Through mixed-methods analysis of TikTok trace data and interviews,"
+    excerpt_4: "we show that massive surges in attention can have significant, varied, and long-lasting impacts on creators"
+    excerpt_5: "These include a short-term increase in views and sharing more similar content,"
+    excerpt_6: "and posting more content responding to other content on the platform."
+    excerpt_7: "led to shifts"
+    excerpt_8: "in creators' conceptualizations of themselves, the platform, and their audiences."
+    note: "摘要取自 CrossRef 元数据；ACM 全文 PDF 抓取失败，样本量与观察期未读到。excerpt_7 的完整句为 algorithmically-mediated bursts of attention led to shifts。"
+
+  - key: guinaudeau2022fifteen
+    type: PAPER
+    url: http://kevinmunger.com/pdfs/tiktok.pdf
+    title: "Fifteen Seconds of Fame: TikTok and the Supply Side of Social Video"
+    published: 2022   # Computational Communication Research 4(2): 463–485；Guinaudeau, Munger, Votta
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "1,998,642 tiktoks from the 11,546 accounts we have encountered and scraped as of October, 6th 2020"
+    excerpt_2: "on TikTok the top 20% of the videos rake in 75.76% of views"
+    excerpt_3: "H2: The relationship between followers and average video views is weaker for TikTok than YouTube."
+    excerpt_4: "this difference is not robust to permutations of our sample"
+    note: "账号为政治相关账号（抓取工具转述）；数据是截面快照，没有测量单个账号观看量的时间延续。抓取工具转述 TikTok 与 YouTube 账号内观看基尼系数中位数为 0.70 与 0.62，未见原文摘录。"
+
+  # ---------- 关注不等于心智 ----------
+  - key: john2017liking
+    type: PAPER
+    url: https://dash.harvard.edu/bitstream/1/32062564/1/john%2c%20emrich%2cgupta%2cnorton_does-liking-lead-to-loving.pdf
+    title: "Does \"Liking\" Lead to Loving? The Impact of Joining a Brand's Social Network on Marketing Outcomes"
+    published: 2017   # Journal of Marketing Research 54(1)；John, Emrich, Gupta, Norton；本页为哈佛 DASH 存档稿
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "Does “liking” a brand on Facebook cause a person to view it more favorably?"
+    excerpt_2: "Or is “liking” simply a symptom of being fond of a brand?"
+    excerpt_3: "Instead, it appears that being fond of a brand leads consumers to purchase that brand’s offerings."
+    excerpt_4: "Taken together, these five experiments make two primary contributions (summarized in Table 1)."
+    excerpt_5: "Second, inducing a consumer to “like” a brand may enhance his friends’ willingness to try the brand;"
+    excerpt_6: "Experiment 3 is a field experiment in which we partnered with a new cosmetics brand, Grace Choi."
+    excerpt_7: "brand attitudes and purchasing are predicted by consumers’ preexisting fondness for brands"
+    excerpt_8: "are the same regardless of when and whether consumers “like” brands"
+    excerpt_9: "the mere act of “liking” a brand has no positive first-order effect on consumer attitudes or purchases"
+    excerpt_10: "We find no evidence of direct, first-order benefits from inducing consumers to “like” brands on FB"
+    excerpt_11: "(N > 14,000)"
+    note: >-
+      excerpt_7、excerpt_8 与 excerpt_11 出自摘要，excerpt_9 与 excerpt_10 出自总讨论（审计第 1 轮后补抓）。
+      抓取工具转述摘要另含两项元分析，未见原文摘录，不承载论断。
+
+  - key: mochon2017likes
+    type: PAPER
+    url: https://freemannews.tulane.edu/2017/03/02/facebook-likes-dont-work-like-marketers-think-they-do
+    title: "Facebook ‘likes’ don’t work like marketers think they do"
+    published: 2017-03-02   # 杜兰大学新闻稿，介绍 Mochon, Johnson, Schwartz, Ariely, What Are Likes Worth? A Facebook Page Field Experiment（Journal of Marketing Research 2017）
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "The team invited new customers to take a survey and randomly invited them to like Vitality’s Facebook page."
+    excerpt_2: "The team monitored both groups for four months and found no difference in reward points earned."
+    excerpt_3: "Vitality then paid Facebook to display two posts per week to the liking group for two months."
+    excerpt_4: "That group earned 8 percent more reward points than those in the control group."
+    excerpt_5: "Authors suspect that the ads were effective because they were more likely to reach customers."
+    excerpt_6: "pending publication in the Journal of Marketing Research"
+    note: "研究对象是 Discovery Health 的健康计划 Discovery Vitality，结果变量是健康行为积分，不是购买。新闻稿未给出样本量。抓取工具转述：作者推测未付费推广的帖子因 Facebook 算法限制而到达不了粉丝。"
+
+  - key: metaig_mediainsights
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights/
+    title: "Instagram Media Insights"
+    published: null
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "The number of Instagram users following your app user's Instagram professional account."
+    excerpt_2: "The number of times your profile was visited."
+    excerpt_3: "The number of actions people take when they visit your profile after engaging with your post."
+    excerpt_4: "Number of unique Instagram users that have seen the reel at least once."
+    excerpt_5: "Number of shares of the reel."
+    note: >-
+      excerpt 至 excerpt_3 分别是 follows、profile_visits、profile_activity 的说明；抓取工具读到的指标表把这三项的适用媒体类型
+      列为 FEED（帖子）与 STORY，reach、views、shares 另列 REELS。即本单抓取的页面中未见 Reels 的 follows 与 profile_visits；
+      这是开发者接口的说明，应用内洞察页面是否显示未核对。
+
+  - key: tiktok_analytics_intro
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/creator-academy/en/article/tool-analytics-intro
+    title: "TikTok Creator Academy: tool-analytics-intro"
+    published: null
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "your profile views, toggling between a seven-day and 28-day view."
+    excerpt_2: "times of the day or week when followers are most active on TikTok."
+    excerpt_3: "the change in follower growth compared to the previous period"
+    excerpt_4: "Learn your viewers' gender, age, and location distribution."
+    note: "抓取工具报告：本次抓取的说明页未见新老观看者（new / returning viewers）与按单条视频的新增粉丝。与 WO-05 登记的同一页一致。"
+
+  - key: t3n2026mosseri
+    type: CASE
+    url: https://t3n.de/news/instagram-chef-mosseri-warum-viele-reels-views-kein-zeichen-fuer-erfolg-sind-1744320/
+    title: "Du bewertest deine Reels falsch: Was Instagram-Chef Mosseri wirklich wichtig findet"
+    published: 2026-06-30   # t3n；报道 Mosseri 在 Threads 发布的关于 Instagram 洞察的视频
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "Das Wichtigste, worauf ihr euch konzentrieren solltet, ist nicht die Reichweite eures Posts"
+    excerpt_2: "Entscheidend sei vielmehr, ob Menschen die Kurzvideos teilen, speichern oder weiterschicken."
+    excerpt_3: "Unconnected Reach die Reichweite außerhalb der bestehenden Followerschaft"
+    note: "只有 excerpt 是 Mosseri 原话（德文转述的引语）；excerpt_2 与 excerpt_3 是文章作者的话。"
+
+  # ---------- 内容怎样留下品牌与记忆 ----------
+  - key: akpinar2017valuable
+    type: PAPER
+    url: https://faculty.wharton.upenn.edu/wp-content/uploads/2017/01/Valuable-Virality.pdf
+    title: "Valuable Virality"
+    published: 2017   # Journal of Marketing Research 54(2)；Akpinar, Berger；本页为沃顿教师主页存档稿
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "emotional appeals (which use drama, mood, music, and other emotion-eliciting strategies) are more likely to be shared."
+    excerpt_2: "Informative appeals, in contrast, boost brand evaluations and purchase"
+    excerpt_3: "emotional brand-integral ads boost sharing while also bolstering brand-related outcomes."
+    excerpt_4: "Ads in which the brand is clearly part of the story were rated high on brand integralness"
+    excerpt_5: "making the brand an integral part of emotional appeals does not, in fact, reduce shares."
+    excerpt_6: "We analyze hundreds of ads from Unruly, the most prominent viral ad–tracking platform."
+    note: >-
+      抓取工具转述：现场研究约 240 条广告（2013-06），分享按上线后六个月跟踪；三项实验分别为 131、140、149 人；
+      研究 2 的实际分享率约为情绪且融入品牌 70%、情绪未融入 68%、信息型 48%。这些数字未见原文摘录，不承载论断。
+
+  - key: teixeira2014entertain
+    type: PAPER
+    url: https://www.media.mit.edu/publications/why-when-and-how-much-to-entertain-consumers-in-advertisements-a-web-based-facial-tracking-field-study-1/
+    title: "Why, When, and How Much to Entertain Consumers in Advertisements? A Web-Based Facial Tracking Field Study"
+    published: 2014   # Marketing Science 33(6): 809–827；Teixeira, Picard, el Kaliouby
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "We collected data in a large scale field study using 82 ads"
+    excerpt_2: "how different levels of entertainment affect purchases by endogenizing viewing interest."
+    excerpt_3: "We find that entertainment has an inverted U-shape relationship to purchase intent."
+    excerpt_4: "that which comes before the brand versus that which comes after."
+    excerpt_5: "the latter is positively associated with purchase intent while the former is not."
+    note: "excerpt 的原文结构按抓取工具返回照录。抓取工具转述观看者为 178 人，未见原文摘录，不承载论断。结果变量是自评购买意向，不是实际购买。"
+
+  - key: chiossi2023shortform
+    type: PAPER
+    url: https://arxiv.org/abs/2302.03714v1
+    title: "Short-Form Videos Degrade Our Capacity to Retain Intentions: Effect of Context Switching On Prospective Memory"
+    published: 2023   # CHI 2023；Chiossi 等；arXiv 2302.03714
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-08
+    excerpt: "We conducted a between-subjects experiment (N=60)"
+    excerpt_2: "We found that the TikTok condition significantly degraded the users' performance in this task."
+    excerpt_3: "As none of the other conditions (Twitter, YouTube, no activity) had a similar effect"
+    excerpt_4: "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems"
+    note: "excerpt_4 来自 arXiv 页面的 Journal reference 字段。"
+
+  # ---------- 重复、间隔与遗忘 ----------
+  - key: sahni2015spacing
+    type: PAPER
+    url: https://ideas.repec.org/a/kap/qmktec/v13y2015i3d10.1007_s11129-015-9159-9.html
+    title: "Effect of temporal spacing between advertising exposures: Evidence from online field experiments"
+    published: 2015-09   # Quantitative Marketing and Economics 13(3): 203–247；Navdeep S. Sahni
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-10-25
+    excerpt: "I create an individual-level data set with exogenous variation in ad exposure and its spacing"
+    excerpt_2: "purchasing from the advertiser and (2) this increase carries over to future purchase occasions."
+    excerpt_3: "Importantly, I also find evidence for the spacing effect: the likelihood of a product’s purchase increases"
+    excerpt_4: "if it’s ads are spread apart rather than bunched together,"
+    excerpt_5: "even if spreading apart involves shifting some ads away from the purchase occasion."
+    excerpt_6: "I build a new memory-based model of how advertising influences consumer behavior."
+    excerpt_7: "Using a nested test, I reject the restrictions imposed by the canonical goodwill stock model"
+    note: "摘要未给出样本量与效应大小；研究场景为线上广告的现场实验（论文正文为餐馆搜索网站，抓取未覆盖，未核实）。"
+
+  - key: murre2015ebbinghaus
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/
+    title: "Replication and Analysis of Ebbinghaus’ Forgetting Curve"
+    published: 2015   # PLOS ONE 10(7): e0120644；Murre, Dros
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-11-11
+    excerpt: "We present a successful replication of Ebbinghaus' classic forgetting curve from 1880 based on the method of savings."
+    excerpt_2: "One subject spent 70 hours learning lists and relearning them after 20 min, 1 hour, 9 hours, 1 day, 2 days, or 31 days."
+    excerpt_3: "The results are similar to Ebbinghaus' original data."
+    excerpt_4: "it is not completely smooth but most probably shows a jump upwards starting at the 24 hour data point."
+
+  - key: sethuraman2011elasticity
+    type: PAPER
+    url: https://www.Gwern.net/doc/economics/advertising/2011-sethuraman.pdf
+    title: "How Well Does Advertising Work? Generalizations from Meta-Analysis of Brand Advertising Elasticities"
+    published: 2011   # Journal of Marketing Research 48(3)；Sethuraman, Tellis, Briesch；本页为第三方存档的论文 PDF
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "the authors conduct a meta-analysis of 751 short-term and 402 longterm direct-to-consumer brand advertising"
+    excerpt_2: "elasticities estimated in 56 studies published between 1960 and 2008."
+    excerpt_3: "the average short-term advertising elasticity is .12, which is substantially lower"
+    excerpt_4: "the mean long-term advertising elasticity is .24, which is much lower than the implied mean"
+    excerpt_5: "there has been a decline in the advertising elasticity over time;"
+    excerpt_6: "advertising elasticity is higher (1) for durable goods than nondurable goods, (2) in the early stage"
+
+  # ---------- 测量 ----------
+  - key: gordon2019comparison
+    type: PAPER
+    url: https://www.kellogg.northwestern.edu/faculty/gordon_b/files/fb_comparison.pdf
+    title: "A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook"
+    published: 2019   # Marketing Science 38(2): 193–225；Gordon, Zettelmeyer, Bhargava, Chapsky；本页为作者主页存档稿
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-18
+    excerpt: "Using data from 15 US advertising experiments at Facebook comprising 500 million user-experiment observations"
+    excerpt_2: "1.6 billion ad impressions"
+    excerpt_3: "The observational methods often fail to produce the same effects as the randomized experiments"
+    excerpt_4: "Generally, the observational methods overestimate ad effectiveness relative to the RCT,"
+    excerpt_5: "although in some cases, they significantly underestimate effectiveness"
+    excerpt_6: "in half of our studies, the estimated percentage increase in purchase outcomes is off by a factor of three"
+    note: "抓取只读到全文前 100,000 字符，结论节未读。"
+
+  - key: tiktok_brandlift
+    type: PLATFORM_DOC
+    url: https://ads.tiktok.com/help/article/tiktok-brand-lift-studies
+    title: "About TikTok Brand Lift Studies"
+    published: 2026-09   # 页面标注的最后更新月份
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-02
+    excerpt: "TikTok will create two randomized groups from a portion of your campaign's target audience"
+    excerpt_2: "an Exposed Group that sees your promoted content and a Control Group that does not."
+    excerpt_3: "such as awareness and ad recall"
+    excerpt_4: "TikTok Brand Lift studies can only be set up by your account manager."
+    excerpt_5: "Provide your account manager with the Campaign IDs of your recent campaigns"
+    note: "本单抓取的页面中未见最低预算、最低覆盖与问卷时点。"
+
+  - key: meta_liftstudies
+    type: PLATFORM_DOC
+    url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+    title: "Lift Study"
+    published: null
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: unknown
+    excerpt: "Facebook randomizes the audience for your ads and assigns Accounts Center accounts"
+    excerpt_2: "Defines a holdout percentage of the Accounts Center accounts who will not see ads."
+    excerpt_3: "After you run a study, Facebook calculates the difference between the test groups and control groups"
+    excerpt_4: "Create and run an experiment to measure your Facebook campaign's efficiency."
+    note: "抓取工具报告该页称 Conversion Lift 目前访问受限、需联系 Meta 代表，且该页未提到 Brand Lift。"
+
+  # ---------- 连载工具 ----------
+  - key: smt2021playlists
+    type: CASE
+    url: https://www.socialmediatoday.com/news/tiktok-launches-new-playlists-feature-to-group-clips-into-themed-collecti/597460
+    title: "TikTok Launches New 'Playlists' Feature to Group Clips into Themed Collections"
+    published: 2021-03-29
+    accessed: 2026-12-19
+    tool_copy_retrieved_at: 2026-12-16
+    excerpt: "enables users to group their TikTok clips into themed collections"
+    excerpt_2: "that playlist is then made available on your profile for visitors to check out."
+    excerpt_3: "TikTok has confirmed that Playlists is currently being tested with business and creator accounts"
+    excerpt_4: "each individual clip will only be eligible to be added to one playlist at a time"
+    note: "文章没有 TikTok 关于功能目的的说明；用于系列内容是作者自己的分析。"

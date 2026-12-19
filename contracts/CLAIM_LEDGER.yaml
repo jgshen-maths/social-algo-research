@@ -1142,6 +1142,8 @@ claims:
   status: active
   sources:
   - tellis2019virality
+  conflicts_with:
+  - C-WO11-08
 - id: C-WO09-03
   wo: WO-09
   statement: Shelepenkov 与 Kosonogov（CHB 2026，28 名 TikTok 常用者，脑电与心率、面部肌肉、皮肤电）：唤醒度更高、情绪更正面的短视频更可能被分享；生理信号模型解释力 R² = 0.51。实验室小样本，结果为自评分享意愿与点赞。
@@ -1468,6 +1470,160 @@ claims:
   evidence: SPECULATION
   status: active
   sources: []
+- id: C-WO11-01
+  wo: WO-11
+  statement: Sangiorgio 等（arXiv 2024，2018–2023 年一千多家欧洲新闻媒体的 Facebook 与 YouTube 内容，贝叶斯结构时间序列）：多数爆发不显著提高之后的互动，很少带来持续增长；作用取决于爆发前走势并常将其反转；作用出现越快消退越快，约 50% 的情形在第一周内消失或没有出现。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - sangiorgio2024viral
+- id: C-WO11-02
+  wo: WO-11
+  statement: Schafer 等（PACM HCI 2025，TikTok 痕迹数据与访谈）：注意力暴涨对创作者有显著、多样且持久的影响，包括短期观看增加、更多发布相似内容与回应内容，以及对自己、平台与受众看法的改变；观看增量摘要写的是短期。
+  evidence: PAPER
+  status: active
+  sources:
+  - schafer2025blowup
+- id: C-WO11-03
+  wo: WO-11
+  statement: Guinaudeau、Munger 与 Votta（CCR 2022，截至 2020-10-06 的 11,546 个账号、1,998,642 条 TikTok 视频）：前 20% 的视频拿走 75.76% 的观看；粉丝数与平均观看的关系在 TikTok 上弱于 YouTube 的差别对样本重组不稳健。只迁移账号内观看高度集中。
+  evidence: PAPER
+  status: active
+  sources:
+  - guinaudeau2022fifteen
+- id: C-WO11-04
+  wo: WO-11
+  statement: John 等（JMR 2017，五项实验，合计 N > 14,000）：品牌态度与购买由原有喜爱预测，与何时、是否点赞无关；只是点赞对态度与购买没有正向的一阶作用，点赞是原有喜爱的结果；让人点赞可能提高其朋友尝试该品牌的意愿。只迁移"关注是好感的结果而不是原因"。
+  evidence: PAPER
+  status: active
+  sources:
+  - john2017liking
+- id: C-WO11-05
+  wo: WO-11
+  statement: Mochon 等（JMR 2017，据杜兰大学新闻稿，与健康计划 Discovery Vitality 合作）：随机邀请点赞主页四个月内健康积分无差别；之后付费向点赞组每周展示两条帖子两个月，积分比对照组多 8%。只迁移"关注本身不改变行为，持续接触才起作用，而关注不保证接触"。
+  evidence: PAPER
+  status: active
+  sources:
+  - mochon2017likes
+- id: C-WO11-06
+  wo: WO-11
+  statement: Meta 开发者文档 Instagram Media Insights：follows、profile_visits、profile_activity 的适用媒体列为帖子与快拍，reach、views、shares 另列 Reels；TikTok Creator Academy：主页访问可看 7 天与 28 天，粉丝页显示活跃时段与相对上一周期的粉丝增长。本单抓取的页面中未见 Reels 的 follows 与 TikTok 按单条视频的新增粉丝。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - metaig_mediainsights
+  - tiktok_analytics_intro
+- id: C-WO11-07
+  wo: WO-11
+  statement: t3n 2026-06-30 报道 Mosseri 在 Threads 视频中说"最该关注的不是帖子的覆盖"；文章概括关键在分享、收藏、转发，并把未连接覆盖解释为现有粉丝之外的覆盖。只有第一句是 Mosseri 的话。
+  evidence: CASE
+  status: active
+  sources:
+  - t3n2026mosseri
+- id: C-WO11-08
+  wo: WO-11
+  statement: Akpinar 与 Berger（JMR 2017，Unruly 数百条广告与三项实验）：情绪诉求更易分享，信息诉求提高品牌评价与购买；品牌作为情节一部分的情绪广告既提高分享又改善品牌结果，让品牌融入情绪诉求不减少分享。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - akpinar2017valuable
+  conflicts_with:
+  - C-WO09-02
+- id: C-WO11-09
+  wo: WO-11
+  statement: Teixeira、Picard 与 el Kaliouby（Marketing Science 2014，82 条广告的网络面部追踪现场研究）：娱乐程度与购买意向呈倒 U 形；品牌出现之后的娱乐与购买意向正相关，之前的不相关。结果变量是自评购买意向。
+  evidence: PAPER
+  status: active
+  sources:
+  - teixeira2014entertain
+- id: C-WO11-10
+  wo: WO-11
+  statement: Chiossi 等（CHI 2023，60 人组间实验）：中途刷 TikTok 显著降低需要记住待办意图的任务表现，刷 Twitter、YouTube 与不做事没有类似作用。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - chiossi2023shortform
+- id: C-WO11-11
+  wo: WO-11
+  statement: Sahni（QME 2015，线上广告现场实验）：广告提高购买可能性且延续到之后的购买时机；间隔效应：广告分散比集中更能提高购买，即使分散把部分广告挪离购买时机；拒绝商誉存量模型，提出基于记忆的模型。
+  evidence: PAPER
+  status: active
+  sources:
+  - sahni2015spacing
+- id: C-WO11-12
+  wo: WO-11
+  statement: Murre 与 Dros（PLOS ONE 2015）用节省法复现 Ebbinghaus 遗忘曲线（一名被试 70 小时，20 分钟至 31 天的重学间隔），结果与原始数据相似，24 小时处很可能有向上跳动。只迁移"遗忘先快后慢"的形状。
+  evidence: PAPER
+  status: active
+  sources:
+  - murre2015ebbinghaus
+- id: C-WO11-13
+  wo: WO-11
+  statement: Sethuraman、Tellis 与 Briesch（JMR 2011，56 项研究的 751 个短期与 402 个长期品牌广告弹性，1960–2008）：短期平均 0.12、长期 0.24，均低于早先估计，随时间下降，耐用品与生命周期早期更高。只作量级背景。
+  evidence: PAPER
+  status: active
+  sources:
+  - sethuraman2011elasticity
+- id: C-WO11-14
+  wo: WO-11
+  statement: Gordon 等（Marketing Science 2019，Facebook 15 项美国广告实验、5 亿用户—实验观测、16 亿次展示）：观察性方法常得不到与随机实验相同的结果，总体高估、有时明显低估；一半研究中购买提升百分比相差三倍。只迁移方向。
+  evidence: PAPER
+  status: active
+  sources:
+  - gordon2019comparison
+- id: C-WO11-15
+  wo: WO-11
+  statement: TikTok Brand Lift Studies（2026-09 更新）：从目标受众中建立随机曝光组与控制组，用问卷与统计方法衡量认知度与广告回忆等；只能由客户经理设置，建议提供近期广告系列编号以确保控制组未看过推广内容。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_brandlift
+- id: C-WO11-16
+  wo: WO-11
+  statement: Meta 开发者文档 Lift Study：把广告受众随机分到测试组或控制组，控制组按留出比例不看到广告，研究结束后计算两组差别；抓取工具报告 Conversion Lift 访问受限，该页未提到 Brand Lift。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta_liftstudies
+- id: C-WO11-17
+  wo: WO-11
+  statement: Social Media Today 2021-03-29：TikTok 合集（Playlists）把视频按主题归组并显示在主页，当时在企业与创作者账号测试，每条视频同一时间只能进一个合集；文章无功能目的与作用数据。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2021playlists
+- id: C-WO11-18
+  wo: WO-11
+  statement: 推演 A：账号观看有延续的高位时段（AR(1) 系数 0.7）时，爆款无因果作用下"爆款后 10 条 − 爆款前第 11 至 40 条"对数差约 0.24–0.25，对称窗口约 −0.02 至 0.02；系数为 0 时都接近 0；粉丝通道（每次观看 0.003 个关注、送达 10%、匹配度一半）只使之后每条对数观看提高约 0.003，是设定的算术结果；门槛改为 95 分位时远期基线差约 0.13–0.19、对称窗口约 0.01–0.05。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO11-19
+  wo: WO-11
+  statement: 推演 B：巩固幅度取决于接触时已忘多少时，同样 3 次接触的间隔排布（0、7、14 天）在相同距末次接触天数下回忆高于集中排布（1/7/28 天约 0.92/0.55/0.09 对 0.79/0.19/0.001），间隔收益参数为 0 时相同。只报告形状，本单不设计账号内间隔实验。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO11-20
+  wo: WO-11
+  statement: 推演 C：曝光按原有亲近度分配时，看过与没看过的回忆差约 26.2–26.8 个百分点，对被送达者的真实作用约 6.0，随机留出除以送达率约 4.9–6.2；亲近度不影响曝光时两者一致。只报告形状。
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO11-21
+  wo: WO-11
+  statement: 2026 年两平台上，紧接着发布同题材连载（标集数、TikTok 放入同一合集、不请人关注）比发布事先排好的不同题材，下一条视频的粉丝侧观看占比更高（Instagram 粉丝覆盖占比；TikTok 主页与关注页来源占比）。检验路径：S-02。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - mochon2017likes
+- id: C-WO11-22
+  wo: WO-11
+  statement: 2026 年两平台上，品牌或固定系列标识作为情节一部分出现，比只在片尾附加，不降低每千次观看分享数并提高 7 天后粉丝的回忆（控制出现时长后比较角色，X-008）。检验路径：S-03。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - akpinar2017valuable
 conflicts:
 - id: X-001
   claims:
@@ -1518,3 +1674,10 @@ conflicts:
   ruling: C-WO10-09（Proserpio 与 Zervas 2017）发现酒店开始回复后评价增加、评分上升、负面评分减少但负面评价更详细；C-WO10-10（Chevalier 等 2018）发现商家回复尤其刺激负面评价。两者都发现回复带来更多评价，分歧在负面：前者看评分均值与负面评分占比，后者看负面评价的数量与活动，结果变量不同；后者给出的机制是商家对负面评价回复得更多、更详细。没有证据表明其中一项测量有误。两者都是商家回复酒店评价，评价写一次就结束，都不是 2026 年短视频评论区，回复者也不是创作者。
   decided_in: WO-10
   outcome: 两条都保留，限定结果变量：C-WO10-09 只用于评分均值与负面占比，C-WO10-10 只用于负面评价的数量；不把回复带来更多评论读成评论区更正面。两平台上回复的作用按 WO-10 S-01 检验，同时报告每千次观看非创作者新评论数与负面评论占比。
+- id: X-008
+  claims:
+  - C-WO11-08
+  - C-WO09-02
+  ruling: C-WO09-02（Tellis 等 2019，YouTube 视频广告两项现场研究）发现品牌名出现得早、时间长、持续出现降低分享；C-WO11-08（Akpinar 与 Berger 2017，Unruly 广告与三项实验）发现品牌作为情节一部分的情绪广告既提高分享又改善品牌结果，让品牌融入情绪诉求不减少分享。两者操作的品牌变量不同：前者是品牌名在画面中的出现时点、时长与连续性（露出方式），后者是品牌在故事里是否扮演角色（编码为品牌融入程度）；一条品牌融入的广告可以出现得晚、时间短、间断出现。Teixeira 等 2014（C-WO11-09）发现品牌之后的娱乐与购买意向正相关，与"品牌和内容连在一起"的方向一致。没有证据表明其中一项的测量有误。三者都是 2013 年前后的长视频广告，都不是 2026 年的短视频推荐流。
+  decided_in: WO-11
+  outcome: 两条都保留，限定品牌变量：C-WO09-02 只用于品牌名的出现时点、时长与连续性，C-WO11-08 只用于品牌在情节里的角色；不把"融入情节"读成"早出现、长时间出现"，也不把"露出降低分享"读成"品牌融入降低分享"。两平台上的作用按 WO-11 S-03 检验：随机分配"融入情节"与"片尾附加"，并记录标识出现总秒数，两组出现时长相差超过 3 秒时结果归于露出方式。
