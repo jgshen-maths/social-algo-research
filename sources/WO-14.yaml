@@ -1,0 +1,296 @@
+# WO-14 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-20（UTC）经任务会话的网页检索与抓取工具读取，accessed 写 UTC 日期。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 论文卷期多经 Crossref 元数据接口核对（url 写该接口地址或论文页），正文未读的写明。
+# 未使用：TokBoard 歌曲回潮预印本（arXiv 2411.01239，30 首歌，样本太小、作者未署名于抓取页）；
+# 一篇 2026 年 Springer 期刊的 TikTok 议程设置论文（抓取失败，未读到内容）；各类"如何蹭热点"营销博客（无方法、无数据）。
+sources:
+  # ---------- 议程设置 ----------
+  - key: mccombs1972agenda
+    type: PAPER
+    url: https://fbaum.unc.edu/teaching/articles/POQ-1972-McCOMBS-176-87.pdf
+    title: "The Agenda-Setting Function of Mass Media"
+    published: 1972   # Public Opinion Quarterly 36(2), 176–187；McCombs 与 Shaw（Crossref 10.1086/267990 核对卷期）
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "To investigate the agenda-setting capacity of the mass media in the 1968 presidential campaign"
+    excerpt_2: "Respondents were selected randomly from lists of registered voters in five Chapel Hill precincts"
+    excerpt_3: "Between September 18 and October 6, 100 interviews were completed."
+    excerpt_4: "Only those not yet fully committed to a particular candidate were interviewed."
+    excerpt_5: "voters' independent judgments of what were the important issues was +.967"
+    excerpt_6: "Between minor item emphasis on the main campaign issues and voters' judgments, the correlation was +.979."
+    excerpt_7: "The existence of an agenda-setting function of the mass media is not proved by the correlations reported here, of course,"
+    excerpt_8: "it is stunningly successful in telling its readers what to think about."
+    excerpt_9: "The correlation between the major item emphasis on the main campaign issues carried by the media"
+    excerpt_10: "carried by the media and voters' independent judgments"
+    note: >-
+      excerpt_9、excerpt_10 与 excerpt_5 是 +.967 所在句子的前、中、后三段（审计回炉时补抓）；
+      excerpt_8 是论文引用 Cohen 的话，不是作者自己的发现。
+
+  - key: neuman2014dynamics
+    type: PAPER
+    url: https://deepblue.lib.umich.edu/handle/2027.42/106877?show=full
+    title: "The Dynamics of Public Attention: Agenda-Setting Theory Meets Big Data"
+    published: 2014-04   # Journal of Communication 64(2), 193–214，DOI 10.1111/jcom.12088（Crossref 核对）；Neuman、Guggenheim、Jang、Bae
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "29 political issues during 2012"
+    excerpt_5: "explore attention and framing in the traditional and social media"
+    excerpt_6: "Although the attentional dynamics of traditional and social media are correlated"
+    excerpt_2: "not a one‐way pattern from traditional media to a mass audience"
+    excerpt_3: "a complex and dynamic interaction"
+    excerpt_4: "the rhythms of attention in each respond to a significant degree to different drummers"
+    note: >-
+      摘录来自密歇根大学 Deep Blue 条目页上的摘要；抓取工具未给出数据条数，也未给出"哪类议题社交媒体领先"的原句，
+      本单不写社交媒体领先或跟随的具体方向（抓取工具称参考文献含 Granger 因果检验，只写进 note）。
+
+  - key: feezell2018agenda
+    type: PAPER
+    url: https://api.crossref.org/works/10.1177/1065912917744895
+    title: "Agenda Setting through Social Media: The Importance of Incidental News Exposure and Social Filtering in the Digital Era"
+    published: 2017-12-26   # Political Research Quarterly 71(2), 482–494（2018-06 刊期）；Jessica T. Feezell
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-16
+    excerpt: "By leveraging an original, longitudinal experiment,"
+    excerpt_2: "being exposed to political information through Facebook"
+    excerpt_3: "exhibit increased levels of issue salience consistent with the issues shared"
+    excerpt_4: "these effects are strongest among those with low political interest."
+    note: 摘要未写样本量与实验时长；本单未读正文，不写样本量。
+
+  - key: reuters2025dnr
+    type: CASE
+    url: https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary
+    title: "Digital News Report 2025: Executive summary"
+    published: 2025-06   # 路透社新闻研究所
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "use TikTok for any purpose and about half of those use the app for news (17%)"
+    excerpt_5: "TikTok is the fastest growing social and video network, adding a further 4 points across markets for news"
+    excerpt_6: "TikTok use is much lower in the United States (12%) and Europe overall (11%)"
+    excerpt_7: "The fastest growth is in Thailand, where almost half of our sample (49%) now uses TikTok for news,"
+    excerpt_2: "is based on data from six continents and 48 markets."
+    excerpt_3: "Personalities and influencers are, in some countries, playing a significant role in shaping public debates."
+    excerpt_4: "One-fifth (22%) said they had come across podcaster and comedian Joe Rogan"
+    note: >-
+      同一页另有一句 "TikTok (16%) remains ahead of X at 12%."（要点列表），与正文的 17% 不一致，本单只引用正文的 17%；
+      "those" 指全部市场样本中使用 TikTok 的人（抓取工具称约 33%，本单不写进论断）；excerpt_4 来自美国就职典礼后的调查。
+      excerpt_6 原句只写 "TikTok use"，上一句是泰国 49% 用 TikTok 看新闻（excerpt_7），语境像是新闻使用，但句子本身没写，本单不判定。
+
+  # ---------- 模因与模仿 ----------
+  - key: shifman2013memes
+    type: PAPER
+    url: https://academic.oup.com/jcmc/article-abstract/18/3/362/4067545
+    title: "Memes in a Digital World: Reconciling with a Conceptual Troublemaker"
+    published: 2013   # Journal of Computer-Mediated Communication 18(3), 362–377，DOI 10.1111/jcc4.12013；Limor Shifman
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-13
+    excerpt: "charting a communication-oriented typology of 3 memetic dimensions: content, form, and stance."
+    excerpt_2: "units of popular culture that are circulated, imitated, and transformed by individual Internet users."
+    excerpt_3: "groups of content items that were created with awareness of each other,"
+    note: excerpt_2、excerpt_3 来自正文（抓取工具标注），excerpt 来自摘要。
+
+  - key: zulli2022imitation
+    type: PAPER
+    url: https://journals.sagepub.com/doi/abs/10.1177/1461444820983603
+    title: "Extending the Internet meme: Conceptualizing technological mimesis and imitation publics on the TikTok platform"
+    published: 2022   # New Media & Society 24(8), 1872–1890；Diana Zulli 与 David James Zulli
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-15
+    excerpt: "the principles of mimesis—imitation and replication—are encouraged by the platform’s logic and design."
+    excerpt_2: "These memetic features alter modes of sociality, contributing to what we theorize as imitation publics on TikTok."
+    excerpt_3: "icons and video-editing features"
+    excerpt_4: "critically analyzing the TikTok platform"
+    note: 摘要未正式定义 imitation publics，也未提到声音；关键词含 walkthrough analysis（抓取工具称，未读正文），本单不写方法细节。
+
+  - key: vizcaino2022music
+    type: PAPER
+    url: https://ijoc.org/index.php/ijoc/article/download/18141/3680
+    title: "Music Challenge Memes on TikTok: Understanding In-Group Storytelling Videos"
+    published: 2022   # International Journal of Communication 16, 883–908；Vizcaíno-Verdú 与 Abidin
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "we analyzed 150 posts in English, Spanish, Portuguese, and French"
+    excerpt_2: "Through a qualitative content analysis via a music storytelling codebook"
+    excerpt_3: "connecting people with in-group affiliations related to nostalgia, expertise, friendship, citizenship, and age"
+    excerpt_4: "TikTok is a space anchored on the dissemination of narratives and viewpoints through music and audio templates"
+    note: excerpt_4 来自引言（p. 885），其余来自摘要。
+
+  - key: geboers2025earworms
+    type: PAPER
+    url: https://arxiv.org/pdf/2506.20695
+    title: "Malicious earworms and useful memes: How the far-right surfs TikTok's audio trends"
+    published: 2025-06   # arXiv 2506.20695；书章预印本，Rogers 编 Content Moderation Across Social Media Platforms（待出版）；Geboers 与 Bösch
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "user-generated sounds that instantly spread through the 'use-this-sound button'"
+    excerpt_2: "This effectively indexes their posts on a \"sound page\"."
+    excerpt_3: "TikTok's sound infrastructure affords a sustained presence of xenophobic content"
+    excerpt_4: "Songs that do contain hateful lyrics are not eligible for personalized feeds"
+    excerpt_5: "Playing merely the intro, without lyrics, works as a dog whistle for those in the know"
+    excerpt_6: "This points to textual hate as a greater predictor for the moderation"
+    note: >-
+      预印本书章；数据为 2024-08 起德国、英国、荷兰的人设账号推荐流与话题标签检索（抓取工具转述，未给原句，不写进论断）。
+      excerpt_4 是作者对平台规则的说法，本单未核对 TikTok 原文；excerpt_5 来自正文。
+
+  # ---------- 竞争、节奏与新闻周期 ----------
+  - key: weng2012competition
+    type: PAPER
+    url: https://www.nature.com/articles/srep00335
+    title: "Competition among memes in a world with limited attention"
+    published: 2012-03   # Scientific Reports 2, 335；Weng、Flammini、Vespignani、Menczer
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "we can explain the massive heterogeneity in the popularity and persistence of memes"
+    excerpt_2: "as deriving from a combination of the competition for our limited attention and the structure of the social network"
+    excerpt_3: "without the need to assume different intrinsic values among ideas."
+    excerpt_4: "The predictions of our model are consistent with empirical data from Twitter, a popular microblogging platform."
+    excerpt_5: "These three quantities all display long-tailed distributions."
+    note: excerpt_5 来自正文 Empirical regularities 一节。
+
+  - key: gleeson2014criticality
+    type: PAPER
+    url: https://arxiv.org/abs/1305.4328
+    title: "Competition-induced criticality in a model of meme popularity"
+    published: 2014-01   # Physical Review Letters 112, 048701（DOI 10.1103/PhysRevLett.112.048701）；Gleeson、Ward、O'Sullivan、Lee
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "Heavy-tailed distributions of meme popularity occur naturally in a model of meme diffusion on social networks."
+    excerpt_2: "Competition between multiple memes for the limited resource of user attention"
+    note: 摘要页只写"empirical data"，未写数据平台，本单不写数据来源。
+
+  - key: coscia2014average
+    type: PAPER
+    url: https://www.nature.com/articles/srep06477
+    title: "Average is Boring: How Similarity Kills a Meme's Success"
+    published: 2014-09   # Scientific Reports 4, 6477；Michele Coscia
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "memes with higher similarity to other memes have a significant disadvantage in their potential popularity"
+    excerpt_2: "successful memes are located in the periphery of the meme similarity space"
+    excerpt_3: "a meme is more likely to be successful and to thrive if its characteristics make it unique"
+    excerpt_4: "The data analysed in this paper was obtained through Memegenerator's public APIs."
+    excerpt_5: "We ended up with 326, 181 meme implementations from 562 memes."
+    note: excerpt_4、excerpt_5 来自 Methods 一节；原文"326, 181"含空格，照录。
+
+  - key: lorenzspreen2019accelerating
+    type: PAPER
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6465266
+    title: "Accelerating dynamics of collective attention"
+    published: 2019-04   # Nature Communications 10, 1759；Lorenz-Spreen、Mønsted、Hövel、Lehmann
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-11-17
+    excerpt: "we find increasing gradients and shortened periods in the trajectories of how cultural items receive collective attention"
+    excerpt_2: "in 2013 a hashtag stayed within the top 50 for 17.5 hours on average"
+    excerpt_3: "gradually decreases to 11.9 hours in 2016"
+    excerpt_4: "which captures recent years (2013–2016) with high temporal resolution"
+    excerpt_5: "The time required to achieve peak popularity decreases and the descent occurs symmetrically faster"
+    excerpt_6: "driven by increasing production and consumption of content"
+    excerpt_7: "a more rapid exhaustion of limited attention resources"
+    excerpt_8: "there is negligible growth of relative gains and losses"
+    excerpt_9: "sampled every recorded hour from a corpus of ~43 billion tweets"
+    excerpt_10: "For scientific citations and traffic on Wikipedia pages, there is negligible growth"
+    excerpt_11: "In the case of Wikipedia, we do not observe a pronounced development towards larger turnover rates"
+    note: excerpt_4 描述 Twitter 数据集；excerpt_8 与 excerpt_10 是同一句的后段与前段（审计回炉时补抓），说的是科学引用与 Wikipedia 流量。
+
+  - key: leskovec2009memetracking
+    type: PAPER
+    url: https://www.news.cornell.edu/stories/2009/07/tracking-life-and-death-news
+    title: "Tracking the life and death of news (Cornell Chronicle on Leskovec, Backstrom and Kleinberg, Meme-tracking and the dynamics of the news cycle, KDD 2009)"
+    published: 2009-07-13   # 康奈尔大学新闻稿；论文为 ACM SIGKDD 2009（SNAP MemeTracker 项目页列出该引用）
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-11-18
+    excerpt: "tracked 1.6 million online news sites, including 20,000 mainstream media sites and a vast array of blogs."
+    excerpt_2: "a total of 90 million articles."
+    excerpt_3: "over the three-month period leading up to the 2008 presidential election."
+    excerpt_4: "peaking an average of 2.5 hours after the mainstream peak."
+    excerpt_7: "but soon the blog activity shoots up,"
+    excerpt_5: "In mainstream media, they found, a story rises to prominence slowly then dies quickly"
+    excerpt_6: "in the blogosphere, stories rise in popularity very quickly but then stay around longer"
+    note: >-
+      摘录来自康奈尔大学新闻稿对论文的介绍，不是论文原文；论文 PDF 与幻灯片本单抓取失败（robots 拒绝或不可达）。
+      excerpt_5、excerpt_6 在审计回炉时补抓为含主语的原句（主流媒体与博客圈）；excerpt_7 是 2.5 小时一句的前半段（主语为博客活动）。
+
+  # ---------- 平台的模仿工具 ----------
+  - key: tiktok2020stitch
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/new-on-tiktok-introducing-stitch?lang=en
+    title: "New on TikTok: Introducing Stitch"
+    published: 2020-09-03
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-27
+    excerpt: "Like Duet, Stitch is a way to reinterpret and add to another user's content"
+    excerpt_2: "Select up to five seconds from the video."
+    excerpt_3: "Every video made with Stitch attributes the original creator in the new video's caption"
+    excerpt_4: "The option can be accessed on the Privacy and Safety page under 'Settings and Privacy,'"
+    note: 2020 年的发布说明；TikTok 帮助中心 Duet 页本单抓取被 robots 拒绝，未核对当前设置入口是否改变。
+
+  - key: ig2023templates
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/instagram-reels-templates-updates/
+    title: "Introducing New Ways to Find Inspiration and Easily Create Reels with Templates"
+    published: 2023-07-18
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-26
+    excerpt: "Reels templates allow you to easily create a reel by reusing elements from another reel you love."
+    excerpt_2: "the audio, number of clips, duration of the clips, and AR effects will automatically be added to your reel."
+    excerpt_3: "You can also find the Template Browser through the Reels Tab by tapping on the camera icon, then tapping “Templates”."
+    excerpt_4: "by tapping on the “Template by” button in the reel."
+    note: 页面未写模板使用次数是否对创作者可见。
+
+  - key: meta2022remix
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2022/07/new-ways-to-create-instagram-reels/
+    title: "Introducing New Ways to Collaborate and Create With Reels"
+    published: 2022-07-21   # 页面最后修改 2023-05-01
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "Expanded Remix layouts: Choose between a green screen, horizontal or vertical split-screen"
+    excerpt_2: "Templates allow you to easily create reels by preloading audio and clip placeholders"
+    excerpt_3: "Record content and your reaction at the same time."
+
+  # ---------- 风险与边界 ----------
+  - key: tiktok2021challenges
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA
+    title: "TikTok launches global report into the impact of potentially harmful challenges and hoaxes"
+    published: 2021-11-17
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-05
+    excerpt: "Surveyed more than 10,000 teens, parents, and teachers"
+    excerpt_2: "Commissioned Praesidio Safeguarding, an independent safeguarding agency, to write a report"
+    excerpt_3: "Just 0.3% of teens said they had taken part in a challenge they categorised as very dangerous."
+    excerpt_4: "the research found that 31% of teens exposed to these hoaxes had experienced a negative impact"
+    excerpt_5: "technology that alerts our safety teams to sudden increases in violating content linked to hashtags"
+    excerpt_6: "we have now expanded this to also capture potentially dangerous behaviour"
+    excerpt_7: "could cause harm by treating the self-harm hoax as real."
+    excerpt_8: "Suicide and self-harm hoaxes attempt to make people believe something frightening that isn't true."
+    excerpt_9: "Once planted, these hoaxes largely spread through warning messages,"
+    note: >-
+      平台委托第三方的研究，问卷覆盖 10 个国家（抓取工具列出国家名，未给原句）；"挑战"的整体参与率页面未给出。
+      excerpt_8、excerpt_9 是 31% 一句所在段落的首句与前一句（审计回炉时补抓），说明 "these hoaxes" 指自杀与自残类恶作剧。
+
+  - key: tiktok2024cio
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/community-guidelines/integrity-authenticity/
+    title: "Integrity and Authenticity | TikTok Community Guidelines (released 2024-04-17 copy)"
+    published: 2024-04-17   # 抓取副本标注 2024-04-17 发布、2024-05-17 生效；2025-09-13 新版（C-WO08-17）本单未核对此定义是否改动
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "Covert influence operations (CIO) are coordinated, inauthentic behaviors"
+    excerpt_2: "where networks of accounts work together to mislead people or our systems."
+    excerpt_3: "We do not allow the trade or marketing of services that attempt to artificially increase engagement."
+    excerpt_4: "We do not allow account behavior that may spam or mislead our community,"
+    note: 与 WO-08 的 tiktok_cg_integrity 是同一章的不同版本与不同地址（WO-08 抓到的是 2023-03 版），本单只用 CIO 与人为增加互动两处。
+
+  - key: meta_inauthentic
+    type: PLATFORM_DOC
+    url: https://transparency.meta.com/policies/community-standards/inauthentic-behavior
+    title: "Inauthentic Behavior | Meta Transparency Center"
+    published: unknown   # 页面有 CHANGE LOG 标题但抓取副本中无日期
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "the use of multiple Facebook or Instagram assets, working in concert to engage in Inauthentic Behavior"
+    excerpt_2: "where the use of fake accounts is central to the operation"
+    excerpt_3: "use fake accounts, artificially boost the popularity of content"
+    excerpt_4: "about the popularity of Facebook or Instagram content or assets"
