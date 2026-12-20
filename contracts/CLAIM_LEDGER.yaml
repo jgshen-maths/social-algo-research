@@ -1938,6 +1938,180 @@ claims:
   status: active
   sources:
   - kojah2025dialing
+- id: C-WO14-01
+  wo: WO-14
+  statement: "McCombs 与 Shaw（POQ 1972，1968 年美国大选，Chapel Hill 五个选区登记选民中随机抽取、只访谈未完全决定的人，9-18 至 10-06 完成 100 次访谈）：媒体对主要竞选议题的主要报道强调与选民判断的重要议题相关 +.967，次要报道 +.979；作者写明相关不能证明议程设置功能；引 Cohen：媒体能惊人地成功告诉读者想什么。只迁移高度一致与相关不等于因果。"
+  evidence: PAPER
+  status: active
+  sources:
+  - mccombs1972agenda
+  conflicts_with:
+  - C-WO14-02
+- id: C-WO14-02
+  wo: WO-14
+  statement: "Neuman 等（Journal of Communication 2014，传统媒体与社交媒体中 2012 年 29 个政治议题）：议程设置不是从传统媒体到大众受众的单向模式，而是复杂动态的互动；两者关注动态相关，但各自响应不同的鼓点。摘录来自图书馆条目页摘要，未读到领先或跟随方向的原句。"
+  evidence: PAPER
+  status: active
+  sources:
+  - neuman2014dynamics
+  conflicts_with:
+  - C-WO14-01
+- id: C-WO14-03
+  wo: WO-14
+  statement: "Feezell（PRQ 2018，原创纵向实验）：通过 Facebook 接触政治信息的参与者表现出与所分享议题一致的议题显著度上升，政治兴趣低者作用最强。摘要未写样本量。"
+  evidence: PAPER
+  status: active
+  sources:
+  - feezell2018agenda
+- id: C-WO14-04
+  wo: WO-14
+  statement: "路透社新闻研究所《数字新闻报告 2025》（48 个市场）：使用 TikTok 的人约一半用它看新闻（17%，要点列表另写 16%）；TikTok 是增长最快的社交与视频网络，新闻使用再增 4 个百分点；原文写美国 12%、欧洲 11% 的 TikTok use 低得多（是否指新闻使用未写明）；在一些国家名人与网红在塑造公共讨论中扮演重要角色。"
+  evidence: CASE
+  status: active
+  sources:
+  - reuters2025dnr
+- id: C-WO14-05
+  wo: WO-14
+  statement: "Shifman（JCMC 2013）：网络模因是由个体网民传播、模仿与改造的流行文化单元，应理解为一组彼此知情地创作出来的内容；提出内容、形式、立场三个模因维度。概念框架。"
+  evidence: PAPER
+  status: active
+  sources:
+  - shifman2013memes
+- id: C-WO14-06
+  wo: WO-14
+  statement: "Zulli 与 Zulli（New Media & Society 2022，对 TikTok 平台的批判性分析）：模仿与复制被平台逻辑与设计鼓励，见于图标与视频编辑功能；这些特征改变社交方式，形成\"模仿公众\"。摘要未写样本。"
+  evidence: PAPER
+  status: active
+  sources:
+  - zulli2022imitation
+- id: C-WO14-07
+  wo: WO-14
+  statement: "Vizcaíno-Verdú 与 Abidin（IJoC 2022，150 条英、西、葡、法语 TikTok 音乐挑战帖子的质性内容分析）：音乐挑战模因通过怀旧、专业、友谊、公民身份与年龄等圈内归属连接人；TikTok 是借由音乐与音频模板传播叙事与观点的空间。"
+  evidence: PAPER
+  status: active
+  sources:
+  - vizcaino2022music
+- id: C-WO14-08
+  wo: WO-14
+  statement: "Geboers 与 Bösch（arXiv 2506.20695，书章预印本）：用户生成的声音通过\"使用这个声音\"按钮传播，帖子归入同一声音页；声音基础设施让排外内容持续存在；作者称含仇恨歌词的歌曲不进入个性化推荐流，但只放无歌词前奏可作暗号；文字仇恨比音频更能预测被处理。"
+  evidence: PAPER
+  status: active
+  sources:
+  - geboers2025earworms
+- id: C-WO14-09
+  wo: WO-14
+  statement: "Weng、Flammini、Vespignani 与 Menczer（Scientific Reports 2012）：模因流行度与持续时间的巨大差异可由有限注意力竞争与社交网络结构共同解释，不需要假设内在价值不同；与 Twitter 数据一致；三个量呈长尾分布。"
+  evidence: PAPER
+  status: active
+  sources:
+  - weng2012competition
+  conflicts_with:
+  - C-WO14-11
+- id: C-WO14-10
+  wo: WO-14
+  statement: "Gleeson 等（PRL 2014，arXiv 1305.4328）：模因流行度的重尾分布在社交网络扩散模型中自然出现；多个模因竞争有限的用户注意力把系统推向临界。摘要未写数据平台。"
+  evidence: PAPER
+  status: active
+  sources:
+  - gleeson2014criticality
+- id: C-WO14-11
+  wo: WO-14
+  statement: "Coscia（Scientific Reports 2014，Memegenerator 562 个模因、326,181 个实例）：与其他模因相似度越高，潜在流行度越处劣势；成功模因位于相似度空间边缘；特征独特时更可能成功并延续。"
+  evidence: PAPER
+  status: active
+  sources:
+  - coscia2014average
+  conflicts_with:
+  - C-WO14-09
+- id: C-WO14-12
+  wo: WO-14
+  statement: "Lorenz-Spreen 等（Nature Communications 2019）：多个数据集中集体注意力轨迹坡度变陡、周期变短；约 430 亿条推文语料中话题标签 2013 年平均在前 50 停留 17.5 小时，2016 年降到 11.9 小时；峰值来得更快、下降同样更快；模型归因于内容生产与消费增加使有限注意力更快耗尽；科学引用与 Wikipedia 页面流量的相对涨落几乎没有增长，Wikipedia 上更替未明显加快。"
+  evidence: PAPER
+  status: active
+  sources:
+  - lorenzspreen2019accelerating
+- id: C-WO14-13
+  wo: WO-14
+  statement: "Leskovec、Backstrom 与 Kleinberg（KDD 2009，经康奈尔大学新闻稿）：2008 年美国大选前三个月跟踪 160 万个新闻站点（2 万个主流媒体与大量博客）9,000 万篇文章的短语；博客活动平均在主流峰值后 2.5 小时见顶；主流媒体中故事慢升快落，博客圈中快升久留。摘录非论文原文。"
+  evidence: PAPER
+  status: active
+  sources:
+  - leskovec2009memetracking
+- id: C-WO14-14
+  wo: WO-14
+  statement: "TikTok Newsroom（2020-09-03）：Stitch 与 Duet 一样用于重新诠释并补充他人内容；最多截取 5 秒；每条 Stitch 视频在说明中注明原创作者；可在设置与隐私的隐私与安全页设置是否允许。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2020stitch
+- id: C-WO14-15
+  wo: WO-14
+  statement: "Instagram 官方博客（2023-07-18）：Reels 模板复用另一条 Reels 的音频、片段数、片段时长与 AR 效果，可从 Reels 标签页相机图标进入模板浏览器，\"Template by\"可看别人怎样用；Meta 新闻室（2022-07-21）：Remix 可选绿幕与分屏，模板预载音频与片段占位，双摄像头同时录内容与反应。两页未写模板使用次数是否可见。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2023templates
+  - meta2022remix
+- id: C-WO14-16
+  wo: WO-14
+  statement: "TikTok Newsroom（2021-11-17，委托 Praesidio Safeguarding，调查 1 万多名青少年、家长与教师）：0.3% 青少年参加过自认非常危险的挑战；讲自杀与自残类恶作剧的段落写到接触这类恶作剧的青少年 31% 受负面影响、它们主要靠警告信息传播；话题标签违规内容激增提醒扩展到潜在危险行为；移除把恶作剧当真的危言耸听式警告。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2021challenges
+- id: C-WO14-17
+  wo: WO-14
+  statement: "TikTok 社区准则诚信与真实性（2024-04-17 发布版副本）：隐蔽影响行动是协同的不实行为，账号网络合作误导他人或平台系统；不允许交易或推销人为增加互动的服务；不允许造成垃圾信息或误导的账号行为。2025-09 新版未核对。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024cio
+- id: C-WO14-18
+  wo: WO-14
+  statement: "Meta 透明度中心不实行为政策：协同不实行为指多个 Facebook 或 Instagram 资产协同从事不实行为、以假账号为核心；政策理由写到用假账号人为抬高内容流行度；禁止就内容或资产的流行度误导他人。抓取副本无生效日期。"
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta_inauthentic
+- id: C-WO14-19
+  wo: WO-14
+  statement: "推演 A（有限注意力模因竞争，300 用户、各关注 10 人、30,000 次发帖，4 个种子）：质量全同、新模因比例 0.1 时约 3,025–3,144 个模因、平均约 10 次，最高 468–769 次，前 1% 占 0.20–0.26，40%–42% 只发过 1 次；质量不同时质量与流行度 Spearman 相关约 0.40–0.42（0.1，屏幕 10）、0.36–0.39（0.1，屏幕 3）、0.36–0.39（0.4，屏幕 10）、0.32–0.34（0.4，屏幕 3）。只报告形状。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO14-20
+  wo: WO-14
+  statement: "推演 B（确定性算术，同桶上限 2、该趋势最多看 3 条、2 个变化版、识别率 0.7）：复刻与变化版期望曝光之比 0 条复刻约 1.43、2 条约 1.11、5 条约 0.56、20 条约 0.16；复刻不如变化版时的已有复刻数，上限 1 时（识别率 0.9/0.7/0.5/0.3）为 1、1、2、4，上限 2 时 2、3、4、7，上限 3 时 3、4、6、11。两平台未公开展示上限，只说明形状。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO14-21
+  wo: WO-14
+  statement: "推演 C（零膨胀泊松–对数正态外部采用计数，60% 无人用，每组 30 次，4 个种子）：零假设下拒绝率原始均值约 0.028–0.035、log(1+n) 约 0.049–0.055、至少 1 个采用约 0.043–0.051；放大 3 倍时功效约 0.12–0.14、0.18–0.20、0.08–0.09，放大 10 倍约 0.41–0.42、0.54–0.58、0.12–0.15，放大 3 倍每组 100 次约 0.45–0.47、0.52–0.57、0.17–0.20。处理只改有人用时的条数，故二分类不灵敏；只报告形状。"
+  evidence: SPECULATION
+  status: active
+  sources: []
+- id: C-WO14-22
+  wo: WO-14
+  statement: "两平台上以原声为骨架、动作固定、只有一处可替换的模板，比同题材同时长无固定结构的视频在 14 天内被其他账号采用的条数更多。检验路径：S-01。"
+  evidence: SPECULATION
+  status: active
+  sources:
+  - zulli2022imitation
+- id: C-WO14-23
+  wo: WO-14
+  statement: "跟一个声音页上已有大量视频的趋势时，保留结构、只改内容/形式/立场中事先写定一项的变化版，比忠实复刻的 7 天百分位更高。检验路径：S-02。"
+  evidence: SPECULATION
+  status: active
+  sources:
+  - coscia2014average
+- id: C-WO14-24
+  wo: WO-14
+  statement: "连续一周发布同一议题的系列内容后，下一周非议题视频的非创作者评论中提到议题关键词的比例高于随机对照周之后一周（只代表会评论的人）。检验路径：S-03。"
+  evidence: SPECULATION
+  status: active
+  sources:
+  - feezell2018agenda
 conflicts:
 - id: X-001
   claims:
@@ -2009,3 +2183,17 @@ conflicts:
   ruling: C-WO13-08（Le Merrer 等，2020 年前后 Twitter，250 多万个账号主页）发现限流不是均匀随机、"程序错误"的解释在统计上不太可能；C-WO13-09（Ibrahim 与 Girmay，2026-04 TikTok，67 个账号）按账号分析未发现政治话题有中等以上的覆盖压制。两者看起来一个说"限流存在"、一个说"没有限流"，但测的不是同一件事：前者用外部工具探测 Twitter 上可直接核对的显式限流类型，后者测的是推荐分发下按粉丝数标准化的观看量，只能给出"排除了多大的作用"，且作者写明不能区分算法降权与受众行为；平台、年份、测量对象都不同。没有证据表明任一项的测量有误。
   decided_in: WO-13
   outcome: 两条都保留，限定适用：C-WO13-08 只用于"某些平台上限流可被外部测量、且分布不均匀"，不用于推断 2026 年 TikTok 或 Instagram 在限流；C-WO13-09 只用于"三个政治话题、67 个账号上排除了 |δ| 约 0.5 以上的覆盖差"，不读成"TikTok 不限流"。创作者自查按 WO-13 S-02 只下"有提示 / 推荐侧下降原因未定 / 受众整体下降"三类结论。
+- id: X-011
+  claims:
+  - C-WO14-09
+  - C-WO14-11
+  ruling: C-WO14-09（Weng 等 2012，Twitter 与模型）认为模因流行度的巨大差异可由有限注意力竞争与网络结构解释，不需要假设想法的内在价值不同；C-WO14-11（Coscia 2014，Memegenerator 562 个模因）发现与其他模因越相似越不利、特征独特的更可能成功，即内容特征与成功有关。两者看起来一个说"内容不重要"、一个说"内容重要"，但前者是充分性论证：模型不需要价值差异也能复现分布，并没有测量内容特征对成功的作用；后者测的是相似度这一相对特征，不是"内在质量"，而且相似度本身就是竞争的一种表现（同一池子里的近似模因分走同一批注意力）。推演 A（C-WO14-19）在同一模型里同时得到两种形状：质量全同时也高度不均，质量不同时相关为正但随负荷下降。没有证据表明其中一项的测量有误；两者都不是 2026 年的短视频推荐流。
+  decided_in: WO-14
+  outcome: 两条都保留，限定读法：C-WO14-09 只用于"流行度高度不均本身不说明谁更好，单次结果不能评价模板"，不读成"内容特征无关紧要"；C-WO14-11 只用于"同一池子里越像别人越吃亏"的方向，不读成"质量决定流行度"。两平台上按 WO-14 S-02 的按趋势随机对照检验相似度的作用，按 S-04 用多次发布的分布评价造风。
+- id: X-012
+  claims:
+  - C-WO14-01
+  - C-WO14-02
+  ruling: C-WO14-01（McCombs 与 Shaw 1972，1968 年美国大选、报纸与电视、100 名未决定选民）发现媒体强调与选民判断的重要议题高度相关，并被普遍读作媒体为公众设置议程；C-WO14-02（Neuman 等 2014，2012 年 29 个政治议题的传统媒体与社交媒体）发现议程设置不是从传统媒体到大众受众的单向模式，两者的关注节奏响应不同的鼓点。两者的媒介环境相差 40 多年：前者没有受众可以公开发布内容的渠道，测的是议题排名的横截面相关，作者自己写明不能证明因果；后者有可观测的受众发布，测的是时间序列上的关注动态。没有证据表明其中一项的测量有误，C-WO14-01 也没有声称方向不可逆。
+  decided_in: WO-14
+  outcome: 两条都保留，限定年代与测量：C-WO14-01 只用于"传播者反复强调的议题与受众认为重要的议题高度一致"与"相关不等于因果"；C-WO14-02 只用于"议程在传统媒体、社交媒体与受众之间双向流动"，不读成"社交媒体领先"（方向本单未读到原句）。创作者对本账号受众的议程作用按 WO-14 S-03 的按区块随机对照检验，结论只写"评论中的提及"。

@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-20",
   "repo_head_note": "评分基于生成时工作区的文件；看板与评分随每轮 PR 重跑刷新。",
   "metrics": {
     "progress": {
-      "done": 15,
+      "done": 16,
       "total": 17,
-      "ratio": 0.8824,
+      "ratio": 0.9412,
       "doing": [],
       "blocked": [],
-      "next_todo": "WO-14",
+      "next_todo": "WO-15",
       "by_stage": [
         {
           "stage": "阶段 0：工程基建",
@@ -33,58 +33,58 @@
         },
         {
           "stage": "阶段 4：算法预判、反向干预与趋势引领",
-          "done": 2,
+          "done": 3,
           "total": 4
         }
       ]
     },
     "evidence": {
-      "total_claims": 273,
+      "total_claims": 297,
       "counts": {
-        "PAPER": 119,
-        "PLATFORM_DOC": 53,
-        "CASE": 38,
-        "SPECULATION": 63
+        "PAPER": 131,
+        "PLATFORM_DOC": 58,
+        "CASE": 39,
+        "SPECULATION": 69
       },
       "ratios": {
-        "PAPER": 0.4359,
-        "PLATFORM_DOC": 0.1941,
-        "CASE": 0.1392,
-        "SPECULATION": 0.2308
+        "PAPER": 0.4411,
+        "PLATFORM_DOC": 0.1953,
+        "CASE": 0.1313,
+        "SPECULATION": 0.2323
       },
-      "speculation_ratio": 0.2308,
+      "speculation_ratio": 0.2323,
       "speculation_limit": 0.3,
       "speculation_flag": false,
       "flagged_reports": [],
       "status_counts": {
-        "active": 271,
+        "active": 295,
         "contested": 1,
         "superseded": 1
       },
-      "report_claims_total": 273,
+      "report_claims_total": 297,
       "ledger_only": [],
       "report_only": []
     },
     "citations": {
-      "entries": 233,
-      "offline_compliant": 233,
+      "entries": 252,
+      "offline_compliant": 252,
       "offline_compliance_rate": 1.0,
-      "keys_used": 232,
-      "keys_used_registered": 232,
+      "keys_used": 251,
+      "keys_used_registered": 251,
       "keys_registered_rate": 1.0,
       "problems": [],
       "online": null,
       "note": "离线核对率只说明登记字段（URL、标题、抓取日期、原文摘录）齐全合规，不等于文献真实存在；真实存在率由 GitHub Actions 的在线验真给出。"
     },
     "strategy_sim": {
-      "strategies": 67,
-      "strategies_complete": 67,
+      "strategies": 72,
+      "strategies_complete": 72,
       "strategy_coverage": 1.0,
-      "strategies_with_claim_refs": 66,
+      "strategies_with_claim_refs": 71,
       "sims_ran": true,
       "sim_error": "",
-      "sim_tests": 163,
-      "sim_passed": 163,
+      "sim_tests": 172,
+      "sim_passed": 172,
       "sim_pass_rate": 1.0,
       "sim_by_wo": {
         "WO-00": {
@@ -170,6 +170,12 @@
           "passed": 12,
           "failed": 0,
           "skipped": 0
+        },
+        "WO-14": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
         }
       },
       "reports_with_sims": [
@@ -185,14 +191,15 @@
         "WO-10",
         "WO-11",
         "WO-12",
-        "WO-13"
+        "WO-13",
+        "WO-14"
       ]
     },
     "conflicts": {
-      "total": 10,
-      "resolved": 10,
+      "total": 12,
+      "resolved": 12,
       "unresolved_entries": 0,
-      "declared_pairs": 10,
+      "declared_pairs": 12,
       "unresolved_pairs": [],
       "unresolved": 0,
       "rulings": [
@@ -284,6 +291,24 @@
             "C-WO13-09"
           ],
           "decided_in": "WO-13",
+          "resolved": true
+        },
+        {
+          "id": "X-011",
+          "claims": [
+            "C-WO14-09",
+            "C-WO14-11"
+          ],
+          "decided_in": "WO-14",
+          "resolved": true
+        },
+        {
+          "id": "X-012",
+          "claims": [
+            "C-WO14-01",
+            "C-WO14-02"
+          ],
+          "decided_in": "WO-14",
           "resolved": true
         }
       ]
@@ -679,6 +704,36 @@
       },
       "sim_pass_rate": 1.0,
       "citations_used": 19
+    },
+    {
+      "wo": "WO-14",
+      "title": "议程设置与模因造风框架",
+      "stage": "stage-4",
+      "date": "2026-12-20",
+      "claims": 24,
+      "levels": {
+        "PAPER": 12,
+        "PLATFORM_DOC": 5,
+        "CASE": 1,
+        "SPECULATION": 6
+      },
+      "speculation_ratio": 0.25,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo14_memes.py"
+      ],
+      "sim_tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 19
     }
   ],
   "latest_stage": "stage-4",
@@ -742,6 +797,36 @@
       "sid": "S-05",
       "headline": "玄学登记表：一次只认真检验少数几条，事先写定，凑齐再看，按视频或账号分析（对应 C-WO13-09、C-WO13-19、C-WO13-22、C-WO13-23，H4）",
       "practice": "任何\"这招有用\"\"这样会被限流\"的说法，在改变做法之前先写进登记表：说法原文、来源、检验方式（按视频抛硬币）、唯一的主指标（7 天对数观看或非粉丝覆盖）、每组条数（至少 30）与查看时点（只在凑齐后看一次）。同一时期并行检验的说法不超过 3 条，S-01、S-03、S-04 正在进行的检验都计入这 3 条，并行时对它们的主指标一起做 Holm 校正（WO-12 S-05 的早期动作检验若同时在做也计入）。优先级：平台负责人已公开否认、且做起来几乎没有成本的动作（改错字、写\"link in bio\"，C-WO13-15、C-WO13-16）不排进检验，照常做；成本高或可能违反平台规则的动作（大量重发、改写违规词）不检验，直接不做。分析单位：单账号内按视频，比较几个账号或话题时按账号，不把小时快照或视频小时当作独立样本（C-WO13-09、C-WO13-22）。检验通过的说法要在新的一组至少 30 / 30 条上重复一次再采用。登记表保留所有检验过的说法，包括没有通过的。"
+    },
+    {
+      "wo": "WO-14",
+      "sid": "S-01",
+      "headline": "模板造风的按次随机对照：结构明确的模板与同题材普通视频（对应 C-WO14-06、C-WO14-07、C-WO14-14、C-WO14-15、C-WO14-21、C-WO14-22，H1）",
+      "practice": "每次准备一条面向同一圈层、用本人原声的视频前抛硬币：正面做成模板（一段原声为骨架、一个固定动作或句式、只有一处明确可替换的元素，开头 3 秒内展示完整结构），反面做成同题材、同时长、没有固定结构的普通视频。两组都用本人录制或拥有使用权的原声，都不在文案或画面里请人模仿、跟拍或互动（C-WO03-10、C-WO03-11），不组织亲友或其他账号跟拍（C-WO14-17、C-WO14-18）。发布满 14 天时按 S-04 的口径记录外部采用条数。"
+    },
+    {
+      "wo": "WO-14",
+      "sid": "S-02",
+      "headline": "跟风时忠实复刻与加变化的按趋势随机对照（对应 C-WO14-05、C-WO14-11、C-WO14-20、C-WO14-23、C-WO01-01、C-WO08-04，H2）",
+      "practice": "只对按 WO-12 S-04 规则决定跟进的趋势（首次看到后 24 小时内能发布、与本账号领域相符）执行。决定跟进时先记录声音页或热门音频入口显示的使用条数（看不到时记为缺失），再抛硬币：正面忠实复刻（同一声音、同一动作与结构），反面做变化版，只改 C-WO14-05 三个维度中事先写定的一项（内容：把主体换成本账号领域的对象；形式：换场景或拍法；立场：换一个本账号一贯的视角），其他保持不变，保证观看者认得出是这个趋势。两组都只用与视频内容相符的话题标签与声音。"
+    },
+    {
+      "wo": "WO-14",
+      "sid": "S-03",
+      "headline": "议题周的按区块随机对照：系列内容是否提高受众对议题的关注（对应 C-WO14-01、C-WO14-03、C-WO14-24，H3）",
+      "practice": "事先选定一个本账号领域内、有据可查的议题（例如所在行业的一项规则变化），写定 5–10 个关键词（议题名称与常见说法），之后不改。以两周为一个区块，每个区块开始前抛硬币决定第一周是\"议题周\"（3 条围绕该议题、各自独立成立的视频）还是\"普通周\"（照常选题）；第二周一律照常选题，作为测量周。议题周的视频不作为 S-01 的模板发布，也不参加 S-02；测量周里出现的 S-01、S-02 视频照常计入测量，并把它们的分组记为协变量。测量周每条视频发布满 7 天时导出全部评论，去掉创作者自己的回复与来回对话（WO-10 的口径），数提到关键词的非创作者评论条数。基线从哪里来：历史上已经发布的视频可以回头导出评论，按同样关键词算过去至少 8 个普通周的提及率，作为描述性基线；补不到 8 周时从开始记录起积累，期间只报告随机对照的结果。议题内容涉及事实说法时先过 WO-09 S-03 的核实规则（C-WO09-14）。"
+    },
+    {
+      "wo": "WO-14",
+      "sid": "S-04",
+      "headline": "\"造风成功\"的统一口径：数外部采用，不看自己的播放（对应 C-WO14-08、C-WO14-10、C-WO14-14、C-WO14-19、C-WO14-21、C-WO12-03）",
+      "practice": "每次发布模板或原声（无论是否在 S-01 里），在发布满 14 天时（固定时点）记录：其他账号使用该原声的视频条数（TikTok 声音页；Instagram 音频页或模板页）、Stitch 与 Duet 条数（TikTok，按说明里注明的原创作者）、Remix 条数（Instagram），三类分开记，主指标是三类之和的外部采用条数 n。自己账号与小号的使用不计入；亲友自发使用的照实记录，但单独标出，不计入主指标；同一原声被他人重新上传成近似的\"原声\"时（C-WO14-08 写到有人分别上传近乎相同的原声），只数本人那一段。报告时同时给出四个数：发布次数、\"至少 1 个外部采用\"的发布占比、log(1 + n) 的平均、外部采用最多的那次占全部外部采用的份额。"
+    },
+    {
+      "wo": "WO-14",
+      "sid": "S-05",
+      "headline": "跟风与造风前的三查闸门：动作安全、声音来源、不制造声势（对应 C-WO14-08、C-WO14-13、C-WO14-16、C-WO14-17、C-WO14-18、C-WO09-14）",
+      "practice": "每次决定跟进一个趋势或发布一个模板前，在日志里逐项填写，任何一项为\"否\"或\"不确定\"就不做："
     }
   ],
   "gates": {
@@ -854,7 +939,7 @@
     },
     {
       "wo": "WO-14",
-      "status": "TODO",
+      "status": "DONE",
       "title": "议程设置与模因造风框架",
       "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
     },
