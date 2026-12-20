@@ -1,0 +1,210 @@
+# WO-15 引用登记（offline 模式：URL + 抓取日期 + 原文关键句摘录）
+# 获取方式：沙盒 curl 出站被代理 403；以下页面于 2026-12-20（UTC）经任务会话的网页检索与抓取工具读取，accessed 写 UTC 日期。
+# 抓取工具单条引文约限 125 字符，因此部分 excerpt 是原文句子的片段，未做转述。
+# 抓取工具有时返回的是其缓存副本，副本时间记在 tool_copy_retrieved_at（工具自报，未核实；unknown 表示工具未给出）。
+# 未使用：增长服务的营销页、刷量教程与"怎样不被发现"的帖子（不打开、不引用）；Instagram 帮助中心"不要使用提供点赞与粉丝的应用"
+# 页与推荐准则页（抓取只返回页面元数据，未读到正文）；Meta 2019-04"Preventing Inauthentic Behavior on Instagram"（只讲诉讼，与本单
+# 已用的 2020 年新闻稿重复）；TikTok USDS 一手报告页（只读到标题与日期，数字未读到）。
+sources:
+  # ---------- 平台对虚假互动的规则与执行 ----------
+  - key: tiktok_cg_fakeengagement
+    type: PLATFORM_DOC
+    url: https://www.tiktok.com/community-guidelines/en/integrity-authenticity
+    title: "Integrity and Authenticity | TikTok Community Guidelines"
+    published: 2023-03   # 抓取副本页头写 "Last updated, March 2023"；2025-09-13 生效的新版本单未核对
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "Authentic engagement is central to the integrity of our platform."
+    excerpt_2: "We do not allow the trade of services that attempt to artificially increase engagement"
+    excerpt_3: "Providing instructions on how to artificially increase engagement on TikTok"
+    excerpt_4: "If we become aware of accounts or content with inauthentically inflated metrics,"
+    excerpt_5: "we will remove the associated fake followers or likes."
+    note: >-
+      excerpt_4 与 excerpt_5 是同一句的前后两段。"不允许交易人为增加互动的服务"已由 C-WO14-17 登记，"点赞换点赞不进 For You"已由
+      C-WO03-10 登记；本单只新用"提供人为增加互动的方法说明也不允许"与"移除对应的假粉丝或假赞"两点。页面未出现 engagement pod 一词。
+
+  - key: tiktok2024deceptive
+    type: PLATFORM_DOC
+    url: https://newsroom.tiktok.com/en-eu/how-tiktok-counters-deceptive-behaviour
+    title: "How TikTok counters deceptive behaviour"
+    published: 2024-12-09   # 作者 Brie Pegum（Global Head of Product, Authenticity & Transparency），工具转述
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "In the first half of this year alone, through automated moderation globally we also:"
+    excerpt_2: "Prevented over 700M fake accounts from being created, and removed over 940M videos from fake accounts."
+    excerpt_3: "Prevented over 36 billion fake likes, and removed a further 379M+ fake likes."
+    excerpt_4: "Prevented over 15 billion fake follow requests, and removed over 207M fake followers."
+    excerpt_5: "In Q2 2024, over 94% of the videos that violate our fake engagement policies were removed proactively."
+    excerpt_6: "That's why we focus on accounts' behaviour and technical linkages when analysing them, specifically looking for evidence"
+    excerpt_7: "share technical similarities like using the same devices"
+    excerpt_8: "In 2024 so far, we disrupted over 40 new covert influence networks—including 3 in Romania—"
+    excerpt_9: "and removed over 70,000 accounts for violating our covert influence policies."
+    excerpt_10: "in September we disrupted a network of 42 accounts targeting political discourse in Germany,"
+    excerpt_11: "which were found to coordinate through a messaging platform outside of TikTok."
+    excerpt_12: "Covert influence operations are one of the most challenging deceptive behaviours our industry tackles,"
+    excerpt_13: "We do not allow fake engagement"
+    note: >-
+      "this year"指文章发表的 2024 年。excerpt_6 与 excerpt_7 来自同一段，excerpt_7 是另一句的片段。工具另转述文章称 2024 年至发文时
+      发现"数以万计"试图在被移除后回来的"recidivist"账号，本单未读到含数字的原句，只写进 note，不写进论断。
+
+  - key: smt2026usds
+    type: CASE
+    url: https://www.socialmediatoday.com/news/tiktok-us-shares-q2-account-enforcement-data/833907/
+    title: "TikTok US shares Q2 account enforcement data"
+    published: 2026-10-25   # 作者 Andrew Hutchinson；转述 TikTok USDS 合资公司 "Platform Security and Community Guidelines Report"
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-19
+    excerpt: "covering the period between April 1 and June 30"
+    excerpt_2: "removed 14.6 million fake accounts within the period"
+    excerpt_3: "prevented another 64.8 million spam accounts from being created."
+    excerpt_4: "The platform also said that it removed 781.4 million fake followers and prevented 403.2 million fake follow requests."
+    note: >-
+      媒体转述。文章链接的一手页面（usdsjv.tiktok.com，标题"TikTok USDS Joint Venture second quarter Platform Security and Community
+      Guidelines Reports"，页面日期 2026-10-20）本单只读到标题与日期，数字未读到。工具称文章未给出假点赞的数字。范围是美国区。
+
+  - key: ig2018inauthentic
+    type: PLATFORM_DOC
+    url: https://about.instagram.com/blog/announcements/reducing-inauthentic-activity-on-instagram/
+    title: "Reducing Inauthentic Activity on Instagram"
+    published: 2018-11-19
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "we will begin removing inauthentic likes, follows and comments from accounts that use third-party apps"
+    excerpt_2: "Recently, we’ve seen accounts use third-party apps to artificially grow their audience."
+    excerpt_3: "We've built machine learning tools to help identify accounts that use these services"
+    excerpt_4: "Accounts we identify using these services will receive an in-app message"
+    excerpt_5: "Every day people come to Instagram to have real experiences, including genuine interactions."
+    excerpt_6: "We will also ask them to secure their account by changing their password."
+    note: 审计回炉时补抓 excerpt_2 整句与 excerpt_6；页面未写修改密码是否撤销第三方应用的访问。
+
+  - key: meta2020fakeengagement
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2020/10/taking-action-against-fake-engagement/
+    title: "Taking Action Against Fake Engagement and Ad Scams"
+    published: 2020-10-20   # 工具称页面最后修改 2024-12-11
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "four individuals providing services intended to artificially inflate likes and followers of Instagram accounts."
+    excerpt_2: "used a network of bots to automate the delivery of likes and followers of Instagram accounts."
+    excerpt_3: "also used a network of bots and automation software to deliver fake engagement."
+    excerpt_4: "fake engagement services for Facebook, Twitter, TikTok, YouTube, LinkedIn, Pinterest"
+    excerpt_5: "obtain a permanent injunction against the defendants."
+    note: excerpt_2 说的是 Boostgram，excerpt_3 与 excerpt_4 说的是 Instant-fans（工具转述的语境）；本单只用"用机器人网络自动投递点赞与粉丝""同一服务也卖其他平台的互动"两点。
+
+  - key: fb2017engagementbait
+    type: PLATFORM_DOC
+    url: https://about.fb.com/news/2017/12/news-feed-fyi-fighting-engagement-bait-on-facebook/
+    title: "Fighting Engagement Bait on Facebook"
+    published: 2017-12-18   # 工具称页面最后更新 2019-11-07
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-20
+    excerpt: "seeks to take advantage of our News Feed algorithm by boosting engagement"
+    excerpt_2: "reviewed and categorized hundreds of thousands of posts"
+    excerpt_3: "that systematically and repeatedly use engagement bait"
+    excerpt_4: "Pages that repeatedly share engagement bait posts will see more significant drops in reach."
+    excerpt_5: "will not be adversely impacted by this update."
+    excerpt_6: "Posts that ask people for help, advice, or recommendations, such as circulating a missing child report,"
+    note: excerpt_6 与 excerpt_5 是同一句的前后两段。Facebook，不是 TikTok 或 Instagram。
+
+  # ---------- 互助群与刷赞农场的研究 ----------
+  - key: weerasinghe2020pods
+    type: PAPER
+    url: https://par.nsf.gov/servlets/purl/10150142
+    title: "The Pod People: Understanding Manipulation of Social Media Popularity via Reciprocity Abuse"
+    published: 2020-04   # Proceedings of The Web Conference 2020, 1874–1884，DOI 10.1145/3366423.3380256（Crossref 核对卷期与作者顺序：Weerasinghe、Flanigan、Stein、McCoy、Greenstadt）
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "Pods are groups of OSN users who have gathered to increase the popularity of their content"
+    excerpt_2: "We collect 1.8 million Instagram posts that were posted in pods hosted on Telegram."
+    excerpt_3: "We then create two machine learning models for detecting Instagram posts that have gained interaction"
+    excerpt_4: "through two different kinds of pods, achieving 0.91 and 0.94 AUC, respectively."
+    excerpt_5: "Reciprocity abuse is difficult to defend against in general, because the resulting interaction is generated by real users"
+    excerpt_6: "we find that 70% of users experienced a 2-fold or greater increase in interaction level on control posts"
+    excerpt_7: "after they began posting in pods, and on average, these users saw a five-fold increase in comments."
+    excerpt_8: "We show that posting in pods is associated with a significant profile-level increase in organic post interaction."
+    excerpt_9: "Although we do not have a random experiment to establish causality, we explore the efficacy of pods at"
+    excerpt_10: "comments by strangers through obligatory reciprocal interaction agreements are likely to be more generic"
+    excerpt_11: "All posts in this period are control posts."
+    note: >-
+      全文 PDF 经 NSF PAR 读取。作者顺序经 Crossref 元数据接口核对（审计回炉时补做；NYU 新闻稿称 Greenstadt 为 lead author，以 Crossref 署名顺序为准）。
+      "control posts"的正式定义在本单读到的文本里缺失（第 4.3 节未读到），只有 excerpt_11 与工具转述"分类器判定不是在互助群中发布的帖子"；
+      数据收集期间本单未读到原句（参考文献访问日期为 2019-05），正文不写具体年份。
+
+  - key: nyu2020pods
+    type: CASE
+    url: https://engineering.nyu.edu/news/researchers-use-machine-learning-unearth-underground-instagram-pods
+    title: "Researchers use machine learning to unearth underground Instagram pods"
+    published: 2020-04-27
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-11
+    excerpt: "the project involved the analysis of 1.8 million Instagram posts belonging to 111,455 unique Instagram accounts"
+    excerpt_2: "advertised across more than 400 Instagram pods hosted on Twitter's instant messaging service Telegram"
+    excerpt_3: "Each pod had, on average, about 900 users, though some had as many as 17,000 users"
+    excerpt_4: "detect posts that had been amplified by pod interactions by the style of comments and interaction timing"
+    excerpt_5: "published in the Proceedings of The World Wide Web Conference"
+    note: 大学新闻稿。excerpt_2 原文把 Telegram 写成"Twitter's instant messaging service"，原文有误，以论文"pods hosted on Telegram"为准。
+
+  - key: decristofaro2014likes
+    type: PAPER
+    url: https://arxiv.org/abs/1409.2097
+    title: "Paying for Likes? Understanding Facebook Like Fraud Using Honeypots"
+    published: 2014-09-07   # arXiv 1409.2097v2（2014-10-04 修订）；De Cristofaro、Friedman、Jourjon、Kaafar、Shafiq
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "This paper presents a comparative measurement study of page likes garnered via Facebook ads and by a few like farms."
+    excerpt_2: "We highlight a few interesting findings, including that some farms seem to be operated by bots"
+    excerpt_3: "and do not really try to hide the nature of their operations,"
+    excerpt_4: "while others follow a stealthier approach, mimicking regular users' behavior."
+    note: 摘要页；工具称页面未写会议名，本单不写发表会议。excerpt_2 至 excerpt_4 是同一句。
+
+  # ---------- 指标博弈与对抗失效的理论 ----------
+  - key: manheim2018goodhart
+    type: PAPER
+    url: https://arxiv.org/abs/1803.04585
+    title: "Categorizing Variants of Goodhart's Law"
+    published: 2018-03   # arXiv 1803.04585；抓取页只显示提交者 David Manheim，未见作者行
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: unknown
+    excerpt: "There are several distinct failure modes for overoptimization of systems on the basis of metrics."
+    excerpt_2: "a metric which can be used to improve a system is used to an extent that further optimization is ineffective or harmful"
+    excerpt_3: "is sometimes termed Goodhart's Law."
+    note: excerpt_2 与 excerpt_3 来自同一句。正文写作"Manheim（arXiv 1803.04585）"，不写合作者。
+
+  - key: hardt2015strategic
+    type: PAPER
+    url: https://arxiv.org/abs/1506.06980
+    title: "Strategic Classification"
+    published: 2015-06-23   # arXiv 1506.06980v2（2015-11-22）；Hardt、Megiddo、Papadimitriou、Wootters
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-12-17
+    excerpt: "Indeed, gaming is a well-known obstacle for using machine learning methods in practice;"
+    excerpt_2: "Jury designs a classifier, and Contestant receives an input to the classifier, which he may change at some cost."
+    excerpt_3: "Contestant's goal is to achieve a favorable classification outcome while taking into account the cost of achieving it."
+
+  - key: perdomo2020performative
+    type: PAPER
+    url: https://arxiv.org/abs/2002.06673
+    title: "Performative Prediction"
+    published: 2020-02-16   # arXiv 2002.06673v4（2021-02-26）；Perdomo、Zrnic、Mendler-Dünner、Hardt
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "When predictions support decisions they may influence the outcome they aim to predict."
+    excerpt_2: "We call such predictions performative; the prediction influences the target."
+    excerpt_3: "When ignored, performativity surfaces as undesirable distribution shift, routinely addressed with retraining."
+    excerpt_4: "We thus also give the first sufficient conditions for retraining to overcome strategic feedback effects."
+
+  - key: hron2022exposure
+    type: PAPER
+    url: https://arxiv.org/abs/2206.13102
+    title: "Modeling Content Creator Incentives on Algorithm-Curated Platforms"
+    published: 2022-06-27   # arXiv 2206.13102v2（2023-07-06）；Hron、Krauth、Jordan、Kilbertus、Dean
+    accessed: 2026-12-20
+    tool_copy_retrieved_at: 2026-10-07
+    excerpt: "Content creators compete for user attention."
+    excerpt_2: "Their reach crucially depends on algorithmic choices made by developers on online platforms."
+    excerpt_3: "To maximize exposure, many creators adapt strategically, as evidenced by examples like the sprawling"
+    excerpt_4: "We formalize these dynamics in what we call an exposure game"
+    excerpt_5: "significantly affect the existence and character of (Nash) equilibria in exposure games"
+    excerpt_6: "Such an audit can identify misalignment between desirable and incentivized content"
+    excerpt_7: "We proffer use of creator behavior models, like exposure games, for an (ex-ante) pre-deployment audit."
+    note: 工具称页面未列会议；本单只写 arXiv。excerpt_3 的句子后接"search engine optimization industry."。

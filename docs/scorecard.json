@@ -4,12 +4,12 @@
   "repo_head_note": "评分基于生成时工作区的文件；看板与评分随每轮 PR 重跑刷新。",
   "metrics": {
     "progress": {
-      "done": 16,
+      "done": 17,
       "total": 17,
-      "ratio": 0.9412,
+      "ratio": 1.0,
       "doing": [],
       "blocked": [],
-      "next_todo": "WO-15",
+      "next_todo": null,
       "by_stage": [
         {
           "stage": "阶段 0：工程基建",
@@ -33,58 +33,58 @@
         },
         {
           "stage": "阶段 4：算法预判、反向干预与趋势引领",
-          "done": 3,
+          "done": 4,
           "total": 4
         }
       ]
     },
     "evidence": {
-      "total_claims": 297,
+      "total_claims": 317,
       "counts": {
-        "PAPER": 131,
-        "PLATFORM_DOC": 58,
-        "CASE": 39,
-        "SPECULATION": 69
+        "PAPER": 138,
+        "PLATFORM_DOC": 65,
+        "CASE": 40,
+        "SPECULATION": 74
       },
       "ratios": {
-        "PAPER": 0.4411,
-        "PLATFORM_DOC": 0.1953,
-        "CASE": 0.1313,
-        "SPECULATION": 0.2323
+        "PAPER": 0.4353,
+        "PLATFORM_DOC": 0.205,
+        "CASE": 0.1262,
+        "SPECULATION": 0.2334
       },
-      "speculation_ratio": 0.2323,
+      "speculation_ratio": 0.2334,
       "speculation_limit": 0.3,
       "speculation_flag": false,
       "flagged_reports": [],
       "status_counts": {
-        "active": 295,
+        "active": 315,
         "contested": 1,
         "superseded": 1
       },
-      "report_claims_total": 297,
+      "report_claims_total": 317,
       "ledger_only": [],
       "report_only": []
     },
     "citations": {
-      "entries": 252,
-      "offline_compliant": 252,
+      "entries": 265,
+      "offline_compliant": 265,
       "offline_compliance_rate": 1.0,
-      "keys_used": 251,
-      "keys_used_registered": 251,
+      "keys_used": 264,
+      "keys_used_registered": 264,
       "keys_registered_rate": 1.0,
       "problems": [],
       "online": null,
       "note": "离线核对率只说明登记字段（URL、标题、抓取日期、原文摘录）齐全合规，不等于文献真实存在；真实存在率由 GitHub Actions 的在线验真给出。"
     },
     "strategy_sim": {
-      "strategies": 72,
-      "strategies_complete": 72,
+      "strategies": 77,
+      "strategies_complete": 77,
       "strategy_coverage": 1.0,
-      "strategies_with_claim_refs": 71,
+      "strategies_with_claim_refs": 76,
       "sims_ran": true,
       "sim_error": "",
-      "sim_tests": 172,
-      "sim_passed": 172,
+      "sim_tests": 184,
+      "sim_passed": 184,
       "sim_pass_rate": 1.0,
       "sim_by_wo": {
         "WO-00": {
@@ -176,6 +176,12 @@
           "passed": 9,
           "failed": 0,
           "skipped": 0
+        },
+        "WO-15": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
         }
       },
       "reports_with_sims": [
@@ -192,7 +198,8 @@
         "WO-11",
         "WO-12",
         "WO-13",
-        "WO-14"
+        "WO-14",
+        "WO-15"
       ]
     },
     "conflicts": {
@@ -734,6 +741,36 @@
       },
       "sim_pass_rate": 1.0,
       "citations_used": 19
+    },
+    {
+      "wo": "WO-15",
+      "title": "对抗失效、反作弊与总决策矩阵",
+      "stage": "stage-4",
+      "date": "2026-12-21",
+      "claims": 20,
+      "levels": {
+        "PAPER": 7,
+        "PLATFORM_DOC": 7,
+        "CASE": 1,
+        "SPECULATION": 5
+      },
+      "speculation_ratio": 0.25,
+      "speculation_flag": false,
+      "strategies": 5,
+      "strategies_complete": 5,
+      "strategies_with_claim_refs": 5,
+      "strategy_coverage": 1.0,
+      "sims_declared": [
+        "sims/wo15_adversarial.py"
+      ],
+      "sim_tests": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "sim_pass_rate": 1.0,
+      "citations_used": 13
     }
   ],
   "latest_stage": "stage-4",
@@ -827,6 +864,36 @@
       "sid": "S-05",
       "headline": "跟风与造风前的三查闸门：动作安全、声音来源、不制造声势（对应 C-WO14-08、C-WO14-13、C-WO14-16、C-WO14-17、C-WO14-18、C-WO09-14）",
       "practice": "每次决定跟进一个趋势或发布一个模板前，在日志里逐项填写，任何一项为\"否\"或\"不确定\"就不做："
+    },
+    {
+      "wo": "WO-15",
+      "sid": "S-01",
+      "headline": "增长服务、互助群与第三方自动化应用一律不碰，收到邀请只记录（对应 C-WO15-01、C-WO15-03、C-WO15-04、C-WO15-06、C-WO15-07、C-WO15-10、C-WO03-10、C-WO03-11、C-WO14-17、C-WO14-18）",
+      "practice": "不使用下列任何一项：购买粉丝、点赞、播放或评论；需要交出账号密码的第三方\"增长\"应用；互助群、互点群与点赞换点赞；用自己的多个账号或亲友账号约好集中互动；以奖励换互动。收到这类邀请时（私信、评论、邮件、站外群），在日志里记下日期、渠道与类型，不回应、不点链接、不付款；曾经把密码交给第三方应用的，修改密码（Instagram 2018 年公告会请这类账号修改密码来保护账号，C-WO15-06；改密码能否撤销已授权应用的访问，公告未写，本单不作推断）。本条不以\"有没有效果\"为理由：互助群在 2019 年前后的 Instagram 上与互动上升相关（C-WO15-10），但两平台规则把这些做法列为不推荐或禁止，规则就是红线。"
+    },
+    {
+      "wo": "WO-15",
+      "sid": "S-02",
+      "headline": "账号上出现来历不明的互动时：标记、不回应、主指标改用观看类（对应 C-WO15-01、C-WO15-02、C-WO15-05、C-WO15-09、C-WO15-11、C-WO15-17、C-WO15-18、C-WO15-20，H2）",
+      "practice": "每条视频在固定时点（发布后 24 小时与第 7 天）记录点赞数、评论数、观看数、平均观看时长与完整看完比例（TikTok 已确认可见；Instagram 用后台列出的同类指标，看不到时只记点赞、评论、发送与覆盖）与当天新增粉丝数。一条视频的\"点赞/观看\"在本账号近 60 条中的百分位 ≥ 95、同时平均观看时长的百分位 ≤ 50 时，标记为\"异常互动\"；粉丝数用两平台后台的粉丝变化曲线读取（是否按天显示本项目未核对官方说明，看不到时每天固定时点手动记一次粉丝总数，相减得到日增量）；单日增量超过近 60 天日增量中位数的 10 倍、且同期没有视频的 24 小时覆盖高于本账号近 60 条的第 90 百分位时，标记为\"异常涨粉\"。标记后：不回应这些互动，不把这段时期的点赞或粉丝数据作为业绩提供给品牌；垃圾评论按 WO-10 S-03 的口径过滤；所有随机对照（矩阵中的各条）的主指标一律优先用观看类（平均观看时长、完整看完比例的对数），互动类只作辅助并报告去掉标记视频前后的结果。"
+    },
+    {
+      "wo": "WO-15",
+      "sid": "S-03",
+      "headline": "已采用做法的到期复验（对应 C-WO15-08、C-WO15-12、C-WO15-14、C-WO15-15、C-WO15-16、C-WO15-19、WO-04 S-04、WO-12 S-02，H1、H3）",
+      "practice": "凡是经过随机对照\"被支持\"并已常规采用的做法（例如 WO-09 S-01 的措辞、WO-13 S-03 的标签数），在采用满 6 个月、或累计发布满 100 条时，开一个复验期：逐条抛硬币决定用不用，直到两组各满 30 条，主指标与最初验证时相同；两平台公告与这条做法相关的改版时，立即开复验期。判定规则事先二选一写进日志：(a) \"只有被推翻才停用\"：复验差值的 95% 区间上限 < 0 时停用；(b) \"仍被支持才继续\"：区间下限 > 0 才继续常规采用，否则停用、回到不默认采用。复验期的硬币与其他策略的硬币各自独立，其他策略的分组作为协变量。"
+    },
+    {
+      "wo": "WO-15",
+      "sid": "S-04",
+      "headline": "总决策矩阵的月度排期：先红线、再官方入口、再随机对照（对应 C-WO15-12、C-WO15-13、C-WO15-15、C-WO13-19、C-WO13-23）",
+      "practice": "每月一次，用 4.1 节的矩阵排下个月的检验：红线一栏照做，不排进检验；检验类按\"影响的决策大、能按条或按事件随机、本账号发布量够凑齐每组 30 条\"的顺序挑，同时进行的不超过 3 条，每条在开始前写定主指标、护栏指标（S-05）、推翻条件与判定规则；矩阵中依据为 SPECULATION 的做法只作实验假设，在本账号被随机对照支持之前不常规采用；平台公告改版或矩阵所引论断到期时（WO-04 S-04），把相关行标为\"待重核\"。"
+    },
+    {
+      "wo": "WO-15",
+      "sid": "S-05",
+      "headline": "每个主指标配一个护栏指标，主指标变好而护栏变差时不采用（对应 C-WO15-12、C-WO15-13、C-WO15-17、C-WO01-18、C-WO03-10、C-WO03-11）",
+      "practice": "任何随机对照开始前，除主指标外再写定一个\"不同类\"的护栏指标：主指标是互动类（点赞/观看、评论/观看）时，护栏用观看类（平均观看时长或完整看完比例）；主指标是覆盖或观看百分位时，护栏用每千次观看的新增关注或分享（WO-11 S-05、WO-05 S-05 的口径）；主指标是外部采用（WO-14 S-04）时，护栏用 Account Status 或 Account Check 的提示次数。判定：主指标差值的区间下限 > 0 且护栏差值的区间上限不低于事先写定的容忍下限（例如 −0.2 个单条标准差）时才采用；主指标变好、护栏的区间上限低于容忍下限时不采用，记为\"以护栏为代价的改善\"。"
     }
   ],
   "gates": {
@@ -945,7 +1012,7 @@
     },
     {
       "wo": "WO-15",
-      "status": "TODO",
+      "status": "DONE",
       "title": "对抗失效、反作弊与总决策矩阵 [STAGE_TAG: v1.0-final]",
       "stage_heading": "阶段 4：算法预判、反向干预与趋势引领"
     }
