@@ -2112,6 +2112,143 @@ claims:
   status: active
   sources:
   - feezell2018agenda
+- id: C-WO15-01
+  wo: WO-15
+  statement: TikTok 社区准则虚假互动部分（2023-03 副本）：真实互动是平台诚信的核心；不允许交易人为增加互动的服务，也不允许提供在 TikTok 上人为增加互动的方法说明；发现账号或内容的指标被不实抬高时移除对应的假粉丝或假赞。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok_cg_fakeengagement
+- id: C-WO15-02
+  wo: WO-15
+  statement: TikTok Newsroom（2024-12-09）：2024 年上半年全球通过自动化审核阻止 7 亿多个假账号创建、移除假账号的 9.4 亿多条视频；阻止 360 亿多个假赞、另移除 3.79 亿多个；阻止 150 亿多次假关注请求、移除 2.07 亿多个假粉丝。平台自报，只含被识别的部分。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024deceptive
+- id: C-WO15-03
+  wo: WO-15
+  statement: 同一篇 Newsroom：2024 年第二季度违反虚假互动政策的视频 94% 以上为主动移除；分析账号时看行为与技术关联（如共享同样设备的技术相似性）；不允许虚假互动。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024deceptive
+- id: C-WO15-04
+  wo: WO-15
+  statement: 同一篇 Newsroom：隐蔽影响行动是行业最具挑战的欺骗行为之一；2024 年至发文时拆除 40 多个新的隐蔽影响网络（3 个在罗马尼亚）、移除 7 万多个账号；9 月拆除针对德国政治讨论、通过 TikTok 以外即时通讯平台协同的 42 个账号网络。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - tiktok2024deceptive
+- id: C-WO15-05
+  wo: WO-15
+  statement: Social Media Today（2026-10-25）转述 TikTok USDS 报告：2026 年 4 月 1 日至 6 月 30 日美国区移除 1,460 万个假账号、阻止 6,480 万个垃圾账号创建，移除 7.814 亿个假粉丝、阻止 4.032 亿次假关注请求；一手页面数字本单未读到，与全球口径不可并列比较。
+  evidence: CASE
+  status: active
+  sources:
+  - smt2026usds
+- id: C-WO15-06
+  wo: WO-15
+  statement: Instagram 官方博客（2018-11-19）：最近看到有账号用第三方应用人为扩大受众，开始移除这类账号产生的不实点赞、关注与评论；用机器学习工具识别使用这类服务的账号，被识别账号收到应用内消息并被请求修改密码以保护账号。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - ig2018inauthentic
+- id: C-WO15-07
+  wo: WO-15
+  statement: Meta 新闻室（2020-10-20）：起诉 4 名提供人为抬高 Instagram 账号点赞与粉丝服务的个人并寻求永久禁令；这些服务用机器人网络与自动化软件投递假互动，其中一家同时出售 Facebook、Twitter、TikTok、YouTube 等平台的假互动。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - meta2020fakeengagement
+- id: C-WO15-08
+  wo: WO-15
+  statement: Facebook（2017-12-18）打击互动诱饵：审阅分类数十万条帖子训练识别模型；系统性、反复使用的主页受更严格降权；求助、求建议的帖子不受影响。只迁移"平台针对流行的取巧做法专门建模、对反复使用的账号加重处理"。
+  evidence: PLATFORM_DOC
+  status: active
+  sources:
+  - fb2017engagementbait
+- id: C-WO15-09
+  wo: WO-15
+  statement: Weerasinghe 等（WWW 2020）：互助群是聚在一起提高彼此内容流行度的用户群；收集 Telegram 互助群里的 180 万条 Instagram 帖子，两类互助群识别模型 AUC 0.91 与 0.94；互惠滥用难以防御，因为互动来自真人。新闻稿称 111,455 个账号、400 多个群、平均约 900 人，可从评论风格与互动时间识别。
+  evidence: PAPER
+  status: active
+  sources:
+  - weerasinghe2020pods
+  - nyu2020pods
+- id: C-WO15-10
+  wo: WO-15
+  statement: 同一论文：70% 的用户开始在互助群发帖后"对照帖"互动水平升到 2 倍或以上、评论平均 5 倍；在互助群发帖与账号层面自然互动显著上升相关，但没有随机实验确立因果；陌生人的互惠评论很可能更空泛。不改变两平台规则把互点与索取互动列为不推荐或禁止的结论。
+  evidence: PAPER
+  status: active
+  sources:
+  - weerasinghe2020pods
+- id: C-WO15-11
+  wo: WO-15
+  statement: De Cristofaro 等（arXiv 1409.2097，2014）用蜜罐主页比较 Facebook 广告与几家刷赞农场的点赞：一些农场看起来由机器人操作、不掩饰，另一些更隐蔽、模仿正常用户。只迁移"买来的互动从粗糙到模仿真人都有"。
+  evidence: PAPER
+  status: active
+  sources:
+  - decristofaro2014likes
+- id: C-WO15-12
+  wo: WO-15
+  statement: Manheim（arXiv 1803.04585）：基于指标优化系统有几种不同的过度优化失败方式；可用来改进系统的指标被用到进一步优化无效或有害的程度，有时称为古德哈特定律。
+  evidence: PAPER
+  status: active
+  sources:
+  - manheim2018goodhart
+- id: C-WO15-13
+  wo: WO-15
+  statement: Hardt 等（arXiv 1506.06980，Strategic Classification）：被操纵是实践中使用机器学习的众所周知的障碍；把问题写成评审设计分类器、参赛者可付出代价改变输入的序贯博弈。
+  evidence: PAPER
+  status: active
+  sources:
+  - hardt2015strategic
+- id: C-WO15-14
+  wo: WO-15
+  statement: Perdomo 等（arXiv 2002.06673，Performative Prediction）：预测支持决策时可能影响其要预测的结果；忽视时表现为分布变化，通常靠重新训练处理；给出重新训练克服策略性反馈的充分条件。
+  evidence: PAPER
+  status: active
+  sources:
+  - perdomo2020performative
+- id: C-WO15-15
+  wo: WO-15
+  statement: Hron 等（arXiv 2206.13102）：创作者竞争注意力、覆盖取决于平台的算法选择，许多创作者策略性调整；曝光博弈中算法选择显著影响纳什均衡是否存在及其性质；建议上线前用创作者行为模型做事前审计以发现希望的内容与被激励的内容之间的错位。
+  evidence: PAPER
+  status: active
+  sources:
+  - hron2022exposure
+- id: C-WO15-16
+  wo: WO-15
+  statement: 对抗失效与复验推演（sims/wo15_adversarial.py A，作用由 +0.5 变 −0.5 个标准差，每组 30 条，4 个种子）：不复验时改版后误用约 147.9–154.7 条；每 100 条复验、被推翻才停用时约 76.7–81.3 条且从未改版时误停 0；仍被支持才继续时约 27.9–29.2 条但误停约 0.71–0.75。只报告形状。
+  evidence: SPECULATION
+  status: active
+- id: C-WO15-17
+  wo: WO-15
+  statement: 外部假互动污染推演（B，每组 30 条，作用 0.5 个标准差，4 个种子）：30% 视频被注入假互动时观看类主指标功效不变（约 0.40–0.45），互动类从约 0.41 降到 0.35–0.38 或 0.27–0.28；按"互动高、观看不高"剔除只标出被污染视频的约 1%–3%，几乎挽回不了。
+  evidence: SPECULATION
+  status: active
+- id: C-WO15-18
+  wo: WO-15
+  statement: 买来的不看内容的粉丝若被计入首批观看者会拉低首批信号、减少扩量（C-WO07-21 的方向）；平台事后移除假粉丝时粉丝数下修。两平台未公开首批构成与门槛，只是机制方向。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - tiktok_cg_fakeengagement
+- id: C-WO15-19
+  wo: WO-15
+  statement: 已在本账号验证有效并常规采用的做法，采用约 6 个月后复验时作用的点估计低于最初验证时的点估计。检验路径：S-03。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - perdomo2020performative
+- id: C-WO15-20
+  wo: WO-15
+  statement: 同一账号上点赞/观看与平均观看时长按视频的 Spearman 相关，在有异常互动标记的 30 天内低于无标记的 30 天。检验路径：S-02。
+  evidence: SPECULATION
+  status: active
+  sources:
+  - weerasinghe2020pods
 conflicts:
 - id: X-001
   claims:
