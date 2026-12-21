@@ -142,3 +142,17 @@ def test_committed_dashboard_is_fresh():
     sc = json.loads((ROOT / "docs" / "scorecard.json").read_text(encoding="utf-8"))
     fresh = bd.build_index(ROOT, sc, bd.collect(ROOT, sc))
     assert committed.read_text(encoding="utf-8") == fresh, "docs/index.html 已过期，请重跑 scripts/build_dashboard.py"
+
+
+def test_committed_doc_pages_are_fresh():
+    """WO-16：结项速查文档的 HTML 与 Markdown 原文同步，首页顶部有手册的置顶入口。"""
+    for stem, name in bd.DOC_PAGES:
+        src = ROOT / "docs" / f"{stem}.md"
+        assert src.is_file(), f"缺少 docs/{stem}.md"
+        out = ROOT / "docs" / f"{stem}.html"
+        assert out.read_text(encoding="utf-8") == bd.build_doc_page(src, name), \
+            f"docs/{stem}.html 已过期，请重跑 scripts/build_dashboard.py"
+        assert not EXTERNAL_RE.search(out.read_text(encoding="utf-8"))
+    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert index.index('id="pinned"') < index.index("<h1>")
+    assert 'href="one_page_playbook.html"' in index
