@@ -391,10 +391,37 @@ def metric_cards(sc: dict) -> str:
     return "\n".join(out)
 
 
+# 结项速查文档（WO-16）：docs/ 下的 Markdown 原文 → 同名 HTML，首页顶部置顶入口
+DOC_PAGES = (
+    ("one_page_playbook", "一页纸运营手册"),
+    ("executive_digest", "17 合 1 精简总报告"),
+)
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([A-Za-z0-9_\-]+)\.md\)")
+
+
+def pinned_docs(root: Path) -> str:
+    docs = root / "docs"
+    links = [(stem, name) for stem, name in DOC_PAGES if (docs / f"{stem}.md").is_file()]
+    if not links:
+        return ""
+    stem, name = links[0]
+    rest = "".join(f'　·　<a href="{s}.html">{esc(n)}</a>' for s, n in links[1:])
+    return (f'<div class="panel" id="pinned"><strong>置顶 · <a href="{stem}.html">{esc(name)}</a></strong>'
+            f'<span class="small muted">（5 条首批动作 + 3 条红线，一屏看完）</span>{rest}</div>')
+
+
+def build_doc_page(path: Path, title: str) -> str:
+    body = render_markdown(path.read_text(encoding="utf-8"))
+    body = MD_LINK_RE.sub(r'<a href="\2.html">\1</a>', body)
+    head = f'<p><a href="index.html">← 返回看板</a> · <a href="{esc(path.name)}">Markdown 原文</a></p>'
+    return page(title, head + '<div class="report">' + body + "</div>")
+
+
 def build_index(root: Path, sc: dict, d: dict) -> str:
     m = sc["metrics"]
     p = m["progress"]
-    parts = [
+    pinned = pinned_docs(root)
+    parts = [*([pinned] if pinned else []),
         "<h1>社交平台算法研究 · 成果看板</h1>",
         f'<div class="muted small">由 scripts/build_dashboard.py 自动生成（评分日期 {esc(sc["generated_at"])}），'
         "数据来自 docs/scorecard.json、contracts/ 与 reports/；每轮工单 PR 重跑刷新。</div>",
@@ -540,6 +567,12 @@ def build(root: Path) -> list[Path]:
         out = docs / "reports" / f"{path.stem}.html"
         out.write_text(build_report_page(path), encoding="utf-8")
         written.append(out)
+    for stem, name in DOC_PAGES:
+        src = docs / f"{stem}.md"
+        if src.is_file():
+            out = docs / f"{stem}.html"
+            out.write_text(build_doc_page(src, name), encoding="utf-8")
+            written.append(out)
     nojekyll = docs / ".nojekyll"
     if not nojekyll.exists():
         nojekyll.write_text("", encoding="utf-8")
